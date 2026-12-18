@@ -1,0 +1,650 @@
+{
+ "chapters": [
+  {
+   "id": "schedule",
+   "titleEn": "The schedule",
+   "titleAr": "الجدول",
+   "subtitleEn": "Write down what you already agreed, before the first disagreement.",
+   "subtitleAr": "اكتب ما اتفقتم عليه بالفعل قبل أول خلاف.",
+   "items": [
+    {
+     "id": "a1",
+     "titleEn": "Put the standing pattern in first",
+     "titleAr": "أدخل النمط الثابت أولاً",
+     "bodyEn": "Which days, which weekends, which holidays. Recording the ordinary pattern once means every swap afterwards is an exception to something written, not a new negotiation.",
+     "bodyAr": "أي أيام وأي عطلات. تسجيل النمط العادي مرة يعني أن كل تبديل بعده استثناء من شيء مكتوب، لا تفاوض جديد.",
+     "tasks": [
+      {
+       "id": "a1t1",
+       "en": "Add the weekly pattern",
+       "ar": "أضف النمط الأسبوعي"
+      },
+      {
+       "id": "a1t2",
+       "en": "Add the holiday rotation",
+       "ar": "أضف تناوب العطلات"
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "titleEn": "Record the handover time and place",
+     "titleAr": "سجّل وقت التبديل ومكانه",
+     "bodyEn": "A time and a place, not a general arrangement. Most late handovers are not bad faith; they are a time nobody wrote down.",
+     "bodyAr": "وقت ومكان، لا ترتيب عام. معظم التبديلات المتأخرة ليست سوء نية، بل وقت لم يكتبه أحد.",
+     "tasks": [
+      {
+       "id": "a2t1",
+       "en": "Set the handover time",
+       "ar": "حدد وقت التبديل"
+      },
+      {
+       "id": "a2t2",
+       "en": "Set the place",
+       "ar": "حدد المكان"
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "titleEn": "Log a swap when it is agreed",
+     "titleAr": "سجّل التبديل عند الاتفاق",
+     "bodyEn": "A swap agreed by message and forgotten by the calendar causes the argument three weeks later. Add it the same day, with the word swap.",
+     "bodyAr": "تبديل متفق عليه برسالة ومنسي في التقويم يسبب الجدال بعد ثلاثة أسابيع. أضفه في اليوم نفسه بكلمة تبديل.",
+     "tasks": [
+      {
+       "id": "a3t1",
+       "en": "Add the swap entry",
+       "ar": "أضف قيد التبديل"
+      },
+      {
+       "id": "a3t2",
+       "en": "Mark it agreed",
+       "ar": "علّمه متفقاً عليه"
+      }
+     ]
+    },
+    {
+     "id": "a4",
+     "titleEn": "Keep the child's week visible",
+     "titleAr": "أبقِ أسبوع الطفل ظاهراً",
+     "bodyEn": "School, clubs and appointments belong on the same timeline. Two calendars that disagree are the most common reason a child misses something.",
+     "bodyAr": "المدرسة والأندية والمواعيد على الخط الزمني نفسه. تقويمان متناقضان هما أشهر سبب لتفويت الطفل شيئاً.",
+     "tasks": [
+      {
+       "id": "a4t1",
+       "en": "Add school events",
+       "ar": "أضف مناسبات المدرسة"
+      },
+      {
+       "id": "a4t2",
+       "en": "Add club days",
+       "ar": "أضف أيام الأندية"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "handover",
+   "titleEn": "Handovers that stay calm",
+   "titleAr": "تبديلات هادئة",
+   "subtitleEn": "Short, factual, on time. That is the whole method.",
+   "subtitleAr": "قصير وواقعي وفي الوقت. هذه هي الطريقة كلها.",
+   "items": [
+    {
+     "id": "b1",
+     "titleEn": "Write the handover down when it happens",
+     "titleAr": "دوّن التبديل عند حدوثه",
+     "bodyEn": "Time, place, who was there. Thirty seconds at the door is worth more than a reconstruction a month later.",
+     "bodyAr": "الوقت والمكان ومن كان حاضراً. ثلاثون ثانية عند الباب أثمن من إعادة بناء بعد شهر.",
+     "tasks": [
+      {
+       "id": "b1t1",
+       "en": "Add the handover entry",
+       "ar": "أضف قيد التبديل"
+      },
+      {
+       "id": "b1t2",
+       "en": "Note the time it happened",
+       "ar": "دوّن وقت حدوثه"
+      }
+     ]
+    },
+    {
+     "id": "b2",
+     "titleEn": "Keep the message thread, not a diary of feelings",
+     "titleAr": "احفظ الرسائل لا مذكرات المشاعر",
+     "bodyEn": "The messages are the record. A note in the app should describe what was agreed, not what you thought of the tone.",
+     "bodyAr": "الرسائل هي السجل. الملاحظة في التطبيق تصف ما اتُّفق عليه لا رأيك في الأسلوب.",
+     "tasks": [
+      {
+       "id": "b2t1",
+       "en": "Keep agreements in writing",
+       "ar": "احفظ الاتفاقات كتابةً"
+      }
+     ]
+    },
+    {
+     "id": "b3",
+     "titleEn": "Do not use the handover for a hard conversation",
+     "titleAr": "لا تجعل التبديل مكاناً لحديث صعب",
+     "bodyEn": "The doorstep is the worst place for money or scheduling. A written message the next morning is calmer and it creates a record.",
+     "bodyAr": "عتبة الباب أسوأ مكان للمال أو المواعيد. رسالة مكتوبة في الصباح أهدأ وتنشئ سجلاً.",
+     "tasks": [
+      {
+       "id": "b3t1",
+       "en": "Move the hard talk to writing",
+       "ar": "انقل الحديث الصعب إلى الكتابة"
+      }
+     ]
+    },
+    {
+     "id": "b4",
+     "titleEn": "Note what came with the child",
+     "titleAr": "دوّن ما جاء مع الطفل",
+     "bodyEn": "The coat, the school bag, the medicine. Small items are the most common source of friction, and the easiest to record.",
+     "bodyAr": "المعطف وحقيبة المدرسة والدواء. الأشياء الصغيرة أشهر مصدر احتكاك وأسهل ما يُسجّل.",
+     "tasks": [
+      {
+       "id": "b4t1",
+       "en": "Note items handed over",
+       "ar": "دوّن الأشياء المسلّمة"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "money",
+   "titleEn": "Shared costs",
+   "titleAr": "التكاليف المشتركة",
+   "subtitleEn": "A receipt turns a request into a calculation.",
+   "subtitleAr": "الإيصال يحول الطلب إلى حساب.",
+   "items": [
+    {
+     "id": "c1",
+     "titleEn": "Record the cost the day you pay it",
+     "titleAr": "سجّل التكلفة يوم دفعها",
+     "bodyEn": "Amount, what it was for, and the photo. A cost remembered at the end of the month is a cost that will be questioned.",
+     "bodyAr": "المبلغ والغرض والصورة. التكلفة المتذكرة في نهاية الشهر تكلفة ستُشكَّك.",
+     "tasks": [
+      {
+       "id": "c1t1",
+       "en": "Add the expense",
+       "ar": "أضف المصروف"
+      },
+      {
+       "id": "c1t2",
+       "en": "Photograph the receipt",
+       "ar": "صوّر الإيصال"
+      },
+      {
+       "id": "c1t3",
+       "en": "Mark who paid",
+       "ar": "حدد من دفع"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "titleEn": "Agree the split before the spend",
+     "titleAr": "اتفق على التقسيم قبل الإنفاق",
+     "bodyEn": "Half, or proportional to income, or one parent covers school and the other covers health. Whatever it is, it should be written once and applied the same way.",
+     "bodyAr": "النصف، أو بنسبة الدخل، أو والد للمدرسة وآخر للصحة. أياً كان، يُكتب مرة ويُطبق بالطريقة نفسها.",
+     "tasks": [
+      {
+       "id": "c2t1",
+       "en": "Write the split rule",
+       "ar": "اكتب قاعدة التقسيم"
+      },
+      {
+       "id": "c2t2",
+       "en": "Use the split calculator",
+       "ar": "استخدم حاسبة التقسيم"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "titleEn": "Keep a monthly total",
+     "titleAr": "احتفظ بإجمالي شهري",
+     "bodyEn": "One figure a month, with the receipts behind it. It ends the running argument about who is behind.",
+     "bodyAr": "رقم واحد شهرياً والإيصالات خلفه. ينهي الجدال المستمر حول من تأخر.",
+     "tasks": [
+      {
+       "id": "c3t1",
+       "en": "Total the month",
+       "ar": "اجمع الشهر"
+      },
+      {
+       "id": "c3t2",
+       "en": "Mark settled items",
+       "ar": "علّم ما سُوّي"
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "titleEn": "Mark a cost settled only when the money moved",
+     "titleAr": "علّم التكلفة مسوّاة حين يتحرك المال فقط",
+     "bodyEn": "A promise is not a settlement. The date the transfer happened is the fact that ends the item.",
+     "bodyAr": "الوعد ليس تسوية. تاريخ الحوالة هو الحقيقة التي تنهي البند.",
+     "tasks": [
+      {
+       "id": "c4t1",
+       "en": "Settle and date it",
+       "ar": "سوِّ ودوّن التاريخ"
+      }
+     ]
+    },
+    {
+     "id": "c5",
+     "titleEn": "Keep big costs separate from small ones",
+     "titleAr": "افصل الكبيرة عن الصغيرة",
+     "bodyEn": "School fees and medical bills follow the arrangement; a pair of shoes is a courtesy. Mixing them makes every small cost a negotiation.",
+     "bodyAr": "الرسوم الدراسية والفواتير الطبية تتبع الاتفاق، وحذاء خدمة معروف. خلطها يجعل كل تكلفة صغيرة تفاوضاً.",
+     "tasks": [
+      {
+       "id": "c5t1",
+       "en": "Mark which costs are arrangement costs",
+       "ar": "علّم التكاليف التابعة للاتفاق"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "school",
+   "titleEn": "School, health and records",
+   "titleAr": "المدرسة والصحة والسجلات",
+   "subtitleEn": "Both parents should be able to answer the same questions.",
+   "subtitleAr": "يجب أن يستطيع الوالدان الإجابة عن الأسئلة نفسها.",
+   "items": [
+    {
+     "id": "d1",
+     "titleEn": "Keep the school contacts in one place",
+     "titleAr": "اجمع جهات المدرسة في مكان",
+     "bodyEn": "The class teacher, the office, the bus. Both homes need the same numbers, and neither should have to ask.",
+     "bodyAr": "معلمة الصف والمكتب والباص. يحتاج البيتان الأرقام نفسها، ولا يجب أن يسأل أحدهما.",
+     "tasks": [
+      {
+       "id": "d1t1",
+       "en": "Add the school contacts",
+       "ar": "أضف جهات المدرسة"
+      }
+     ]
+    },
+    {
+     "id": "d2",
+     "titleEn": "Record medical visits and prescriptions",
+     "titleAr": "سجّل الزيارات الطبية والوصفات",
+     "bodyEn": "Who took the child, what was prescribed, and when the next dose is due. This is the entry that prevents a double dose.",
+     "bodyAr": "من أخذ الطفل، وما وُصف، ومتى الجرعة القادمة. هذا القيد يمنع جرعة مزدوجة.",
+     "tasks": [
+      {
+       "id": "d2t1",
+       "en": "Add the visit",
+       "ar": "أضف الزيارة"
+      },
+      {
+       "id": "d2t2",
+       "en": "Note the prescription",
+       "ar": "دوّن الوصفة"
+      }
+     ]
+    },
+    {
+     "id": "d3",
+     "titleEn": "Note who holds which document",
+     "titleAr": "دوّن من يحمل أي وثيقة",
+     "bodyEn": "Vaccination record, insurance card, passport. One list, both homes, no phone call at the airport.",
+     "bodyAr": "سجل التطعيمات وبطاقة التأمين وجواز السفر. قائمة واحدة لبيتين، وبلا مكالمة في المطار.",
+     "tasks": [
+      {
+       "id": "d3t1",
+       "en": "List the documents and holders",
+       "ar": "اكتب الوثائق وحاملها"
+      }
+     ]
+    },
+    {
+     "id": "d4",
+     "titleEn": "Keep school reports for the year",
+     "titleAr": "احفظ تقارير المدرسة للسنة",
+     "bodyEn": "Reports, meetings and any support plan. A pattern is only visible when the papers are in one place.",
+     "bodyAr": "التقارير والاجتماعات وأي خطة دعم. النمط لا يظهر إلا حين تكون الأوراق في مكان واحد.",
+     "tasks": [
+      {
+       "id": "d4t1",
+       "en": "Add the term reports",
+       "ar": "أضف تقارير الفصول"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "hard",
+   "titleEn": "When it breaks down",
+   "titleAr": "عندما يتعثر",
+   "subtitleEn": "Keep the record clean and get help early.",
+   "subtitleAr": "أبقِ السجل نظيفاً واطلب المساعدة مبكراً.",
+   "items": [
+    {
+     "id": "e1",
+     "titleEn": "Do not stop the schedule unilaterally",
+     "titleAr": "لا توقف الجدول من طرف واحد",
+     "bodyEn": "Withholding time is the escalation that turns a schedule problem into a legal one. If a change is needed, ask in writing first and keep the answer.",
+     "bodyAr": "حجب الوقت هو التصعيد الذي يحول مشكلة جدول إلى مشكلة قانونية. إن لزم تغيير فاطلبه كتابةً واحفظ الرد.",
+     "tasks": [
+      {
+       "id": "e1t1",
+       "en": "Ask in writing before changing anything",
+       "ar": "اطلب كتابةً قبل تغيير أي شيء"
+      }
+     ]
+    },
+    {
+     "id": "e2",
+     "titleEn": "Keep a dated record of missed handovers",
+     "titleAr": "احفظ سجلاً مؤرخاً للتبديلات الفائتة",
+     "bodyEn": "Date, time and what happened, without commentary. A pattern of dated entries is what a mediator reads.",
+     "bodyAr": "التاريخ والوقت وما حدث، بلا تعليق. النمط من القيود المؤرخة هو ما يقرأه الوسيط.",
+     "tasks": [
+      {
+       "id": "e2t1",
+       "en": "Record each missed handover",
+       "ar": "سجّل كل تبديل فائت"
+      }
+     ]
+    },
+    {
+     "id": "e3",
+     "titleEn": "Try mediation before a lawyer",
+     "titleAr": "جرّب الوساطة قبل المحامي",
+     "bodyEn": "Mediation is faster, cheaper and less damaging for the child in most places. The record you built is exactly what a mediator works from.",
+     "bodyAr": "الوساطة أسرع وأرخص وأقل ضرراً للطفل في معظم الأماكن. السجل الذي بنيته هو ما يعمل منه الوسيط.",
+     "tasks": [
+      {
+       "id": "e3t1",
+       "en": "Find a local mediation service",
+       "ar": "ابحث عن خدمة وساطة محلية"
+      }
+     ]
+    },
+    {
+     "id": "e4",
+     "titleEn": "Get local legal advice before you act",
+     "titleAr": "خذ مشورة قانونية محلية قبل التصرف",
+     "bodyEn": "Arrangements, enforcement and what counts as evidence differ by country and by court. The app is the file you bring, not the advice itself.",
+     "bodyAr": "الترتيبات والتنفيذ وما يُعد دليلاً تختلف بين الدول والمحاكم. التطبيق هو الملف الذي تحضره لا المشورة نفسها.",
+     "tasks": [
+      {
+       "id": "e4t1",
+       "en": "Book one advice session",
+       "ar": "احجز جلسة مشورة"
+      },
+      {
+       "id": "e4t2",
+       "en": "Export the record for it",
+       "ar": "صدّر السجل لها"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "holidays",
+   "titleEn": "Holidays, summer and birthdays",
+   "titleAr": "العطلات والصيف وأعياد الميلاد",
+   "subtitleEn": "The days people argue about are the same every year, so they can be decided once.",
+   "subtitleAr": "الأيام التي يختلف عليها الناس هي نفسها كل سنة، فيمكن حسمها مرة.",
+   "items": [
+    {
+     "id": "h1",
+     "titleEn": "Alternate the fixed holidays",
+     "titleAr": "ناوب على العطلات الثابتة",
+     "bodyEn": "Even years with one parent, odd with the other, written once. Alternation is the only rule that feels fair in both directions.",
+     "bodyAr": "السنوات الزوجية مع والد والفردية مع الآخر، مكتوبة مرة. التناوب هو القاعدة الوحيدة التي تبدو عادلة في الاتجاهين.",
+     "tasks": [
+      {
+       "id": "h1-1",
+       "en": "Write which holidays alternate",
+       "ar": "اكتب أي العطلات تتناوب"
+      },
+      {
+       "id": "h1-2",
+       "en": "Record this year's assignment",
+       "ar": "سجّل توزيع هذه السنة"
+      }
+     ]
+    },
+    {
+     "id": "h2",
+     "titleEn": "Split the long summer",
+     "titleAr": "قسّم الصيف الطويل",
+     "bodyEn": "Two weeks each, or one month each, with a fixed changeover date. A long block is better for the child than alternating weeks all summer.",
+     "bodyAr": "أسبوعان لكل طرف أو شهر لكل طرف بتاريخ تبديل ثابت. الكتلة الطويلة أفضل للطفل من تناوب أسبوعي طوال الصيف.",
+     "tasks": [
+      {
+       "id": "h2-1",
+       "en": "Agree the summer blocks",
+       "ar": "اتفق على كتل الصيف"
+      }
+     ]
+    },
+    {
+     "id": "h3",
+     "titleEn": "Birthdays belong to the child, not the argument",
+     "titleAr": "عيد الميلاد للطفل لا للجدال",
+     "bodyEn": "Both parents at the party if it can be civil, or two small celebrations if not. What the child remembers is who was there, not who was right.",
+     "bodyAr": "الوالدان في الحفلة إن أمكن بلطف، أو احتفالان صغيران إن لم يمكن. ما يتذكره الطفل هو من حضر لا من كان محقاً.",
+     "tasks": [
+      {
+       "id": "h3-1",
+       "en": "Decide the birthday plan",
+       "ar": "قرر خطة عيد الميلاد"
+      }
+     ]
+    },
+    {
+     "id": "h4",
+     "titleEn": "Write the travel notice rule",
+     "titleAr": "اكتب قاعدة إشعار السفر",
+     "bodyEn": "How much notice before a trip with the child, and what information: dates, place, a contact number. Cross-border travel may need written consent, so check the local rule.",
+     "bodyAr": "كم إشعاراً قبل سفر مع الطفل، وما المعلومات: التواريخ والمكان ورقم اتصال. السفر عبر الحدود قد يحتاج موافقة مكتوبة، فتحقق من القاعدة المحلية.",
+     "tasks": [
+      {
+       "id": "h4-1",
+       "en": "Agree the notice period",
+       "ar": "اتفق على مدة الإشعار"
+      },
+      {
+       "id": "h4-2",
+       "en": "Check the cross-border rule",
+       "ar": "تحقق من قاعدة العبور"
+      }
+     ]
+    },
+    {
+     "id": "h5",
+     "titleEn": "Record every change of plan",
+     "titleAr": "سجّل كل تغيير في الخطة",
+     "bodyEn": "A holiday swap agreed in June and forgotten in July is the argument of August. One entry, with the words swap and the new dates.",
+     "bodyAr": "تبديل عطلة اتُّفق عليه في يونيو ونُسي في يوليو هو جدال أغسطس. قيد واحد بكلمة تبديل والتواريخ الجديدة.",
+     "tasks": [
+      {
+       "id": "h5-1",
+       "en": "Add the swap with both dates",
+       "ar": "أضف التبديل بالتاريخين"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "shared",
+   "titleEn": "What is shared and what is not",
+   "titleAr": "ما هو مشترك وما ليس كذلك",
+   "subtitleEn": "Six categories, and the rule most arrangements actually use for each.",
+   "subtitleAr": "ست فئات، والقاعدة التي تستخدمها معظم الترتيبات فعلاً لكل منها.",
+   "items": [
+    {
+     "id": "sh1",
+     "titleEn": "School costs",
+     "titleAr": "تكاليف المدرسة",
+     "bodyEn": "Fees, books, uniforms, trips and the device. Usually split by the arrangement's proportion, and always with the invoice attached.",
+     "bodyAr": "الرسوم والكتب والزي والرحلات والجهاز. تُقسّم عادةً بنسبة الاتفاق، ومع الفاتورة مرفقة دائماً.",
+     "tasks": [
+      {
+       "id": "sh1-1",
+       "en": "List the school costs",
+       "ar": "اكتب تكاليف المدرسة"
+      },
+      {
+       "id": "sh1-2",
+       "en": "Attach each invoice",
+       "ar": "أرفق كل فاتورة"
+      }
+     ]
+    },
+    {
+     "id": "sh2",
+     "titleEn": "Medical",
+     "titleAr": "الطبي",
+     "bodyEn": "Appointments, prescriptions, dental and anything not covered by insurance. The parent who pays keeps the receipt the same day.",
+     "bodyAr": "المواعيد والوصفات والأسنان وكل ما لا يغطيه التأمين. الوالد الذي يدفع يحفظ الإيصال في اليوم نفسه.",
+     "tasks": [
+      {
+       "id": "sh2-1",
+       "en": "Record each medical cost",
+       "ar": "سجّل كل تكلفة طبية"
+      }
+     ]
+    },
+    {
+     "id": "sh3",
+     "titleEn": "Clothing",
+     "titleAr": "الملابس",
+     "bodyEn": "Usually each home clothes the child for its own days, with a shared cost for the seasonal shop. Mixing it with school costs makes both unclear.",
+     "bodyAr": "عادةً كل بيت يكسو الطفل في أيامه، بتكلفة مشتركة للموسم. خلطها بتكاليف المدرسة يجعل الاثنين غير واضحين.",
+     "tasks": [
+      {
+       "id": "sh3-1",
+       "en": "Agree the clothing rule",
+       "ar": "اتفق على قاعدة الملابس"
+      }
+     ]
+    },
+    {
+     "id": "sh4",
+     "titleEn": "Activities",
+     "titleAr": "الأنشطة",
+     "bodyEn": "Clubs, lessons and sports. Agree before enrolling, not after the first invoice, because an activity is a commitment for a season.",
+     "bodyAr": "الأندية والدروس والرياضة. اتفق قبل التسجيل لا بعد أول فاتورة، لأن النشاط التزام لموسم.",
+     "tasks": [
+      {
+       "id": "sh4-1",
+       "en": "Agree before each enrolment",
+       "ar": "اتفق قبل كل تسجيل"
+      }
+     ]
+    },
+    {
+     "id": "sh5",
+     "titleEn": "Travel with the child",
+     "titleAr": "السفر مع الطفل",
+     "bodyEn": "Tickets and documents are usually paid by the parent travelling, but the passport renewal is a shared cost. Write which is which.",
+     "bodyAr": "التذاكر والوثائق يدفعها عادةً الوالد المسافر، لكن تجديد الجواز تكلفة مشتركة. اكتب أيها أيها.",
+     "tasks": [
+      {
+       "id": "sh5-1",
+       "en": "Write who pays for documents",
+       "ar": "اكتب من يدفع الوثائق"
+      }
+     ]
+    },
+    {
+     "id": "sh6",
+     "titleEn": "Gifts and celebrations",
+     "titleAr": "الهدايا والاحتفالات",
+     "bodyEn": "Never a shared cost. Two gifts from two homes is normal and needs no reconciliation.",
+     "bodyAr": "ليست تكلفة مشتركة أبداً. هديتان من بيتين أمر طبيعي ولا يحتاج تسوية.",
+     "tasks": [
+      {
+       "id": "sh6-1",
+       "en": "Keep gifts out of the ledger",
+       "ar": "أبقِ الهدايا خارج الدفتر"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "messages",
+   "titleEn": "Messages that hold up",
+   "titleAr": "رسائل تصمد",
+   "subtitleEn": "Four short templates. Dates, amounts, one question, no adjectives.",
+   "subtitleAr": "أربعة قوالب قصيرة. تواريخ ومبالغ وسؤال واحد وبلا صفات.",
+   "items": [
+    {
+     "id": "ms1",
+     "titleEn": "Asking for a change",
+     "titleAr": "طلب تغيير",
+     "bodyEn": "I would like to swap [day] for [day], because [one sentence]. Does that work for you? If yes I will record it as agreed.",
+     "bodyAr": "أرغب بتبديل [يوم] بـ[يوم] لأن [جملة واحدة]. هل يناسبك؟ إن نعم سأسجله كمتّفق عليه.",
+     "tasks": [
+      {
+       "id": "ms1-1",
+       "en": "Copy the template into a note",
+       "ar": "انسخ القالب في ملاحظة"
+      }
+     ]
+    },
+    {
+     "id": "ms2",
+     "titleEn": "Notifying a cost",
+     "titleAr": "إبلاغ عن تكلفة",
+     "bodyEn": "I paid [amount] for [item] on [date]. The receipt is attached. Your share at our split is [amount].",
+     "bodyAr": "دفعت [المبلغ] عن [البند] بتاريخ [التاريخ]. الإيصال مرفق. حصتك حسب تقسيمنا [المبلغ].",
+     "tasks": [
+      {
+       "id": "ms2-1",
+       "en": "Attach the receipt",
+       "ar": "أرفق الإيصال"
+      }
+     ]
+    },
+    {
+     "id": "ms3",
+     "titleEn": "A missed handover",
+     "titleAr": "تبديل فائت",
+     "bodyEn": "I was at [place] at [time] for the handover and the child was not there. I am available again at [time]. Please confirm.",
+     "bodyAr": "كنت في [المكان] الساعة [الوقت] للتبديل ولم يكن الطفل هناك. أنا متاح مرة أخرى الساعة [الوقت]. أرجو التأكيد.",
+     "tasks": [
+      {
+       "id": "ms3-1",
+       "en": "Record it in the timeline",
+       "ar": "سجّله في الخط الزمني"
+      }
+     ]
+    },
+    {
+     "id": "ms4",
+     "titleEn": "A medical update",
+     "titleAr": "تحديث طبي",
+     "bodyEn": "[Child] was seen at [clinic] on [date] for [reason]. The prescription is [details] and the next dose is due [time]. The record is in the app.",
+     "bodyAr": "[الطفل] رُئي في [العيادة] بتاريخ [التاريخ] بسبب [السبب]. الوصفة [التفاصيل] والجرعة القادمة [الوقت]. السجل في التطبيق.",
+     "tasks": [
+      {
+       "id": "ms4-1",
+       "en": "Add the visit to the timeline",
+       "ar": "أضف الزيارة للخط الزمني"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

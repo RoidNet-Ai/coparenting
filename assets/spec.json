@@ -1,0 +1,354 @@
+{
+ "id": "coparenting",
+ "package": "com.roidnet.coparenting",
+ "nameEn": "Co-Parent Calendar & Costs",
+ "nameAr": "تقويم الحضانة والمصاريف",
+ "taglineEn": "The schedule, the swaps, and what each parent owes",
+ "taglineAr": "الجدول والتبديلات وما على كل والد",
+ "descriptionEn": "A record of parenting time, handovers, shared expenses and receipts between two homes, kept in one timeline you can export if a dispute needs it.",
+ "readmeEn": "Two homes need one shared record. This keeps the days, the handover times, the swaps that were agreed, and every shared cost with its receipt, so a conversation about money or time starts from a list instead of a memory. It is a record, not a legal agreement.",
+ "motif": "calendar",
+ "homeVariant": "timeline",
+ "defaultCurrency": "USD",
+ "freeLimit": 20,
+ "private": true,
+ "palette": {
+  "paper": "#F6F3F0",
+  "ink": "#1A1817",
+  "primary": "#4A5D7E",
+  "accent": "#B4703F"
+ },
+ "record": {
+  "oneEn": "Entry",
+  "oneAr": "قيد",
+  "manyEn": "Entries",
+  "manyAr": "قيود",
+  "titleField": "item",
+  "amountField": "amount",
+  "dateField": "date",
+  "groupField": "parent",
+  "doneField": "settled"
+ },
+ "fields": [
+  {
+   "id": "item",
+   "type": "text",
+   "labelEn": "What happened",
+   "labelAr": "ما حدث",
+   "required": true,
+   "hintEn": "Weekend exchange, school shoes",
+   "hintAr": "تبديل نهاية الأسبوع، حذاء مدرسة"
+  },
+  {
+   "id": "kind",
+   "type": "choice",
+   "labelEn": "Type",
+   "labelAr": "النوع",
+   "options": [
+    {
+     "id": "time",
+     "en": "Parenting time",
+     "ar": "وقت حضانة"
+    },
+    {
+     "id": "exchange",
+     "en": "Handover",
+     "ar": "تبديل"
+    },
+    {
+     "id": "expense",
+     "en": "Shared cost",
+     "ar": "تكلفة مشتركة"
+    },
+    {
+     "id": "medical",
+     "en": "Medical",
+     "ar": "صحي"
+    },
+    {
+     "id": "school",
+     "en": "School",
+     "ar": "مدرسة"
+    },
+    {
+     "id": "note",
+     "en": "Note",
+     "ar": "ملاحظة"
+    }
+   ]
+  },
+  {
+   "id": "parent",
+   "type": "choice",
+   "labelEn": "Who",
+   "labelAr": "من",
+   "options": [
+    {
+     "id": "me",
+     "en": "Me",
+     "ar": "أنا"
+    },
+    {
+     "id": "other",
+     "en": "Other parent",
+     "ar": "الوالد الآخر"
+    },
+    {
+     "id": "shared",
+     "en": "Shared",
+     "ar": "مشترك"
+    }
+   ]
+  },
+  {
+   "id": "amount",
+   "type": "money",
+   "labelEn": "Amount",
+   "labelAr": "المبلغ"
+  },
+  {
+   "id": "date",
+   "type": "date",
+   "labelEn": "Date",
+   "labelAr": "التاريخ",
+   "required": true
+  },
+  {
+   "id": "agreed",
+   "type": "bool",
+   "labelEn": "Agreed in writing",
+   "labelAr": "متفق عليه كتابةً"
+  },
+  {
+   "id": "settled",
+   "type": "bool",
+   "labelEn": "Settled",
+   "labelAr": "سُوّي"
+  },
+  {
+   "id": "note",
+   "type": "note",
+   "labelEn": "Notes",
+   "labelAr": "ملاحظات"
+  },
+  {
+   "id": "receipt",
+   "type": "photo",
+   "labelEn": "Receipt",
+   "labelAr": "الإيصال"
+  }
+ ],
+ "tools": [
+  {
+   "id": "split",
+   "titleEn": "Half of a shared cost",
+   "titleAr": "نصف التكلفة المشتركة",
+   "bodyEn": "An equal split of one expense. Change the second number if your arrangement uses a different share.",
+   "bodyAr": "تقسيم متساوٍ لتكلفة واحدة. غيّر الرقم الثاني إن كان ترتيبكم يستخدم حصة مختلفة.",
+   "inputs": [
+    {
+     "id": "total",
+     "labelEn": "Total cost",
+     "labelAr": "التكلفة الكلية",
+     "type": "number"
+    },
+    {
+     "id": "parts",
+     "labelEn": "Split by",
+     "labelAr": "التقسيم على",
+     "type": "number"
+    }
+   ],
+   "formula": "divide",
+   "resultLabelEn": "Each share",
+   "resultLabelAr": "حصة كل طرف",
+   "unit": "money",
+   "noteEn": "",
+   "noteAr": ""
+  },
+  {
+   "id": "monthly",
+   "titleEn": "Shared costs this month",
+   "titleAr": "التكاليف المشتركة هذا الشهر",
+   "bodyEn": "Add the receipts you are both counting toward this month.",
+   "bodyAr": "اجمع الإيصالات التي يحتسبها الطرفان هذا الشهر.",
+   "inputs": [
+    {
+     "id": "a",
+     "labelEn": "Cost 1",
+     "labelAr": "تكلفة 1",
+     "type": "number"
+    },
+    {
+     "id": "b",
+     "labelEn": "Cost 2",
+     "labelAr": "تكلفة 2",
+     "type": "number"
+    },
+    {
+     "id": "c",
+     "labelEn": "Cost 3",
+     "labelAr": "تكلفة 3",
+     "type": "number"
+    }
+   ],
+   "formula": "sum",
+   "resultLabelEn": "Total",
+   "resultLabelAr": "الإجمالي",
+   "unit": "money",
+   "noteEn": "",
+   "noteAr": ""
+  },
+  {
+   "id": "days",
+   "titleEn": "Days until a handover",
+   "titleAr": "أيام حتى التبديل",
+   "bodyEn": "Two dates and the days between them, so a reminder can be set in time.",
+   "bodyAr": "تاريخان والأيام بينهما، ليُضبط التذكير في وقته.",
+   "inputs": [
+    {
+     "id": "from",
+     "labelEn": "Today",
+     "labelAr": "اليوم",
+     "type": "date"
+    },
+    {
+     "id": "to",
+     "labelEn": "Handover",
+     "labelAr": "التبديل",
+     "type": "date"
+    }
+   ],
+   "formula": "daysBetween",
+   "resultLabelEn": "Days",
+   "resultLabelAr": "الأيام",
+   "unit": "days",
+   "noteEn": "",
+   "noteAr": ""
+  }
+ ],
+ "strings": {
+  "en": {
+   "intro1Title": "One timeline for two homes",
+   "intro1Body": "Days, handovers, swaps and shared costs, recorded as they happen rather than argued about later.",
+   "intro2Title": "Money with the receipt attached",
+   "intro2Body": "Every shared cost keeps its photo, so a split is a calculation rather than a discussion.",
+   "intro3Title": "Export when it matters",
+   "intro3Body": "A dated PDF of the record is what a mediator or a lawyer can actually use.",
+   "tabSignature": "Month",
+   "monthGrid": "The month at a glance",
+   "monthGridBody": "Recorded days, handovers and shared costs on one calendar. Tap a day to open it.",
+   "sharedThisMonth": "Costs this month",
+   "weekdays": "M,T,W,T,F,S,S",
+   "legendMine": "My day",
+   "legendTheirs": "Other parent",
+   "legendHandover": "Handover",
+   "tabRecords": "Expenses",
+   "tabTools": "Split",
+   "tabLibrary": "Rules",
+   "tabSettings": "Settings",
+   "statement": "Statement",
+   "statementTitle": "Shared costs",
+   "statementFor": "Month of",
+   "paidByMe": "Paid by you",
+   "paidByOther": "Paid by them",
+   "owedToYou": "Owed to you",
+   "youOwe": "You owe",
+   "halfNote": "Half of each unsettled expense paid by one parent. Settled expenses are left out.",
+   "sharedPot": "Shared pot",
+   "noExpensesTitle": "No expenses this month",
+   "noExpensesBody": "Add an entry with the kind set to expense and it appears here.",
+   "settled": "Settled",
+   "open": "Open",
+   "payer_me": "you paid",
+   "payer_other": "they paid",
+   "payer_shared": "shared"
+  },
+  "ar": {
+   "intro1Title": "خط زمني واحد لبيتين",
+   "intro1Body": "الأيام والتبديلات والتغييرات والتكاليف المشتركة تُسجل حين تحدث لا تُجادل لاحقاً.",
+   "intro2Title": "مال بإيصاله",
+   "intro2Body": "كل تكلفة مشتركة تحفظ صورتها، فيكون التقسيم حساباً لا نقاشاً.",
+   "intro3Title": "صدّر حين يهم الأمر",
+   "intro3Body": "ملف PDF مؤرخ هو ما يستطيع وسيط أو محامٍ استخدامه فعلاً.",
+   "tabSignature": "الشهر",
+   "monthGrid": "الشهر في نظرة",
+   "monthGridBody": "الأيام المسجلة والتبديلات والتكاليف المشتركة على تقويم واحد. اضغط يوماً لفتحه.",
+   "sharedThisMonth": "تكاليف الشهر",
+   "weekdays": "ن,ث,ر,خ,ج,س,ح",
+   "legendMine": "يومي",
+   "legendTheirs": "الوالد الآخر",
+   "legendHandover": "تبديل",
+   "tabRecords": "المصروفات",
+   "tabTools": "التقسيم",
+   "tabLibrary": "القواعد",
+   "tabSettings": "الإعدادات",
+   "statement": "كشف",
+   "statementTitle": "المصروف المشترك",
+   "statementFor": "شهر",
+   "paidByMe": "دفعته أنت",
+   "paidByOther": "دفعه هو",
+   "owedToYou": "مستحق لك",
+   "youOwe": "مستحق عليك",
+   "halfNote": "نصف كل مصروف غير مسوّى دفعه أحد الوالدين. المصروفات المسوّاة غير محسوبة.",
+   "sharedPot": "الصندوق المشترك",
+   "noExpensesTitle": "لا مصروفات هذا الشهر",
+   "noExpensesBody": "أضف قيدًا نوعه مصروف وسيظهر هنا.",
+   "settled": "مسوّى",
+   "open": "مفتوح",
+   "payer_me": "أنت دفعت",
+   "payer_other": "هو دفع",
+   "payer_shared": "مشترك"
+  }
+ },
+ "nav": [
+  "signature",
+  "records",
+  "tools",
+  "library",
+  "settings"
+ ],
+ "signatureIcon": "calendar",
+ "example": [
+  {
+   "item": "School bus, December",
+   "kind": "expense",
+   "parent": "me",
+   "amount": 1800,
+   "date": "2026-12-01",
+   "agreed": true,
+   "settled": false,
+   "note": ""
+  },
+  {
+   "item": "Dentist",
+   "kind": "expense",
+   "parent": "other",
+   "amount": 2400,
+   "date": "2026-12-05",
+   "agreed": true,
+   "settled": false,
+   "note": "Filling, second visit due."
+  },
+  {
+   "item": "Winter coat",
+   "kind": "expense",
+   "parent": "me",
+   "amount": 1200,
+   "date": "2026-12-08",
+   "agreed": true,
+   "settled": true,
+   "note": ""
+  },
+  {
+   "item": "Handover, Friday",
+   "kind": "exchange",
+   "parent": "shared",
+   "amount": 0,
+   "date": "2026-12-12",
+   "agreed": true,
+   "settled": true,
+   "note": "At the school gate, 17:00."
+  }
+ ]
+}
