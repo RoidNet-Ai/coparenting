@@ -147,9 +147,13 @@ class AppController extends ChangeNotifier {
     controller.language = prefs.getString('language') ?? 'system';
     controller.currency = prefs.getString('currency') ?? controller.spec.defaultCurrency;
     controller.records = controller._decodeRecords(prefs.getString('records'));
+    // The seed speaks the same language the screen does: resolvedLanguage is
+    // what every label on the page goes through, so a phone whose language the
+    // app does not speak gets an English example in an English app rather than
+    // German prose under English chrome.
     final example = seedExampleFor(
       specJson as Map<String, dynamic>,
-      seedLanguage(controller.language),
+      controller.resolvedLanguage,
     );
     // A first run opens on the app's own worked example, once. After that the
     // person's own records are the only ones there.

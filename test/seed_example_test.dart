@@ -44,8 +44,4 @@ void main() {
     a.first['item'] = 'changed';
     expect(seedExampleFor(spec, 'ar').first['item'], 'جواز السفر');
   });
-
-  test('a chosen language is used as it stands', () {
-    expect(seedLanguage('de'), 'de');
-  });
 }

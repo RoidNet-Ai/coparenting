@@ -49,6 +49,29 @@ void main() {
     };
   }
 
+  test('a first run seeds the example in the language the screen resolves to',
+      () async {
+    final raw = jsonDecode(await rootBundle.loadString('assets/spec.json'))
+        as Map<String, dynamic>;
+    final localized = (raw['exampleI18n'] as Map?)?['ar'] as List?;
+    if (localized == null || localized.isEmpty) return;
+
+    SharedPreferences.setMockInitialValues({'language': 'ar'});
+    final c = await AppController.load();
+    expect(c.resolvedLanguage, 'ar');
+
+    final seeded = c.records.where(AppController.isExampleRecord).toList();
+    expect(seeded, isNotEmpty, reason: 'an Arabic first run must seed an example');
+    final title = spec.record.titleField;
+    expect(seeded.first[title], (localized.first as Map)[title],
+        reason: 'the seeded example is not the Arabic one');
+    final english = (raw['example'] as List).first as Map;
+    if (english[title] != (localized.first as Map)[title]) {
+      expect(seeded.first[title], isNot(english[title]),
+          reason: 'an Arabic phone got the English example');
+    }
+  });
+
   test('a record added while the example shows sits with it, newest first',
       () async {
     final c = await fresh();

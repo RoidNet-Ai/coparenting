@@ -1,5 +1,3 @@
-import 'dart:ui' show PlatformDispatcher;
-
 /// The app's worked example, in the phone's language.
 ///
 /// The example is the only thing a new user sees, so an English example on an
@@ -25,12 +23,4 @@ List<Map<String, dynamic>> seedExampleFor(
     return [for (final r in plain) Map<String, dynamic>.from(r as Map)];
   }
   return const [];
-}
-
-/// The language a seeded example should be written in: the one the person chose,
-/// or the phone's own when they left it on system.
-String seedLanguage(String chosen) {
-  if (chosen != 'system' && chosen.isNotEmpty) return chosen;
-  final code = PlatformDispatcher.instance.locale.languageCode;
-  return code.isEmpty ? 'en' : code;
 }
