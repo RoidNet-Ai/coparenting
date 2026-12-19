@@ -77,8 +77,8 @@ class _MonthGridState extends State<SignaturePage> {
         icon: const Icon(Icons.add),
         label: Text(s.t('addRecord')),
       ),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 160),
+      body: fabSafeBody(ListView(
+        padding: const EdgeInsets.fromLTRB(20, 18, 20, 24),
         children: [
           PageHeader(
             kicker: c.spec.name(arabic),
@@ -273,7 +273,7 @@ class _MonthGridState extends State<SignaturePage> {
           ),
         ],
       ),
-    );
+    ));
   }
 
   Future<void> _openDay(
@@ -375,8 +375,8 @@ class StatementPage extends StatelessWidget {
 
     return Scaffold(
       appBar: AppBar(title: Text(s.t('statementTitle'))),
-      body: ListView(
-        padding: const EdgeInsets.fromLTRB(20, 12, 20, 160),
+      body: fabSafeBody(ListView(
+        padding: const EdgeInsets.fromLTRB(20, 12, 20, 24),
         children: [
           Text(
             '${(arabic ? monthsAr : monthsEn)[today.month - 1]} ${today.year}',
@@ -516,6 +516,6 @@ class StatementPage extends StatelessWidget {
             ],
         ],
       ),
-    );
+    ));
   }
 }
