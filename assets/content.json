@@ -259,7 +259,7 @@
    "titleEn": "School, health and records",
    "titleAr": "المدرسة والصحة والسجلات",
    "subtitleEn": "Both parents should be able to answer the same questions.",
-   "subtitleAr": "يجب أن يستطيع الوالدان الإجابة عن الأسئلة نفسها.",
+   "subtitleAr": "يجب أن يستطيع الطرفان الإجابة عن الأسئلة نفسها.",
    "items": [
     {
      "id": "d1",
@@ -439,7 +439,7 @@
      "titleEn": "Birthdays belong to the child, not the argument",
      "titleAr": "عيد الميلاد للطفل لا للجدال",
      "bodyEn": "Both parents at the party if it can be civil, or two small celebrations if not. What the child remembers is who was there, not who was right.",
-     "bodyAr": "الوالدان في الحفلة إن أمكن بلطف، أو احتفالان صغيران إن لم يمكن. ما يتذكره الطفل هو من حضر لا من كان محقاً.",
+     "bodyAr": "الطرفان في الحفلة إن أمكن بلطف، أو احتفالان صغيران إن لم يمكن. ما يتذكره الطفل هو من حضر لا من كان محقاً.",
      "tasks": [
       {
        "id": "h3-1",
@@ -514,7 +514,7 @@
      "titleEn": "Medical",
      "titleAr": "الطبي",
      "bodyEn": "Appointments, prescriptions, dental and anything not covered by insurance. The parent who pays keeps the receipt the same day.",
-     "bodyAr": "المواعيد والوصفات والأسنان وكل ما لا يغطيه التأمين. الوالد الذي يدفع يحفظ الإيصال في اليوم نفسه.",
+     "bodyAr": "المواعيد والوصفات والأسنان وكل ما لا يغطيه التأمين. الطرف الذي يدفع يحفظ الإيصال في اليوم نفسه.",
      "tasks": [
       {
        "id": "sh2-1",
@@ -556,7 +556,7 @@
      "titleEn": "Travel with the child",
      "titleAr": "السفر مع الطفل",
      "bodyEn": "Tickets and documents are usually paid by the parent travelling, but the passport renewal is a shared cost. Write which is which.",
-     "bodyAr": "التذاكر والوثائق يدفعها عادةً الوالد المسافر، لكن تجديد الجواز تكلفة مشتركة. اكتب أيها أيها.",
+     "bodyAr": "التذاكر والوثائق يدفعها عادةً الطرف المسافر، لكن تجديد الجواز تكلفة مشتركة. اكتب أيها أيها.",
      "tasks": [
       {
        "id": "sh5-1",
