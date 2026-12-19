@@ -10,11 +10,6 @@ import 'package:coparenting/data/store.dart';
 /// large phone. This walks every tab in both languages at the two narrowest
 /// widths that still ship, at a raised text scale, and fails on the first
 /// exception any screen raises.
-///
-/// The reason names the tab being tapped, not the page at fault: the shell is
-/// an IndexedStack, which builds every page at once, so a fault on the library
-/// page surfaces while the records tab is being opened. Read the widget named
-/// in the failure, not the tab in the reason.
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
