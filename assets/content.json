@@ -645,6 +645,272 @@
      ]
     }
    ]
+  },
+  {
+   "id": "firstmonths",
+   "titleEn": "The first months",
+   "titleAr": "الأشهر الأولى",
+   "subtitleEn": "The arrangements are new and everyone is watching. Write the boring things down.",
+   "subtitleAr": "الترتيبات جديدة والجميع يراقب. سجّل الأشياء العادية.",
+   "items": [
+    {
+     "id": "f1",
+     "titleEn": "Tell the school before the child has to explain it",
+     "titleAr": "أبلغ المدرسة قبل أن يضطر الطفل لشرح الأمر",
+     "bodyEn": "Two names on the contact list, both parents on the mailing list, and one sentence to the teacher about who collects on which days. A school that does not know will call the wrong parent at the worst moment.",
+     "bodyAr": "اسمان في قائمة الاتصال، والطرفان في قائمة الرسائل، وجملة واحدة للمعلمة عن من يستلم في أي يوم. المدرسة التي لا تعرف ستتصل بالطرف الخطأ في أسوأ لحظة.",
+     "tasks": [
+      {
+       "id": "f1t1",
+       "en": "Add both parents to the school contact list",
+       "ar": "أضف الطرفين إلى قائمة اتصال المدرسة"
+      },
+      {
+       "id": "f1t2",
+       "en": "Write the collection days for the teacher",
+       "ar": "اكتب أيام الاستلام للمعلمة"
+      }
+     ]
+    },
+    {
+     "id": "f2",
+     "titleEn": "One calendar, two homes",
+     "titleAr": "تقويم واحد، بيتان",
+     "bodyEn": "Whatever the arrangement, one shared list of days is what stops two people turning up on the same Friday. Put the standing pattern in first; the exceptions are then visible as exceptions.",
+     "bodyAr": "أياً كان الترتيب، قائمة أيام مشتركة واحدة هي ما يمنع حضور شخصين في الجمعة نفسها. أدخل النمط الثابت أولاً، فتظهر الاستثناءات كاستثناءات.",
+     "tasks": [
+      {
+       "id": "f2t1",
+       "en": "Enter the standing weekly pattern",
+       "ar": "أدخل النمط الأسبوعي الثابت"
+      }
+     ]
+    },
+    {
+     "id": "f3",
+     "titleEn": "Agree what the child is told, and by whom",
+     "titleAr": "اتفقا على ما يُقال للطفل ومن يقوله",
+     "bodyEn": "A child who hears two different versions of why this is happening will spend years reconciling them. One short, true, age-appropriate sentence, said by both parents, is worth more than any explanation given twice.",
+     "bodyAr": "الطفل الذي يسمع روايتين مختلفتين لسبب ما يحدث سيقضي سنوات في التوفيق بينهما. جملة واحدة قصيرة صادقة مناسبة لعمره، يقولاها الطرفان معاً، أثمن من أي شرح يُقال مرتين.",
+     "tasks": [
+      {
+       "id": "f3t1",
+       "en": "Write the sentence you will both use",
+       "ar": "اكتب الجملة التي ستستخدمانها"
+      },
+      {
+       "id": "f3t2",
+       "en": "Decide who answers the next question",
+       "ar": "حددا من يجيب عن السؤال التالي"
+      }
+     ]
+    },
+    {
+     "id": "f4",
+     "titleEn": "Keep the adult conversation out of the handover",
+     "titleAr": "أبقِ حديث الكبار خارج التسليم",
+     "bodyEn": "The handover is five minutes in front of a child who is watching both faces. Anything that needs a raised voice, a receipt or an apology belongs in a message an hour later, in writing.",
+     "bodyAr": "التسليم خمس دقائق أمام طفل يراقب الوجهين. أي شيء يحتاج صوتاً عالياً أو إيصالاً أو اعتذاراً مكانه رسالة بعد ساعة، مكتوبة.",
+     "tasks": [
+      {
+       "id": "f4t1",
+       "en": "Agree the handover is for the child only",
+       "ar": "اتفقا أن التسليم للطفل فقط"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "record",
+   "titleEn": "The record that stands up",
+   "titleAr": "سجل يصمد",
+   "subtitleEn": "Not a diary. A dated list that answers the question someone else will ask.",
+   "subtitleAr": "ليس مذكرات. قائمة مؤرخة تجيب عن السؤال الذي سيسأله شخص آخر.",
+   "items": [
+    {
+     "id": "r1",
+     "titleEn": "Write the fact, the date and what was agreed",
+     "titleAr": "اكتب الواقعة والتاريخ وما اتُّفق عليه",
+     "bodyEn": "Three parts, in that order, no adjectives. \"12 March, handover 17:00, arrived 18:40, no message until 18:20\" is a record. \"He was late again and did not care\" is a feeling that helps nobody later.",
+     "bodyAr": "ثلاثة أجزاء بهذا الترتيب، بلا صفات. \"12 مارس، التسليم 17:00، وصل 18:40، لا رسالة قبل 18:20\" سجل. \"تأخر مجدداً ولم يهتم\" شعور لا يفيد أحداً لاحقاً.",
+     "tasks": [
+      {
+       "id": "r1t1",
+       "en": "Add the date to every entry you write",
+       "ar": "أضف التاريخ لكل قيد تكتبه"
+      },
+      {
+       "id": "r1t2",
+       "en": "Keep the wording to what happened",
+       "ar": "اجعل الصياغة عن ما حدث فقط"
+      }
+     ]
+    },
+    {
+     "id": "r2",
+     "titleEn": "Keep the messages, not a retelling",
+     "titleAr": "احتفظ بالرسائل لا بإعادة روايتها",
+     "bodyEn": "A thread shows the tone and the sequence at once. Export it or screenshot it as it arrives; a summary written three months later is worth much less than the message itself.",
+     "bodyAr": "المحادثة تُظهر النبرة والتسلسل معاً. صدّرها أو صوّرها حين تصل؛ الملخص المكتوب بعد ثلاثة أشهر أقل قيمة بكثير من الرسالة نفسها.",
+     "tasks": [
+      {
+       "id": "r2t1",
+       "en": "Export the thread for this month",
+       "ar": "صدّر المحادثة لهذا الشهر"
+      }
+     ]
+    },
+    {
+     "id": "r3",
+     "titleEn": "Know what a mediator actually asks for",
+     "titleAr": "اعرف ما يطلبه الوسيط فعلاً",
+     "bodyEn": "A dated list of days, a list of costs with receipts, and the messages around the two or three moments that are disputed. Nobody asks for everything; they ask for the pattern around the problem.",
+     "bodyAr": "قائمة أيام مؤرخة، وقائمة تكاليف مع الإيصالات، والرسائل حول اللحظتين أو الثلاث المختلف عليها. لا أحد يطلب كل شيء؛ يطلبون النمط حول المشكلة.",
+     "tasks": [
+      {
+       "id": "r3t1",
+       "en": "Mark the two dates that matter most",
+       "ar": "حدد التاريخين الأهم"
+      }
+     ]
+    },
+    {
+     "id": "r4",
+     "titleEn": "Stop writing when the record stops being useful",
+     "titleAr": "توقف عن الكتابة حين يتوقف السجل عن النفع",
+     "bodyEn": "A record kept to win an argument becomes a second job and reads like one. If an entry exists only to prove a point, it is usually better as a message that asks for something.",
+     "bodyAr": "السجل الذي يُكتب لكسب جدال يصبح عملاً ثانياً ويُقرأ كذلك. إن كان القيد موجوداً فقط لإثبات وجهة نظر، فالأفضل غالباً رسالة تطلب شيئاً.",
+     "tasks": [
+      {
+       "id": "r4t1",
+       "en": "Delete the entries that prove nothing",
+       "ar": "احذف القيود التي لا تثبت شيئاً"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "adults",
+   "titleEn": "New adults in the week",
+   "titleAr": "بالغون جدد في الأسبوع",
+   "subtitleEn": "Someone new will meet the child. The child's week stays the child's week.",
+   "subtitleAr": "شخص جديد سيلتقي الطفل. أسبوع الطفل يبقى أسبوع الطفل.",
+   "items": [
+    {
+     "id": "a1",
+     "titleEn": "Introduce slowly, and not on a handover",
+     "titleAr": "عرّف ببطء، وليس في يوم تسليم",
+     "bodyEn": "A new partner at the school gate on the first handover turns the child's routine into an announcement. Introduce in an ordinary setting, after the routine is steady.",
+     "bodyAr": "شريك جديد عند بوابة المدرسة في أول تسليم يحوّل روتين الطفل إلى إعلان. عرّف في موقف عادي، بعد أن يستقر الروتين.",
+     "tasks": [
+      {
+       "id": "a1t1",
+       "en": "Wait until the handover routine is steady",
+       "ar": "انتظر حتى يستقر روتين التسليم"
+      }
+     ]
+    },
+    {
+     "id": "a2",
+     "titleEn": "Tell the other parent the fact, not the feeling",
+     "titleAr": "أبلغ الطرف الآخر الواقعة لا الشعور",
+     "bodyEn": "Who the child will be with, and when, is information the other parent is entitled to. How you feel about them is not. One line covers the first and nothing else.",
+     "bodyAr": "من سيكون مع الطفل ومتى معلومة من حق الطرف الآخر معرفتها. أما شعورك تجاههم فليس كذلك. سطر واحد يغطي الأولى ولا شيء غيرها.",
+     "tasks": [
+      {
+       "id": "a2t1",
+       "en": "Send one line naming who and when",
+       "ar": "أرسل سطراً واحداً يحدد من ومتى"
+      }
+     ]
+    },
+    {
+     "id": "a3",
+     "titleEn": "Keep the house rules the same across two homes",
+     "titleAr": "وحّد قواعد البيت بين البيتين",
+     "bodyEn": "Bedtime, homework and screens differ less than adults expect, and every difference is a negotiation the child will run. Agree the three that matter and let the rest go.",
+     "bodyAr": "وقت النوم والواجبات والشاشات تختلف أقل مما يتوقع الكبار، وكل اختلاف مفاوضة سيديرها الطفل. اتفقا على الثلاثة المهمة واتركا الباقي.",
+     "tasks": [
+      {
+       "id": "a3t1",
+       "en": "Agree the three rules that hold in both homes",
+       "ar": "اتفقا على القواعد الثلاث في البيتين"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "travel",
+   "titleEn": "Travel and documents",
+   "titleAr": "السفر والوثائق",
+   "subtitleEn": "The one part of the schedule that can go badly wrong at a border.",
+   "subtitleAr": "الجزء الوحيد من الجدول الذي قد يسوء عند الحدود.",
+   "items": [
+    {
+     "id": "t1",
+     "titleEn": "Know where the passport is, and whose name is on it",
+     "titleAr": "اعرف أين الجواز وباسم من",
+     "bodyEn": "Which parent holds it, when it expires, and where it is kept. A passport that cannot be found the week before a trip is a dispute that did not need to happen.",
+     "bodyAr": "أي طرف يحمله، ومتى ينتهي، وأين يُحفظ. جواز لا يوجد قبل أسبوع من السفر خلاف لم يكن له داعٍ.",
+     "tasks": [
+      {
+       "id": "t1t1",
+       "en": "Record the passport's holder and expiry",
+       "ar": "سجّل حامل الجواز وتاريخ انتهائه"
+      }
+     ]
+    },
+    {
+     "id": "t2",
+     "titleEn": "Get the consent letter before you book",
+     "titleAr": "احصل على خطاب الموافقة قبل الحجز",
+     "bodyEn": "Many borders ask a parent travelling alone with a child for a signed letter from the other parent. Check the destination's rule first, then book; the letter takes longer than the flight.",
+     "bodyAr": "كثير من الحدود تطلب من طرف يسافر وحده مع الطفل خطاباً موقّعاً من الطرف الآخر. تحقق من قاعدة الوجهة أولاً ثم احجز؛ الخطاب يستغرق وقتاً أطول من الرحلة.",
+     "tasks": [
+      {
+       "id": "t2t1",
+       "en": "Check the destination's entry rule",
+       "ar": "تحقق من قاعدة الدخول للوجهة"
+      },
+      {
+       "id": "t2t2",
+       "en": "Get the letter signed before booking",
+       "ar": "احصل على الخطاب موقّعاً قبل الحجز"
+      }
+     ]
+    },
+    {
+     "id": "t3",
+     "titleEn": "Agree the notice, in days, not in feelings",
+     "titleAr": "اتفقا على مدة الإخطار بالأيام لا بالمشاعر",
+     "bodyEn": "Fourteen days is a common notice for a trip in term time. Write the number down, so a late notice is a fact rather than an accusation.",
+     "bodyAr": "أربعة عشر يوماً مدة إخطار شائعة لرحلة في وقت الدراسة. اكتب الرقم، فيكون الإخطار المتأخر واقعة لا اتهاماً.",
+     "tasks": [
+      {
+       "id": "t3t1",
+       "en": "Agree the notice period in days",
+       "ar": "اتفقا على مدة الإخطار بالأيام"
+      }
+     ]
+    },
+    {
+     "id": "t4",
+     "titleEn": "Send the child with what they need, not with a message",
+     "titleAr": "أرسل مع الطفل ما يحتاجه، لا رسالة",
+     "bodyEn": "Medication, the comfort item, the school book, the charger. One list, kept in the app, checked before every handover that involves a bag.",
+     "bodyAr": "الدواء، الشيء المهدّئ، كتاب المدرسة، الشاحن. قائمة واحدة محفوظة في التطبيق تُراجع قبل كل تسليم فيه حقيبة.",
+     "tasks": [
+      {
+       "id": "t4t1",
+       "en": "Write the bag list once",
+       "ar": "اكتب قائمة الحقيبة مرة واحدة"
+      }
+     ]
+    }
+   ]
   }
  ]
 }

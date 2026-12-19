@@ -72,17 +72,22 @@ class LibraryPage extends StatelessWidget {
                           const SizedBox(height: 8),
                           Row(
                             children: [
-                              Text(
-                                s.tn('itemsCount', chapter.items.length),
-                                style: theme.textTheme.bodySmall,
-                              ),
-                              const Spacer(),
-                              Text(
-                                s.t('tasksDone', {
-                                  'done': '${c.chapterDone(chapter)}',
-                                  'total': '${chapter.taskCount}',
-                                }),
-                                style: theme.textTheme.bodySmall,
+                              // Steps only. A card that says "5 items" on
+                              // one side and "13 steps" on the other invites
+                              // arithmetic that does not work; the number a
+                              // reader wants is how far through the steps
+                              // they are.
+                              Expanded(
+                                child: Text(
+                                  s.t('stepsDone', {
+                                    'done': '${c.chapterDone(chapter)}',
+                                    'total': '${chapter.taskCount}',
+                                  }),
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  textAlign: TextAlign.end,
+                                  style: theme.textTheme.bodySmall,
+                                ),
                               ),
                             ],
                           ),

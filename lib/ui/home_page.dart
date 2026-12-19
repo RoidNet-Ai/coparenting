@@ -115,7 +115,7 @@ class HomePage extends StatelessWidget {
                       child: SectionCard(
                         child: hasMoney
                             ? Figure(
-                                value: formatAmount(c.totalThisMonth(), c.currency),
+                                value: formatAmount(c.totalThisMonth(), c.currency, arabic: c.arabic),
                                 label: s.t('homeThisMonth'),
                                 size: 24,
                               )

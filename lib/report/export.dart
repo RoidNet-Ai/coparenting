@@ -108,7 +108,7 @@ Future<File?> buildPdfReport(
                             field.id, '${record[field.id] ?? ''}', arabic)
                         : '${record[field.id] ?? ''}',
                   if (c.spec.record.amountField.isNotEmpty)
-                    formatAmount(c.amountOf(record), c.currency),
+                    formatAmount(c.amountOf(record), c.currency, arabic: c.arabic),
                 ],
             ],
             headerStyle: pw.TextStyle(font: bold, fontSize: 10),
@@ -118,7 +118,7 @@ Future<File?> buildPdfReport(
           pw.SizedBox(height: 10),
           if (c.spec.record.amountField.isNotEmpty)
             pw.Text(
-              '${s.t('total')}: ${formatAmount(total, c.currency)}',
+              '${s.t('total')}: ${formatAmount(total, c.currency, arabic: c.arabic)}',
               style: pw.TextStyle(font: bold, fontSize: 12),
             ),
           pw.SizedBox(height: 6),
