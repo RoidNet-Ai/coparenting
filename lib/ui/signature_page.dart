@@ -43,10 +43,18 @@ class _MonthGridState extends State<SignaturePage> {
       return p.cardDeep;
     }
 
-    final monthTotal = c.records.where((r) {
+    final monthRecords = c.records.where((r) {
       final d = parseDate(r[c.spec.record.dateField]);
       return d != null && d.year == _month.year && d.month == _month.month;
-    }).fold<num>(0, (sum, r) => sum + c.amountOf(r));
+    }).toList();
+    final monthTotal =
+        monthRecords.fold<num>(0, (sum, r) => sum + c.amountOf(r));
+    // The costs that add up to the month, in the order they were recorded,
+    // so the figure above can be checked against the entries below.
+    final monthParts = monthRecords
+        .where((r) => c.amountOf(r) > 0)
+        .map((r) => c.amountOf(r))
+        .toList();
 
     return Scaffold(
       floatingActionButton: FloatingActionButton.extended(
@@ -98,6 +106,19 @@ class _MonthGridState extends State<SignaturePage> {
               ),
             ],
           ),
+          if (monthParts.length > 1)
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(
+                s.t('monthReconcile', {
+                  'parts': monthParts
+                      .map((v) => formatAmount(v, c.currency))
+                      .join(' + '),
+                  'total': formatAmount(monthTotal, c.currency),
+                }),
+                style: theme.textTheme.bodySmall,
+              ),
+            ),
           const SizedBox(height: 10),
           SectionCard(
             padding: const EdgeInsets.all(10),
