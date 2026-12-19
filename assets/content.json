@@ -12,7 +12,7 @@
      "titleEn": "Put the standing pattern in first",
      "titleAr": "أدخل النمط الثابت أولاً",
      "bodyEn": "Which days, which weekends, which holidays. Recording the ordinary pattern once means every swap afterwards is an exception to something written, not a new negotiation.",
-     "bodyAr": "أي أيام وأي عطلات. تسجيل النمط العادي مرة يعني أن كل تبديل بعده استثناء من شيء مكتوب، لا تفاوض جديد.",
+     "bodyAr": "أي أيام وأي عطلات. تسجيل النمط العادي مرة يعني أن كل تسليم بعده استثناء من شيء مكتوب، لا تفاوض جديد.",
      "tasks": [
       {
        "id": "a1t1",
@@ -29,14 +29,14 @@
     {
      "id": "a2",
      "titleEn": "Record the handover time and place",
-     "titleAr": "سجّل وقت التبديل ومكانه",
+     "titleAr": "سجّل وقت التسليم ومكانه",
      "bodyEn": "A time and a place, not a general arrangement. Most late handovers are not bad faith; they are a time nobody wrote down.",
-     "bodyAr": "وقت ومكان، لا ترتيب عام. معظم التبديلات المتأخرة ليست سوء نية، بل وقت لم يكتبه أحد.",
+     "bodyAr": "وقت ومكان، لا ترتيب عام. معظم عمليات التسليم المتأخرة ليست سوء نية، بل وقت لم يكتبه أحد.",
      "tasks": [
       {
        "id": "a2t1",
        "en": "Set the handover time",
-       "ar": "حدد وقت التبديل"
+       "ar": "حدد وقت التسليم"
       },
       {
        "id": "a2t2",
@@ -48,14 +48,14 @@
     {
      "id": "a3",
      "titleEn": "Log a swap when it is agreed",
-     "titleAr": "سجّل التبديل عند الاتفاق",
+     "titleAr": "سجّل التسليم عند الاتفاق",
      "bodyEn": "A swap agreed by message and forgotten by the calendar causes the argument three weeks later. Add it the same day, with the word swap.",
-     "bodyAr": "تبديل متفق عليه برسالة ومنسي في التقويم يسبب الجدال بعد ثلاثة أسابيع. أضفه في اليوم نفسه بكلمة تبديل.",
+     "bodyAr": "تسليم متفق عليه برسالة ومنسي في التقويم يسبب الجدال بعد ثلاثة أسابيع. أضفه في اليوم نفسه بكلمة تسليم.",
      "tasks": [
       {
        "id": "a3t1",
        "en": "Add the swap entry",
-       "ar": "أضف قيد التبديل"
+       "ar": "أضف قيد التسليم"
       },
       {
        "id": "a3t2",
@@ -88,21 +88,21 @@
   {
    "id": "handover",
    "titleEn": "Handovers that stay calm",
-   "titleAr": "تبديلات هادئة",
+   "titleAr": "عمليات تسليم هادئة",
    "subtitleEn": "Short, factual, on time. That is the whole method.",
    "subtitleAr": "قصير وواقعي وفي الوقت. هذه هي الطريقة كلها.",
    "items": [
     {
      "id": "b1",
      "titleEn": "Write the handover down when it happens",
-     "titleAr": "دوّن التبديل عند حدوثه",
+     "titleAr": "دوّن التسليم عند حدوثه",
      "bodyEn": "Time, place, who was there. Thirty seconds at the door is worth more than a reconstruction a month later.",
      "bodyAr": "الوقت والمكان ومن كان حاضراً. ثلاثون ثانية عند الباب أثمن من إعادة بناء بعد شهر.",
      "tasks": [
       {
        "id": "b1t1",
        "en": "Add the handover entry",
-       "ar": "أضف قيد التبديل"
+       "ar": "أضف قيد التسليم"
       },
       {
        "id": "b1t2",
@@ -128,7 +128,7 @@
     {
      "id": "b3",
      "titleEn": "Do not use the handover for a hard conversation",
-     "titleAr": "لا تجعل التبديل مكاناً لحديث صعب",
+     "titleAr": "لا تجعل التسليم مكاناً لحديث صعب",
      "bodyEn": "The doorstep is the worst place for money or scheduling. A written message the next morning is calmer and it creates a record.",
      "bodyAr": "عتبة الباب أسوأ مكان للمال أو المواعيد. رسالة مكتوبة في الصباح أهدأ وتنشئ سجلاً.",
      "tasks": [
@@ -348,14 +348,14 @@
     {
      "id": "e2",
      "titleEn": "Keep a dated record of missed handovers",
-     "titleAr": "احفظ سجلاً مؤرخاً للتبديلات الفائتة",
+     "titleAr": "احفظ سجلاً مؤرخاً للعمليات تسليم الفائتة",
      "bodyEn": "Date, time and what happened, without commentary. A pattern of dated entries is what a mediator reads.",
      "bodyAr": "التاريخ والوقت وما حدث، بلا تعليق. النمط من القيود المؤرخة هو ما يقرأه الوسيط.",
      "tasks": [
       {
        "id": "e2t1",
        "en": "Record each missed handover",
-       "ar": "سجّل كل تبديل فائت"
+       "ar": "سجّل كل تسليم فائت"
       }
      ]
     },
@@ -425,7 +425,7 @@
      "titleEn": "Split the long summer",
      "titleAr": "قسّم الصيف الطويل",
      "bodyEn": "Two weeks each, or one month each, with a fixed changeover date. A long block is better for the child than alternating weeks all summer.",
-     "bodyAr": "أسبوعان لكل طرف أو شهر لكل طرف بتاريخ تبديل ثابت. الكتلة الطويلة أفضل للطفل من تناوب أسبوعي طوال الصيف.",
+     "bodyAr": "أسبوعان لكل طرف أو شهر لكل طرف بتاريخ تسليم ثابت. الكتلة الطويلة أفضل للطفل من تناوب أسبوعي طوال الصيف.",
      "tasks": [
       {
        "id": "h2-1",
@@ -472,12 +472,12 @@
      "titleEn": "Record every change of plan",
      "titleAr": "سجّل كل تغيير في الخطة",
      "bodyEn": "A holiday swap agreed in June and forgotten in July is the argument of August. One entry, with the words swap and the new dates.",
-     "bodyAr": "تبديل عطلة اتُّفق عليه في يونيو ونُسي في يوليو هو جدال أغسطس. قيد واحد بكلمة تبديل والتواريخ الجديدة.",
+     "bodyAr": "تسليم عطلة اتُّفق عليه في يونيو ونُسي في يوليو هو جدال أغسطس. قيد واحد بكلمة تسليم والتواريخ الجديدة.",
      "tasks": [
       {
        "id": "h5-1",
        "en": "Add the swap with both dates",
-       "ar": "أضف التبديل بالتاريخين"
+       "ar": "أضف التسليم بالتاريخين"
       }
      ]
     }
@@ -593,7 +593,7 @@
      "titleEn": "Asking for a change",
      "titleAr": "طلب تغيير",
      "bodyEn": "I would like to swap [day] for [day], because [one sentence]. Does that work for you? If yes I will record it as agreed.",
-     "bodyAr": "أرغب بتبديل [يوم] بـ[يوم] لأن [جملة واحدة]. هل يناسبك؟ إن نعم سأسجله كمتّفق عليه.",
+     "bodyAr": "أرغب باستبدال [يوم] بـ[يوم] لأن [جملة واحدة]. هل يناسبك؟ إن نعم سأسجله كمتّفق عليه.",
      "tasks": [
       {
        "id": "ms1-1",
@@ -619,9 +619,9 @@
     {
      "id": "ms3",
      "titleEn": "A missed handover",
-     "titleAr": "تبديل فائت",
+     "titleAr": "تسليم فائت",
      "bodyEn": "I was at [place] at [time] for the handover and the child was not there. I am available again at [time]. Please confirm.",
-     "bodyAr": "كنت في [المكان] الساعة [الوقت] للتبديل ولم يكن الطفل هناك. أنا متاح مرة أخرى الساعة [الوقت]. أرجو التأكيد.",
+     "bodyAr": "كنت في [المكان] الساعة [الوقت] للتسليم ولم يكن الطفل هناك. أنا متاح مرة أخرى الساعة [الوقت]. أرجو التأكيد.",
      "tasks": [
       {
        "id": "ms3-1",

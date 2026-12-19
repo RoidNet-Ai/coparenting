@@ -162,8 +162,10 @@ class _MonthGridState extends State<SignaturePage> {
                     const SizedBox(height: 6),
                     Text(
                       s.t('statementOnlyUnsettled', {
-                        'mine': formatAmount(split.unsettledMineCents / 100, c.currency),
-                        'theirs': formatAmount(split.unsettledTheirsCents / 100, c.currency),
+                        'mine': formatAmount(split.mineCents / 100, c.currency),
+                        'theirs': formatAmount(split.theirsCents / 100, c.currency),
+                        'mineOpen': formatAmount(split.unsettledMineCents / 100, c.currency),
+                        'theirsOpen': formatAmount(split.unsettledTheirsCents / 100, c.currency),
                         'mineHalf': formatAmount(split.myHalfCents / 100, c.currency),
                         'theirsHalf': formatAmount(split.theirHalfCents / 100, c.currency),
                         'balance': formatAmount(balance.abs(), c.currency),
@@ -176,6 +178,11 @@ class _MonthGridState extends State<SignaturePage> {
                         s.tn('statementUnsettledCount', split.unsettledCount),
                         style: theme.textTheme.bodySmall,
                       ),
+                    ],
+                    if (split.settledCount > 0) ...[
+                      const SizedBox(height: 4),
+                      Text(s.t('statementSettledNote'),
+                          style: theme.textTheme.bodySmall),
                     ],
                   ],
                 ),
@@ -406,8 +413,10 @@ class StatementPage extends StatelessWidget {
                 const SizedBox(height: 4),
                 Text(
                   s.t('statementOnlyUnsettled', {
-                    'mine': formatAmount(split.unsettledMineCents / 100, c.currency),
-                    'theirs': formatAmount(split.unsettledTheirsCents / 100, c.currency),
+                    'mine': formatAmount(mine, c.currency),
+                    'theirs': formatAmount(theirs, c.currency),
+                    'mineOpen': formatAmount(split.unsettledMineCents / 100, c.currency),
+                    'theirsOpen': formatAmount(split.unsettledTheirsCents / 100, c.currency),
                     'mineHalf': formatAmount(split.myHalfCents / 100, c.currency),
                     'theirsHalf': formatAmount(split.theirHalfCents / 100, c.currency),
                     'balance': formatAmount(net.abs(), c.currency),

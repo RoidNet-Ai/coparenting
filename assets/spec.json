@@ -4,7 +4,7 @@
  "nameEn": "Co-Parent Calendar & Costs",
  "nameAr": "تقويم الحضانة والمصاريف",
  "taglineEn": "The schedule, the swaps, and what each parent owes",
- "taglineAr": "الجدول والتبديلات وما على كل والد",
+ "taglineAr": "الجدول وعمليات التسليم وما على كل والد",
  "descriptionEn": "A record of parenting time, handovers, shared expenses and receipts between two homes, kept in one timeline you can export if a dispute needs it.",
  "readmeEn": "Two homes need one shared record. This keeps the days, the handover times, the swaps that were agreed, and every shared cost with its receipt, so a conversation about money or time starts from a list instead of a memory. It is a record, not a legal agreement.",
  "motif": "calendar",
@@ -37,7 +37,7 @@
    "labelAr": "ما حدث",
    "required": true,
    "hintEn": "Weekend exchange, school shoes",
-   "hintAr": "تبديل نهاية الأسبوع، حذاء مدرسة"
+   "hintAr": "تسليم نهاية الأسبوع، حذاء مدرسة"
   },
   {
    "id": "kind",
@@ -53,7 +53,7 @@
     {
      "id": "exchange",
      "en": "Handover",
-     "ar": "تبديل"
+     "ar": "تسليم"
     },
     {
      "id": "expense",
@@ -202,7 +202,7 @@
   {
    "id": "days",
    "titleEn": "Days until a handover",
-   "titleAr": "أيام حتى التبديل",
+   "titleAr": "أيام حتى التسليم",
    "bodyEn": "Two dates and the days between them, so a reminder can be set in time.",
    "bodyAr": "تاريخان والأيام بينهما، ليُضبط التذكير في وقته.",
    "inputs": [
@@ -215,7 +215,7 @@
     {
      "id": "to",
      "labelEn": "Handover",
-     "labelAr": "التبديل",
+     "labelAr": "التسليم",
      "type": "date"
     }
    ],
@@ -266,28 +266,28 @@
    "payer_shared": "shared",
    "statementEven": "Nothing owed either way this month.",
    "statementReconcile": "You paid {mine}, the other parent paid {theirs}: {total} of shared costs.",
-   "statementOnlyUnsettled": "Only the costs you have not squared move the balance: half of your {mine} is {mineHalf}, half of their {theirs} is {theirsHalf}, so the balance is {balance}.",
+   "statementOnlyUnsettled": "Of the {mine} you paid, {mineOpen} is still open and half of it is {mineHalf}. Of the {theirs} the other parent paid, {theirsOpen} is still open and half of it is {theirsHalf}. The difference between those two halves is the balance: {balance}.",
    "statementUnsettledCount.one": "{n} shared cost is still open.",
    "statementUnsettledCount.many": "{n} shared costs are still open.",
-   "statementSettledNote": "A cost marked settled was already squared, so it is in the total and not in the balance.",
+   "statementSettledNote": "Settled costs count in the total, not in the balance.",
    "statementOnMonth": "Who owes whom"
   },
   "ar": {
    "intro1Title": "خط زمني واحد لبيتين",
-   "intro1Body": "الأيام والتبديلات والتغييرات والتكاليف المشتركة تُسجل حين تحدث لا تُجادل لاحقاً.",
+   "intro1Body": "الأيام وعمليات التسليم والتغييرات والتكاليف المشتركة تُسجل حين تحدث لا تُجادل لاحقاً.",
    "intro2Title": "مال بإيصاله",
    "intro2Body": "كل تكلفة مشتركة تحفظ صورتها، فيكون التقسيم حساباً لا نقاشاً.",
    "intro3Title": "صدّر حين يهم الأمر",
    "intro3Body": "ملف PDF مؤرخ هو ما يستطيع وسيط أو محامٍ استخدامه فعلاً.",
    "tabSignature": "الشهر",
    "monthGrid": "الشهر في نظرة",
-   "monthGridBody": "الأيام المسجلة والتبديلات والتكاليف المشتركة على تقويم واحد. اضغط يوماً لفتحه.",
+   "monthGridBody": "الأيام المسجلة وعمليات التسليم والتكاليف المشتركة على تقويم واحد. اضغط يوماً لفتحه.",
    "sharedThisMonth": "تكاليف الشهر",
    "monthReconcile": "{parts} = {total} هذا الشهر",
    "weekdays": "ن,ث,ر,خ,ج,س,ح",
    "legendMine": "يومي",
    "legendTheirs": "الوالد الآخر",
-   "legendHandover": "تبديل",
+   "legendHandover": "تسليم",
    "tabRecords": "المصروفات",
    "tabTools": "التقسيم",
    "tabLibrary": "القواعد",
@@ -310,12 +310,12 @@
    "payer_shared": "مشترك",
    "statementEven": "لا شيء مستحق هذه الفترة.",
    "statementReconcile": "دفعت {mine}، ودفع الوالد الآخر {theirs}: {total} من التكاليف المشتركة.",
-   "statementOnlyUnsettled": "لا يحرّك الرصيد إلا التكاليف التي لم تُسوَّ بعد: نصف ما لك {mine} هو {mineHalf}، ونصف ما له {theirs} هو {theirsHalf}، فالرصيد {balance}.",
+   "statementOnlyUnsettled": "من {mine} التي دفعتها، ما زال {mineOpen} مفتوحاً ونصفه {mineHalf}. ومن {theirs} التي دفعها الوالد الآخر، ما زال {theirsOpen} مفتوحاً ونصفه {theirsHalf}. الفرق بين النصفين هو الرصيد: {balance}.",
    "statementUnsettledCount.one": "تكلفة مشتركة واحدة لم تُسوَّ بعد.",
    "statementUnsettledCount.two": "تكلفتان مشتركتان لم تُسوَّا بعد.",
    "statementUnsettledCount.few": "{n} تكاليف مشتركة لم تُسوَّ بعد.",
    "statementUnsettledCount.many": "{n} تكلفة مشتركة لم تُسوَّ بعد.",
-   "statementSettledNote": "التكلفة المعلّمة كمسوّاة سبق تسويتها، فهي في الإجمالي وليست في الرصيد.",
+   "statementSettledNote": "التكاليف المسوّاة في الإجمالي وليست في الرصيد.",
    "statementOnMonth": "ما على كل والد"
   }
  },
@@ -375,9 +375,9 @@
   "subtitleEn": "Schedule and what each owes",
   "subtitleAr": "الجدول وما على كل والد",
   "shortEn": "The schedule, the swaps and what each parent owes, in one record.",
-  "shortAr": "الجدول والتبديلات وما على كل والد، في سجل واحد.",
+  "shortAr": "الجدول وعمليات التسليم وما على كل والد، في سجل واحد.",
   "keywordsEn": "co-parenting,custody,calendar,handover,shared expenses,child support,divorce,offline",
-  "keywordsAr": "حضانة,تقويم,تبديل,مصاريف مشتركة,نفقة,طلاق,سجل,دون,إنترنت",
+  "keywordsAr": "حضانة,تقويم,تسليم,مصاريف مشتركة,نفقة,طلاق,سجل,دون,إنترنت",
   "bodyEn": [
    "The two things that get disputed after a separation, kept in one timeline: the time each parent had, and the money each parent paid.",
    "Parenting time and handovers are recorded with the date, so the schedule is a record rather than a recollection. Shared expenses are recorded with the receipt, whether it was agreed in advance and whether it was settled.",
@@ -387,7 +387,7 @@
   ],
   "bodyAr": [
    "أمران يُتنازع عليهما بعد الانفصال، محفوظان في خط زمني واحد: الوقت الذي قضاه كل والد، والمال الذي دفعه.",
-   "يُسجَّل وقت الحضانة والتبديلات بالتاريخ، فيكون الجدول سجلاً لا ذكرى. وتُسجَّل المصاريف المشتركة مع الإيصال، وهل اتُّفق عليها مسبقاً وهل سُدِّدت.",
+   "يُسجَّل وقت الحضانة وعمليات التسليم بالتاريخ، فيكون الجدول سجلاً لا ذكرى. وتُسجَّل المصاريف المشتركة مع الإيصال، وهل اتُّفق عليها مسبقاً وهل سُدِّدت.",
    "يُصدَّر الخط الزمني ملفاً، وهو ما يطلبه الوسيط أو المحامي، وما لا يستطيع أحد إعادة تركيبه من الرسائل بعد ستة أشهر.",
    "ثلاث حاسبات تغطي الخلافات المتكررة: تقسيم تكلفة مشتركة، والمجموع الشهري الذي حمله كل والد، والأيام التي قضاها.",
    "يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية. يحفظ عشرين سجلاً كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد."
@@ -398,5 +398,5 @@
    "No automatic sync between two parents' phones."
   ]
  },
- "descriptionAr": "سجل لوقت الحضانة والتبديلات والمصاريف المشتركة بين بيتين، في خط زمني واحد قابل للتصدير إذا احتاج الأمر إلى فصل."
+ "descriptionAr": "سجل لوقت الحضانة وعمليات التسليم والمصاريف المشتركة بين بيتين، في خط زمني واحد قابل للتصدير إذا احتاج الأمر إلى فصل."
 }
