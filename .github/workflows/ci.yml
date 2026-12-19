@@ -1,0 +1,46 @@
+# Analyze and test on every push to main. No signing, no store, no release and
+# no secrets: a workflow that needs a secret to answer "does this compile and
+# pass its tests" is the wrong workflow.
+#
+# The version is pinned rather than floated so a Flutter upgrade is a decision
+# someone makes, not something a push discovers. The SDK constraint in
+# pubspec.yaml is ^3.14.0, which is Dart in Flutter 3.50.
+name: ci
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  FLUTTER_NO_INTERACTIVE: true
+
+jobs:
+  analyze-test:
+    name: Analyze and test
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: subosito/flutter-action@v2
+        with:
+          flutter-version: 3.50.3
+          channel: stable
+          cache: true
+
+      - name: pub get
+        run: flutter pub get
+
+      - name: analyze
+        run: flutter analyze
+
+      - name: test
+        run: flutter test
