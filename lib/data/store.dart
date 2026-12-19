@@ -104,6 +104,14 @@ class AppController extends ChangeNotifier {
   final AppSpec spec;
   final ContentPack content;
   final SharedPreferences _prefs;
+  /// Test-only: a controller built from a spec, a content pack and a prefs
+  /// stub, without reading the app's assets. The app itself is always built by
+  /// load(), which owns the first-run seeding; this exists so the store's rules
+  /// can be tested against a state the test sets up itself rather than
+  /// whichever example an app happens to ship.
+  AppController.forTest(AppSpec spec, ContentPack content, SharedPreferences prefs)
+      : this._(spec, content, prefs);
+
 
   late final L _stringsEn;
   late final L _stringsAr;

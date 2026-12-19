@@ -54,5 +54,6 @@
  "test/neutral_term_test.dart",
  "test/renewal_plan_test.dart",
  "test/seed_example_test.dart",
+ "test/store_example_test.dart",
  "test/year_summary_test.dart"
 ]
