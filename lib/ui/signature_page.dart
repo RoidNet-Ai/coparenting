@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
+import '../core/cost_split.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
 import '../ui/record_editor.dart';
@@ -130,6 +131,57 @@ class _MonthGridState extends State<SignaturePage> {
             ],
           ),
           const SizedBox(height: 10),
+          Builder(builder: (context) {
+            // Who owes whom, for the month on screen, from the same records the
+            // calendar above is drawing. Only unsettled costs move the balance:
+            // a cost marked settled was already squared.
+            final split = costSplit(
+              monthRecords,
+              kindField: 'kind',
+              parentField: 'parent',
+              amountField: c.spec.record.amountField,
+              settledField: 'settled',
+            );
+            if (!split.hasAnything) return const SizedBox.shrink();
+            final balance = split.balanceCents / 100;
+            return Padding(
+              padding: const EdgeInsets.only(bottom: 10),
+              child: SectionCard(
+                title: s.t('statementOnMonth'),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Figure(
+                      value: formatAmount(balance.abs(), c.currency),
+                      label: split.even
+                          ? s.t('statementEven')
+                          : (balance > 0 ? s.t('owedToYou') : s.t('youOwe')),
+                      size: 24,
+                      color: split.even ? null : p.primary,
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      s.t('statementOnlyUnsettled', {
+                        'mine': formatAmount(split.unsettledMineCents / 100, c.currency),
+                        'theirs': formatAmount(split.unsettledTheirsCents / 100, c.currency),
+                        'mineHalf': formatAmount(split.myHalfCents / 100, c.currency),
+                        'theirsHalf': formatAmount(split.theirHalfCents / 100, c.currency),
+                        'balance': formatAmount(balance.abs(), c.currency),
+                      }),
+                      style: theme.textTheme.bodySmall,
+                    ),
+                    if (split.unsettledCount > 0) ...[
+                      const SizedBox(height: 4),
+                      Text(
+                        s.tn('statementUnsettledCount', split.unsettledCount),
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            );
+          }),
           SectionCard(
             padding: const EdgeInsets.all(10),
             child: Column(
@@ -287,19 +339,19 @@ class StatementPage extends StatelessWidget {
       return d != null && d.year == today.year && d.month == today.month;
     }).toList();
 
-    num paidBy(String who) => expenses
-        .where((r) => '${r['parent'] ?? ''}' == who)
-        .fold<num>(0, (sum, r) => sum + c.amountOf(r));
-    final mine = paidBy('me');
-    final theirs = paidBy('other');
-    final shared = paidBy('shared');
-    final unsettledMine = expenses
-        .where((r) => '${r['parent'] ?? ''}' == 'me' && r['settled'] != true)
-        .fold<num>(0, (sum, r) => sum + c.amountOf(r));
-    final unsettledTheirs = expenses
-        .where((r) => '${r['parent'] ?? ''}' == 'other' && r['settled'] != true)
-        .fold<num>(0, (sum, r) => sum + c.amountOf(r));
-    final net = (unsettledMine - unsettledTheirs) / 2;
+    // One pass over this month's costs, the same function the month screen
+    // uses, so the two screens can never disagree about who owes whom.
+    final split = costSplit(
+      expenses,
+      kindField: 'kind',
+      parentField: 'parent',
+      amountField: c.spec.record.amountField,
+      settledField: 'settled',
+    );
+    final mine = split.mineCents / 100;
+    final theirs = split.theirsCents / 100;
+    final shared = split.jointCents / 100;
+    final net = split.balanceCents / 100;
 
     return Scaffold(
       appBar: AppBar(title: Text(s.t('statementTitle'))),
@@ -313,6 +365,7 @@ class StatementPage extends StatelessWidget {
           const SizedBox(height: 14),
           SectionCard(
             child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Row(
                   children: [
@@ -335,12 +388,44 @@ class StatementPage extends StatelessWidget {
                 const SizedBox(height: 14),
                 Figure(
                   value: formatAmount(net.abs(), c.currency),
-                  label: net >= 0 ? s.t('owedToYou') : s.t('youOwe'),
+                  label: split.even
+                      ? s.t('statementEven')
+                      : (net > 0 ? s.t('owedToYou') : s.t('youOwe')),
                   size: 26,
                   color: p.primary,
                 ),
                 const SizedBox(height: 8),
-                Text(s.t('halfNote'), style: theme.textTheme.bodySmall),
+                Text(
+                  s.t('statementReconcile', {
+                    'mine': formatAmount(mine, c.currency),
+                    'theirs': formatAmount(theirs, c.currency),
+                    'total': formatAmount(split.totalCents / 100, c.currency),
+                  }),
+                  style: theme.textTheme.bodySmall,
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  s.t('statementOnlyUnsettled', {
+                    'mine': formatAmount(split.unsettledMineCents / 100, c.currency),
+                    'theirs': formatAmount(split.unsettledTheirsCents / 100, c.currency),
+                    'mineHalf': formatAmount(split.myHalfCents / 100, c.currency),
+                    'theirsHalf': formatAmount(split.theirHalfCents / 100, c.currency),
+                    'balance': formatAmount(net.abs(), c.currency),
+                  }),
+                  style: theme.textTheme.bodySmall,
+                ),
+                if (split.unsettledCount > 0) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    s.tn('statementUnsettledCount', split.unsettledCount),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
+                if (split.settledCount > 0) ...[
+                  const SizedBox(height: 4),
+                  Text(s.t('statementSettledNote'),
+                      style: theme.textTheme.bodySmall),
+                ],
               ],
             ),
           ),

@@ -263,7 +263,14 @@
    "open": "Open",
    "payer_me": "you paid",
    "payer_other": "they paid",
-   "payer_shared": "shared"
+   "payer_shared": "shared",
+   "statementEven": "Nothing owed either way this month.",
+   "statementReconcile": "You paid {mine}, the other parent paid {theirs}: {total} of shared costs.",
+   "statementOnlyUnsettled": "Only the costs you have not squared move the balance: half of your {mine} is {mineHalf}, half of their {theirs} is {theirsHalf}, so the balance is {balance}.",
+   "statementUnsettledCount.one": "{n} shared cost is still open.",
+   "statementUnsettledCount.many": "{n} shared costs are still open.",
+   "statementSettledNote": "A cost marked settled was already squared, so it is in the total and not in the balance.",
+   "statementOnMonth": "Who owes whom"
   },
   "ar": {
    "intro1Title": "خط زمني واحد لبيتين",
@@ -300,7 +307,16 @@
    "open": "مفتوح",
    "payer_me": "أنت دفعت",
    "payer_other": "هو دفع",
-   "payer_shared": "مشترك"
+   "payer_shared": "مشترك",
+   "statementEven": "لا شيء مستحق هذه الفترة.",
+   "statementReconcile": "دفعت {mine}، ودفع الوالد الآخر {theirs}: {total} من التكاليف المشتركة.",
+   "statementOnlyUnsettled": "لا يحرّك الرصيد إلا التكاليف التي لم تُسوَّ بعد: نصف ما لك {mine} هو {mineHalf}، ونصف ما له {theirs} هو {theirsHalf}، فالرصيد {balance}.",
+   "statementUnsettledCount.one": "تكلفة مشتركة واحدة لم تُسوَّ بعد.",
+   "statementUnsettledCount.two": "تكلفتان مشتركتان لم تُسوَّا بعد.",
+   "statementUnsettledCount.few": "{n} تكاليف مشتركة لم تُسوَّ بعد.",
+   "statementUnsettledCount.many": "{n} تكلفة مشتركة لم تُسوَّ بعد.",
+   "statementSettledNote": "التكلفة المعلّمة كمسوّاة سبق تسويتها، فهي في الإجمالي وليست في الرصيد.",
+   "statementOnMonth": "ما على كل والد"
   }
  },
  "nav": [
