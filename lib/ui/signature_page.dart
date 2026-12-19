@@ -302,7 +302,11 @@ class _MonthGridState extends State<SignaturePage> {
               ListTile(
                 title: Text('${entry[c.spec.record.titleField] ?? ''}'),
                 subtitle: Text(
-                  '${entry['kind'] ?? ''} · ${formatAmount(c.amountOf(entry), c.currency)}',
+                  [
+                    c.spec.choiceText(
+                        'kind', '${entry['kind'] ?? ''}', c.arabic),
+                    formatAmount(c.amountOf(entry), c.currency),
+                  ].where((part) => part.isNotEmpty).join(' · '),
                 ),
                 onTap: () {
                   Navigator.of(context).pop();
@@ -486,7 +490,18 @@ class StatementPage extends StatelessWidget {
                                 style: theme.textTheme.titleMedium),
                             const SizedBox(height: 4),
                             Text(
-                              '${formatDate(parseDate(r[c.spec.record.dateField]) ?? today, arabic)} · ${s.t('payer_${r['parent'] ?? 'shared'}')}',
+                              [
+                                formatDate(
+                                    parseDate(r[c.spec.record.dateField]) ??
+                                        today,
+                                    arabic),
+                                // The app's own words for who paid, falling
+                                // back to the field's option label: the stored
+                                // value is an id and an id never gets printed.
+                                s.find('payer_${r['parent'] ?? 'shared'}') ??
+                                    c.spec.choiceText('parent',
+                                        '${r['parent'] ?? 'shared'}', arabic),
+                              ].where((part) => part.isNotEmpty).join(' · '),
                               style: theme.textTheme.bodySmall,
                             ),
                           ],
