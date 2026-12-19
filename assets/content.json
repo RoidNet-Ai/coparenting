@@ -191,7 +191,7 @@
      "titleEn": "Agree the split before the spend",
      "titleAr": "اتفق على التقسيم قبل الإنفاق",
      "bodyEn": "Half, or proportional to income, or one parent covers school and the other covers health. Whatever it is, it should be written once and applied the same way.",
-     "bodyAr": "النصف، أو بنسبة الدخل، أو والد للمدرسة وآخر للصحة. أياً كان، يُكتب مرة ويُطبق بالطريقة نفسها.",
+     "bodyAr": "النصف، أو بنسبة الدخل، أو أحد الطرفين للمدرسة والطرف الآخر للصحة. أياً كان، يُكتب مرة ويُطبق بالطريقة نفسها.",
      "tasks": [
       {
        "id": "c2t1",
@@ -406,7 +406,7 @@
      "titleEn": "Alternate the fixed holidays",
      "titleAr": "ناوب على العطلات الثابتة",
      "bodyEn": "Even years with one parent, odd with the other, written once. Alternation is the only rule that feels fair in both directions.",
-     "bodyAr": "السنوات الزوجية مع والد والفردية مع الآخر، مكتوبة مرة. التناوب هو القاعدة الوحيدة التي تبدو عادلة في الاتجاهين.",
+     "bodyAr": "السنوات الزوجية مع أحد الطرفين والفردية مع الطرف الآخر، مكتوبة مرة. التناوب هو القاعدة الوحيدة التي تبدو عادلة في الاتجاهين.",
      "tasks": [
       {
        "id": "h1-1",

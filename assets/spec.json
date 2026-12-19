@@ -4,7 +4,7 @@
  "nameEn": "Co-Parent Calendar & Costs",
  "nameAr": "تقويم الحضانة والمصاريف",
  "taglineEn": "The schedule, the swaps, and what each parent owes",
- "taglineAr": "الجدول وعمليات التسليم وما على كل والد",
+ "taglineAr": "الجدول وعمليات التسليم وما على كل طرف",
  "descriptionEn": "A record of parenting time, handovers, shared expenses and receipts between two homes, kept in one timeline you can export if a dispute needs it.",
  "readmeEn": "Two homes need one shared record. This keeps the days, the handover times, the swaps that were agreed, and every shared cost with its receipt, so a conversation about money or time starts from a list instead of a memory. It is a record, not a legal agreement.",
  "motif": "calendar",
@@ -318,7 +318,7 @@
    "statementUnsettledCount.few": "{n} تكاليف مشتركة لم تُسوَّ بعد.",
    "statementUnsettledCount.many": "{n} تكلفة مشتركة لم تُسوَّ بعد.",
    "statementSettledNote": "التكاليف المسوّاة في الإجمالي وليست في الرصيد.",
-   "statementOnMonth": "ما على كل والد",
+   "statementOnMonth": "ما على كل طرف",
    "statementAllOpen": "كله ما زال مفتوحاً",
    "statementOpenPart": "{amount} ما زال مفتوحاً"
   }
@@ -377,9 +377,9 @@
   "titleEn": "Co-Parent Calendar & Costs",
   "titleAr": "تقويم الحضانة والمصاريف",
   "subtitleEn": "Schedule and what each owes",
-  "subtitleAr": "الجدول وما على كل والد",
+  "subtitleAr": "الجدول وما على كل طرف",
   "shortEn": "The schedule, the swaps and what each parent owes, in one record.",
-  "shortAr": "الجدول وعمليات التسليم وما على كل والد، في سجل واحد.",
+  "shortAr": "الجدول وعمليات التسليم وما على كل طرف، في سجل واحد.",
   "keywordsEn": "co-parenting,custody,calendar,handover,shared expenses,child support,divorce,offline",
   "keywordsAr": "حضانة,تقويم,تسليم,مصاريف مشتركة,نفقة,طلاق,سجل,دون,إنترنت",
   "bodyEn": [
@@ -390,10 +390,10 @@
    "Offline, no account, English and Arabic. It holds twenty records as it stands; the one-time Pro unlock removes the ads and lifts that limit."
   ],
   "bodyAr": [
-   "أمران يُتنازع عليهما بعد الانفصال، محفوظان في خط زمني واحد: الوقت الذي قضاه كل والد، والمال الذي دفعه.",
+   "أمران يُتنازع عليهما بعد الانفصال، محفوظان في خط زمني واحد: الوقت الذي قضاه كل طرف، والمال الذي دفعه.",
    "يُسجَّل وقت الحضانة وعمليات التسليم بالتاريخ، فيكون الجدول سجلاً لا ذكرى. وتُسجَّل المصاريف المشتركة مع الإيصال، وهل اتُّفق عليها مسبقاً وهل سُدِّدت.",
    "يُصدَّر الخط الزمني ملفاً، وهو ما يطلبه الوسيط أو المحامي، وما لا يستطيع أحد إعادة تركيبه من الرسائل بعد ستة أشهر.",
-   "ثلاث حاسبات تغطي الخلافات المتكررة: تقسيم تكلفة مشتركة، والمجموع الشهري الذي حمله كل والد، والأيام التي قضاها.",
+   "ثلاث حاسبات تغطي الخلافات المتكررة: تقسيم تكلفة مشتركة، والمجموع الشهري الذي حمله كل طرف، والأيام التي قضاها.",
    "يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية. يحفظ عشرين سجلاً كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد."
   ],
   "notClaim": [
@@ -698,5 +698,8 @@
     "note": "No portão da escola, 17:00."
    }
   ]
+ },
+ "constants": {
+  "otherPartyAr": "الطرف الآخر"
  }
 }
