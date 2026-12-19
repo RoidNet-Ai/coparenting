@@ -272,7 +272,9 @@
    "statementSettledNote": "Settled costs count in the total, not in the balance.",
    "statementOnMonth": "Who owes whom",
    "statementAllOpen": "all of it is still open",
-   "statementOpenPart": "{amount} is still open"
+   "statementOpenPart": "{amount} is still open",
+   "statementUnsettledCount.two": "{n} shared costs are still open.",
+   "statementUnsettledCount.few": "{n} shared costs are still open."
   },
   "ar": {
    "intro1Title": "خط زمني واحد لبيتين",
