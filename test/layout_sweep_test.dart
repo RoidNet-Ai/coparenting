@@ -3,7 +3,9 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:coparenting/app.dart';
+import 'package:coparenting/core/theme.dart';
 import 'package:coparenting/data/store.dart';
+import 'package:coparenting/ui/profile_page.dart';
 
 /// A screen that throws or overflows on a small phone is broken for everyone
 /// who owns one, and the person testing it never sees it because they hold a
@@ -43,6 +45,24 @@ void main() {
           await tester.tapAt(Offset(x, size.height - 30));
           await tester.pump(const Duration(milliseconds: 300));
           where = '$language ${size.width.toInt()} tab ${nav[i]}';
+          expect(tester.takeException(), isNull, reason: where);
+        }
+
+        // The profile page is pushed rather than tabbed, so it is opened on
+        // its own: it is the page someone reads at 2am, and it has the most
+        // text per row of anything in the app.
+        if (controller.spec.profile != null) {
+          await tester.pumpWidget(AppScope(
+            controller: controller,
+            child: MaterialApp(
+              theme: AppTheme.build(controller.spec, Brightness.light,
+                  arabic: language == 'ar'),
+              locale: Locale(language),
+              home: const ProfilePage(),
+            ),
+          ));
+          await tester.pump(const Duration(milliseconds: 300));
+          where = '$language ${size.width.toInt()} profile page';
           expect(tester.takeException(), isNull, reason: where);
         }
       }

@@ -5,6 +5,7 @@ import '../core/cost_split.dart';
 import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
+import '../ui/profile_page.dart';
 import '../ui/record_editor.dart';
 import '../ui/widgets.dart';
 
@@ -123,8 +124,8 @@ class _MonthGridState extends State<SignaturePage> {
                 // wrong side of the total in Arabic.
                 s.t('monthReconcile', {
                   'formula': bidiIsolated(
-                    '${monthParts.map((v) => formatAmount(v, c.currency)).join(' + ')}'
-                    ' = ${formatAmount(monthTotal, c.currency)}',
+                    '${monthParts.map((v) => formatAmount(v, c.currency, arabic: c.arabic)).join(' + ')}'
+                    ' = ${formatAmount(monthTotal, c.currency, arabic: c.arabic)}',
                   ),
                 }),
                 style: theme.textTheme.bodySmall,
@@ -157,7 +158,7 @@ class _MonthGridState extends State<SignaturePage> {
             String openNote(int openCents) => openCents == 0
                 ? s.t('settled')
                 : s.t('statementOpenPart', {
-                    'amount': formatAmount(openCents / 100, c.currency),
+                    'amount': formatAmount(openCents / 100, c.currency, arabic: c.arabic),
                   });
             // A ledger, not a paragraph: the balance, then the two sides that
             // make it, then the rule that produced it. The arithmetic is on
@@ -170,7 +171,7 @@ class _MonthGridState extends State<SignaturePage> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Figure(
-                      value: formatAmount(balance.abs(), c.currency),
+                      value: formatAmount(balance.abs(), c.currency, arabic: c.arabic),
                       label: split.even
                           ? s.t('statementEven')
                           : (balance > 0 ? s.t('owedToYou') : s.t('youOwe')),
@@ -180,13 +181,13 @@ class _MonthGridState extends State<SignaturePage> {
                     const SizedBox(height: 14),
                     _LedgerLine(
                       label: s.t('paidByMe'),
-                      amount: formatAmount(split.mineCents / 100, c.currency),
+                      amount: formatAmount(split.mineCents / 100, c.currency, arabic: c.arabic),
                       note: openNote(split.unsettledMineCents),
                     ),
                     const SizedBox(height: 10),
                     _LedgerLine(
                       label: s.t('paidByOther'),
-                      amount: formatAmount(split.theirsCents / 100, c.currency),
+                      amount: formatAmount(split.theirsCents / 100, c.currency, arabic: c.arabic),
                       note: openNote(split.unsettledTheirsCents),
                     ),
                     const SizedBox(height: 12),
@@ -209,6 +210,42 @@ class _MonthGridState extends State<SignaturePage> {
               ),
             );
           }),
+          if (c.spec.profile != null)
+            SectionCard(
+              child: InkWell(
+                onTap: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(builder: (_) => const ProfilePage()),
+                ),
+                child: Row(
+                  children: [
+                    Container(
+                      width: 44,
+                      height: 44,
+                      decoration: BoxDecoration(
+                        color: p.primarySoft,
+                        borderRadius: BorderRadius.circular(12),
+                      ),
+                      child: Icon(Icons.badge_outlined, color: p.primary),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(s.t('childCardTitle'),
+                              style: theme.textTheme.titleMedium),
+                          const SizedBox(height: 2),
+                          Text(s.t('childCardBody'),
+                              style: theme.textTheme.bodySmall),
+                        ],
+                      ),
+                    ),
+                    Icon(Icons.chevron_right, color: p.inkSoft),
+                  ],
+                ),
+              ),
+            ),
+          if (c.spec.profile != null) const SizedBox(height: 10),
           SectionCard(
             padding: const EdgeInsets.all(10),
             child: Column(
@@ -312,7 +349,7 @@ class _MonthGridState extends State<SignaturePage> {
                   [
                     c.spec.choiceText(
                         'kind', '${entry['kind'] ?? ''}', c.arabic),
-                    formatAmount(c.amountOf(entry), c.currency),
+                    formatAmount(c.amountOf(entry), c.currency, arabic: c.arabic),
                   ].where((part) => part.isNotEmpty).join(' · '),
                 ),
                 onTap: () {
@@ -402,14 +439,14 @@ class StatementPage extends StatelessWidget {
                   children: [
                     Expanded(
                       child: Figure(
-                        value: formatAmount(mine, c.currency),
+                        value: formatAmount(mine, c.currency, arabic: c.arabic),
                         label: s.t('paidByMe'),
                         size: 22,
                       ),
                     ),
                     Expanded(
                       child: Figure(
-                        value: formatAmount(theirs, c.currency),
+                        value: formatAmount(theirs, c.currency, arabic: c.arabic),
                         label: s.t('paidByOther'),
                         size: 22,
                       ),
@@ -418,7 +455,7 @@ class StatementPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 Figure(
-                  value: formatAmount(net.abs(), c.currency),
+                  value: formatAmount(net.abs(), c.currency, arabic: c.arabic),
                   label: split.even
                       ? s.t('statementEven')
                       : (net > 0 ? s.t('owedToYou') : s.t('youOwe')),
@@ -428,22 +465,22 @@ class StatementPage extends StatelessWidget {
                 const SizedBox(height: 8),
                 Text(
                   s.t('statementReconcile', {
-                    'mine': formatAmount(mine, c.currency),
-                    'theirs': formatAmount(theirs, c.currency),
-                    'total': formatAmount(split.totalCents / 100, c.currency),
+                    'mine': formatAmount(mine, c.currency, arabic: c.arabic),
+                    'theirs': formatAmount(theirs, c.currency, arabic: c.arabic),
+                    'total': formatAmount(split.totalCents / 100, c.currency, arabic: c.arabic),
                   }),
                   style: theme.textTheme.bodySmall,
                 ),
                 const SizedBox(height: 4),
                 Text(
                   s.t('statementOnlyUnsettled', {
-                    'mine': formatAmount(mine, c.currency),
-                    'theirs': formatAmount(theirs, c.currency),
+                    'mine': formatAmount(mine, c.currency, arabic: c.arabic),
+                    'theirs': formatAmount(theirs, c.currency, arabic: c.arabic),
                     'mineOpen': openPhrase(split.unsettledMineCents, split.mineCents, c.currency, s),
                     'theirsOpen': openPhrase(split.unsettledTheirsCents, split.theirsCents, c.currency, s),
-                    'mineHalf': formatAmount(split.myHalfCents / 100, c.currency),
-                    'theirsHalf': formatAmount(split.theirHalfCents / 100, c.currency),
-                    'balance': formatAmount(net.abs(), c.currency),
+                    'mineHalf': formatAmount(split.myHalfCents / 100, c.currency, arabic: c.arabic),
+                    'theirsHalf': formatAmount(split.theirHalfCents / 100, c.currency, arabic: c.arabic),
+                    'balance': formatAmount(net.abs(), c.currency, arabic: c.arabic),
                   }),
                   style: theme.textTheme.bodySmall,
                 ),
@@ -465,7 +502,7 @@ class StatementPage extends StatelessWidget {
           if (shared > 0) ...[
             const SizedBox(height: 8),
             Text(
-              '${s.t('sharedPot')}: ${formatAmount(shared, c.currency)}',
+              '${s.t('sharedPot')}: ${formatAmount(shared, c.currency, arabic: c.arabic)}',
               style: theme.textTheme.bodySmall,
             ),
           ],
@@ -517,7 +554,7 @@ class StatementPage extends StatelessWidget {
                       Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
-                          Text(formatAmount(c.amountOf(r), c.currency),
+                          Text(formatAmount(c.amountOf(r), c.currency, arabic: c.arabic),
                               style: theme.textTheme.titleMedium),
                           const SizedBox(height: 4),
                           Pill(

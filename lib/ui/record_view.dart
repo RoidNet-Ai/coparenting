@@ -127,7 +127,7 @@ class RecordTile extends StatelessWidget {
             if (showAmount && hasAmount) ...[
               const SizedBox(width: 8),
               Text(
-                formatAmount(amount, c.currency),
+                formatAmount(amount, c.currency, arabic: c.arabic),
                 style: theme.textTheme.titleMedium,
               ),
             ],

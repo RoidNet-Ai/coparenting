@@ -29,6 +29,255 @@
   "groupField": "parent",
   "doneField": "settled"
  },
+ "profile": {
+  "titleEn": "The child's details",
+  "titleAr": "بيانات الطفل",
+  "introEn": "Written once, read when it matters: a sitter's first evening, a school nurse's call, the other parent asking which doctor. Copy the page as a message and it works for whoever has the child tonight, whether or not they have this app.",
+  "introAr": "تُكتب مرة وتُقرأ حين يهم الأمر: أول مساء لمربية، اتصال من ممرضة المدرسة، أو سؤال الطرف الآخر عن الطبيب. انسخ الصفحة كرسالة فتعمل مع من يكون مع الطفل الليلة، سواء كان عنده هذا التطبيق أو لا.",
+  "groups": [
+   {
+    "id": "school",
+    "titleEn": "School",
+    "titleAr": "المدرسة",
+    "fields": [
+     {
+      "id": "schoolName",
+      "labelEn": "School name",
+      "labelAr": "اسم المدرسة",
+      "hintEn": "As it appears on letters",
+      "hintAr": "كما يظهر في الرسائل"
+     },
+     {
+      "id": "schoolYear",
+      "labelEn": "Year and class",
+      "labelAr": "الصف والفصل",
+      "hintEn": "Year 4, class B",
+      "hintAr": "الصف الرابع، شعبة ب"
+     },
+     {
+      "id": "teacher",
+      "labelEn": "Teacher",
+      "labelAr": "المعلمة/المعلم",
+      "hintEn": "Name and how to reach them",
+      "hintAr": "الاسم وطريقة الوصول"
+     },
+     {
+      "id": "schoolPhone",
+      "labelEn": "School office",
+      "labelAr": "مكتب المدرسة",
+      "hintEn": "The number that answers at 8am",
+      "hintAr": "الرقم الذي يُجيب صباحاً"
+     },
+     {
+      "id": "schoolHours",
+      "labelEn": "School day",
+      "labelAr": "اليوم الدراسي",
+      "hintEn": "08:15 to 15:00",
+      "hintAr": "08:15 إلى 15:00"
+     },
+     {
+      "id": "transport",
+      "labelEn": "Getting there",
+      "labelAr": "الوصول",
+      "hintEn": "Bus 14 from the corner, or collected by",
+      "hintAr": "حافلة 14 من الزاوية، أو يستلمه"
+     },
+     {
+      "id": "termDates",
+      "labelEn": "Term dates and closures",
+      "labelAr": "مواعيد الفصول والإغلاقات",
+      "hintEn": "Half-term, inset days, last day of term",
+      "hintAr": "منتصف الفصل، أيام التدريب، آخر يوم",
+      "type": "long"
+     }
+    ]
+   },
+   {
+    "id": "health",
+    "titleEn": "Health",
+    "titleAr": "الصحة",
+    "fields": [
+     {
+      "id": "doctor",
+      "labelEn": "Doctor",
+      "labelAr": "الطبيب",
+      "hintEn": "Practice name and doctor",
+      "hintAr": "اسم العيادة والطبيب"
+     },
+     {
+      "id": "doctorPhone",
+      "labelEn": "Doctor's number",
+      "labelAr": "رقم الطبيب",
+      "hintEn": "The one that gets an appointment",
+      "hintAr": "الرقم الذي يحصل على موعد"
+     },
+     {
+      "id": "dentist",
+      "labelEn": "Dentist",
+      "labelAr": "طبيب الأسنان",
+      "hintEn": "Name and number",
+      "hintAr": "الاسم والرقم"
+     },
+     {
+      "id": "allergies",
+      "labelEn": "Allergies",
+      "labelAr": "الحساسية",
+      "hintEn": "What, and what happens",
+      "hintAr": "ماذا، وماذا يحدث",
+      "type": "long"
+     },
+     {
+      "id": "medication",
+      "labelEn": "Medication",
+      "labelAr": "الأدوية",
+      "hintEn": "Dose, when, and where it is kept",
+      "hintAr": "الجرعة والوقت ومكان الحفظ",
+      "type": "long"
+     },
+     {
+      "id": "conditions",
+      "labelEn": "Ongoing conditions",
+      "labelAr": "حالات مستمرة",
+      "hintEn": "Asthma, eczema, anything a sitter should know",
+      "hintAr": "ربو، أكزيما، أي شيء يجب أن تعرفه المربية",
+      "type": "long"
+     },
+     {
+      "id": "bloodType",
+      "labelEn": "Blood type",
+      "labelAr": "فصيلة الدم",
+      "hintEn": "Only if you know it",
+      "hintAr": "إن كنت تعرفها فقط"
+     },
+     {
+      "id": "insurance",
+      "labelEn": "Insurance and policy number",
+      "labelAr": "التأمين ورقم البوليصة",
+      "hintEn": "Company, policy, and the card's expiry",
+      "hintAr": "الشركة والبوليصة وتاريخ انتهاء البطاقة"
+     }
+    ]
+   },
+   {
+    "id": "emergency",
+    "titleEn": "Who to call",
+    "titleAr": "من تتصل به",
+    "fields": [
+     {
+      "id": "contact1",
+      "labelEn": "First contact",
+      "labelAr": "جهة الاتصال الأولى",
+      "hintEn": "Name, relation, number",
+      "hintAr": "الاسم، الصلة، الرقم"
+     },
+     {
+      "id": "contact2",
+      "labelEn": "Second contact",
+      "labelAr": "جهة الاتصال الثانية",
+      "hintEn": "Someone who is not the other parent",
+      "hintAr": "شخص غير الطرف الآخر"
+     },
+     {
+      "id": "otherParent",
+      "labelEn": "The other parent",
+      "labelAr": "الطرف الآخر",
+      "hintEn": "Number to use for the child's matters",
+      "hintAr": "الرقم المستخدم لأمور الطفل"
+     },
+     {
+      "id": "hospital",
+      "labelEn": "Hospital",
+      "labelAr": "المستشفى",
+      "hintEn": "Where the child is registered",
+      "hintAr": "المكان المسجل فيه الطفل"
+     },
+     {
+      "id": "consent",
+      "labelEn": "Treatment consent",
+      "labelAr": "الموافقة على العلاج",
+      "hintEn": "What a sitter may agree to without calling you",
+      "hintAr": "ما يمكن للمربية الموافقة عليه دون اتصال",
+      "type": "long"
+     }
+    ]
+   },
+   {
+    "id": "everyday",
+    "titleEn": "The ordinary day",
+    "titleAr": "اليوم العادي",
+    "fields": [
+     {
+      "id": "bedtime",
+      "labelEn": "Bedtime",
+      "labelAr": "وقت النوم",
+      "hintEn": "And what happens before it",
+      "hintAr": "وما يحدث قبله"
+     },
+     {
+      "id": "food",
+      "labelEn": "Food",
+      "labelAr": "الطعام",
+      "hintEn": "What they eat, what they refuse, what is not allowed",
+      "hintAr": "ماذا يأكل، وماذا يرفض، وما هو ممنوع",
+      "type": "long"
+     },
+     {
+      "id": "comfort",
+      "labelEn": "What settles them",
+      "labelAr": "ما يهدّئه",
+      "hintEn": "The blanket, the song, the walk",
+      "hintAr": "البطانية، الأغنية، المشي"
+     },
+     {
+      "id": "screens",
+      "labelEn": "Screens and routines",
+      "labelAr": "الشاشات والروتين",
+      "hintEn": "The rule you actually keep",
+      "hintAr": "القاعدة التي تلتزم بها فعلاً"
+     },
+     {
+      "id": "schoolRun",
+      "labelEn": "Who does the school run",
+      "labelAr": "من يوصل للمدرسة",
+      "hintEn": "Monday to Friday, in order",
+      "hintAr": "من الاثنين إلى الجمعة، بالترتيب",
+      "type": "long"
+     }
+    ]
+   },
+   {
+    "id": "dates",
+    "titleEn": "Dates that repeat",
+    "titleAr": "مواعيد تتكرر",
+    "fields": [
+     {
+      "id": "birthday",
+      "labelEn": "Birthday",
+      "labelAr": "عيد الميلاد",
+      "hintEn": "Day and month",
+      "hintAr": "اليوم والشهر",
+      "type": "date"
+     },
+     {
+      "id": "renewals",
+      "labelEn": "Renewals",
+      "labelAr": "التجديدات",
+      "hintEn": "Passport, insurance, school registration",
+      "hintAr": "الجواز، التأمين، تسجيل المدرسة",
+      "type": "long"
+     },
+     {
+      "id": "review",
+      "labelEn": "Next review or hearing",
+      "labelAr": "المراجعة أو الجلسة القادمة",
+      "hintEn": "If there is one, and where",
+      "hintAr": "إن وُجدت، وأين",
+      "type": "date"
+     }
+    ]
+   }
+  ]
+ },
  "fields": [
   {
    "id": "item",
@@ -248,6 +497,9 @@
    "tabTools": "Tools",
    "tabLibrary": "Guide",
    "tabSettings": "Settings",
+   "childCardTitle": "The child's details",
+   "childCardBody": "School, doctor, insurance and who to call, on one page you can copy into a message.",
+   "childCardAction": "Open the page",
    "statement": "Statement",
    "statementTitle": "Shared costs",
    "statementFor": "Month of",
@@ -296,6 +548,9 @@
    "tabTools": "الأدوات",
    "tabLibrary": "الدليل",
    "tabSettings": "الإعدادات",
+   "childCardTitle": "بيانات الطفل",
+   "childCardBody": "المدرسة والطبيب والتأمين ومن تتصل به، في صفحة واحدة يمكنك نسخها في رسالة.",
+   "childCardAction": "افتح الصفحة",
    "statement": "كشف",
    "statementTitle": "المصروف المشترك",
    "statementFor": "شهر",

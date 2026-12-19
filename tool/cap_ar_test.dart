@@ -7,6 +7,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'package:coparenting/app.dart';
 import 'package:coparenting/data/store.dart';
+import 'package:coparenting/core/theme.dart';
+import 'package:coparenting/ui/profile_page.dart';
 
 /// Renders every screen to a PNG under tool/shots/, so a change can be looked
 /// at instead of reasoned about. Run:
@@ -83,6 +85,21 @@ void main() {
       await tester.tapAt(Offset(x, 844 - 32));
       await tester.pump(const Duration(milliseconds: 400));
       await shot('${i + 1}_${nav[i]}');
+    }
+
+    if (controller.spec.profile != null) {
+      await tester.pumpWidget(AppScope(
+        controller: controller,
+        child: MaterialApp(
+          debugShowCheckedModeBanner: false,
+          theme: AppTheme.build(controller.spec, Brightness.light,
+              arabic: controller.arabic),
+          locale: Locale(controller.arabic ? 'ar' : 'en'),
+          home: const ProfilePage(),
+        ),
+      ));
+      await tester.pump(const Duration(milliseconds: 300));
+      await shot('9_profile');
     }
   });
 }
