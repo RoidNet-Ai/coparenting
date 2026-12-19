@@ -5,6 +5,8 @@ import 'package:flutter/services.dart' show rootBundle;
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../core/seed_example.dart';
+
 import '../core/l10n.dart';
 import 'spec.dart';
 
@@ -137,15 +139,19 @@ class AppController extends ChangeNotifier {
     controller.language = prefs.getString('language') ?? 'system';
     controller.currency = prefs.getString('currency') ?? controller.spec.defaultCurrency;
     controller.records = controller._decodeRecords(prefs.getString('records'));
+    final example = seedExampleFor(
+      specJson as Map<String, dynamic>,
+      seedLanguage(controller.language),
+    );
     // A first run opens on the app's own worked example, once. After that the
     // person's own records are the only ones there.
     if (controller.records.isEmpty &&
-        controller.spec.example.isNotEmpty &&
+        example.isNotEmpty &&
         !(prefs.getBool('example_seeded') ?? false)) {
       controller.records = [
-        for (var i = 0; i < controller.spec.example.length; i++)
+        for (var i = 0; i < example.length; i++)
           {
-            ...Map<String, dynamic>.from(controller.spec.example[i]),
+            ...example[i],
             'id': 'example-${i + 1}',
             'example': true,
           },
@@ -299,10 +305,33 @@ class AppController extends ChangeNotifier {
     return {for (final e in entries) e.key: e.value};
   }
 
+  /// True for a record the app seeded as its worked example. The example is
+  /// read-only: editing it in place would either be wiped by Clear or silently
+  /// fork into the person's own list, and both lose their work.
+  static bool isExampleRecord(Map<String, dynamic> record) =>
+      record['example'] == true;
+
+  /// A real record made from the example: same values, a fresh id, no example
+  /// mark. This is the only way out of the example, and it is explicit.
+  Future<Map<String, dynamic>> startFromExample(Map<String, dynamic> record) async {
+    final copy = Map<String, dynamic>.from(record)
+      ..remove('example')
+      ..['id'] = DateTime.now().microsecondsSinceEpoch.toString();
+    records.add(copy);
+    await _persistRecords();
+    notifyListeners();
+    return copy;
+  }
+
   Future<void> saveRecord(Map<String, dynamic> record) async {
     final id = record['id'];
     final index = records.indexWhere((r) => r['id'] == id);
-    if (index >= 0) {
+    if (index >= 0 && isExampleRecord(records[index]) && !isExampleRecord(record)) {
+      // An edit aimed at an example becomes a real record instead of
+      // overwriting the example in place: the example stays, and the person's
+      // change is theirs and survives Clear.
+      records.add(record);
+    } else if (index >= 0) {
       records[index] = record;
     } else {
       records.add(record);

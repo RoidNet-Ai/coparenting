@@ -402,5 +402,301 @@
    "No automatic sync between two parents' phones."
   ]
  },
- "descriptionAr": "سجل لوقت الحضانة وعمليات التسليم والمصاريف المشتركة بين بيتين، في خط زمني واحد قابل للتصدير إذا احتاج الأمر إلى فصل."
+ "descriptionAr": "سجل لوقت الحضانة وعمليات التسليم والمصاريف المشتركة بين بيتين، في خط زمني واحد قابل للتصدير إذا احتاج الأمر إلى فصل.",
+ "exampleI18n": {
+  "en": [
+   {
+    "item": "School bus, December",
+    "kind": "expense",
+    "parent": "me",
+    "amount": 1800,
+    "date": "2026-12-01",
+    "agreed": true,
+    "settled": false,
+    "note": ""
+   },
+   {
+    "item": "Dentist",
+    "kind": "expense",
+    "parent": "other",
+    "amount": 2400,
+    "date": "2026-12-05",
+    "agreed": true,
+    "settled": false,
+    "note": "Filling, second visit due."
+   },
+   {
+    "item": "Winter coat",
+    "kind": "expense",
+    "parent": "me",
+    "amount": 1200,
+    "date": "2026-12-08",
+    "agreed": true,
+    "settled": true,
+    "note": ""
+   },
+   {
+    "item": "Handover, Friday",
+    "kind": "exchange",
+    "parent": "shared",
+    "amount": 0,
+    "date": "2026-12-12",
+    "agreed": true,
+    "settled": true,
+    "note": "At the school gate, 17:00."
+   }
+  ],
+  "ar": [
+   {
+    "item": "حافلة المدرسة، ديسمبر",
+    "kind": "expense",
+    "parent": "me",
+    "amount": 1800,
+    "date": "2026-12-01",
+    "agreed": true,
+    "settled": false,
+    "note": ""
+   },
+   {
+    "item": "طبيب الأسنان",
+    "kind": "expense",
+    "parent": "other",
+    "amount": 2400,
+    "date": "2026-12-05",
+    "agreed": true,
+    "settled": false,
+    "note": "حشوة، زيارة ثانية متبقية."
+   },
+   {
+    "item": "معطف الشتاء",
+    "kind": "expense",
+    "parent": "me",
+    "amount": 1200,
+    "date": "2026-12-08",
+    "agreed": true,
+    "settled": true,
+    "note": ""
+   },
+   {
+    "item": "التسليم، الجمعة",
+    "kind": "exchange",
+    "parent": "shared",
+    "amount": 0,
+    "date": "2026-12-12",
+    "agreed": true,
+    "settled": true,
+    "note": "عند بوابة المدرسة، 17:00."
+   }
+  ],
+  "de": [
+   {
+    "item": "Schulbus, Dezember",
+    "kind": "expense",
+    "parent": "me",
+    "amount": 1800,
+    "date": "2026-12-01",
+    "agreed": true,
+    "settled": false,
+    "note": ""
+   },
+   {
+    "item": "Zahnarzt",
+    "kind": "expense",
+    "parent": "other",
+    "amount": 2400,
+    "date": "2026-12-05",
+    "agreed": true,
+    "settled": false,
+    "note": "Füllung, zweiter Termin offen."
+   },
+   {
+    "item": "Wintermantel",
+    "kind": "expense",
+    "parent": "me",
+    "amount": 1200,
+    "date": "2026-12-08",
+    "agreed": true,
+    "settled": true,
+    "note": ""
+   },
+   {
+    "item": "Übergabe, Freitag",
+    "kind": "exchange",
+    "parent": "shared",
+    "amount": 0,
+    "date": "2026-12-12",
+    "agreed": true,
+    "settled": true,
+    "note": "Am Schultor, 17:00."
+   }
+  ],
+  "tr": [
+   {
+    "item": "Okul servisi, Aralık",
+    "kind": "expense",
+    "parent": "me",
+    "amount": 1800,
+    "date": "2026-12-01",
+    "agreed": true,
+    "settled": false,
+    "note": ""
+   },
+   {
+    "item": "Dişçi",
+    "kind": "expense",
+    "parent": "other",
+    "amount": 2400,
+    "date": "2026-12-05",
+    "agreed": true,
+    "settled": false,
+    "note": "Dolgu, ikinci randevu kaldı."
+   },
+   {
+    "item": "Kış montu",
+    "kind": "expense",
+    "parent": "me",
+    "amount": 1200,
+    "date": "2026-12-08",
+    "agreed": true,
+    "settled": true,
+    "note": ""
+   },
+   {
+    "item": "Teslim, Cuma",
+    "kind": "exchange",
+    "parent": "shared",
+    "amount": 0,
+    "date": "2026-12-12",
+    "agreed": true,
+    "settled": true,
+    "note": "Okul kapısında, 17:00."
+   }
+  ],
+  "fr": [
+   {
+    "item": "Bus scolaire, décembre",
+    "kind": "expense",
+    "parent": "me",
+    "amount": 1800,
+    "date": "2026-12-01",
+    "agreed": true,
+    "settled": false,
+    "note": ""
+   },
+   {
+    "item": "Dentiste",
+    "kind": "expense",
+    "parent": "other",
+    "amount": 2400,
+    "date": "2026-12-05",
+    "agreed": true,
+    "settled": false,
+    "note": "Plombage, deuxième rendez-vous à venir."
+   },
+   {
+    "item": "Manteau d'hiver",
+    "kind": "expense",
+    "parent": "me",
+    "amount": 1200,
+    "date": "2026-12-08",
+    "agreed": true,
+    "settled": true,
+    "note": ""
+   },
+   {
+    "item": "Passation, vendredi",
+    "kind": "exchange",
+    "parent": "shared",
+    "amount": 0,
+    "date": "2026-12-12",
+    "agreed": true,
+    "settled": true,
+    "note": "Au portail de l'école, 17h00."
+   }
+  ],
+  "es": [
+   {
+    "item": "Autobús escolar, diciembre",
+    "kind": "expense",
+    "parent": "me",
+    "amount": 1800,
+    "date": "2026-12-01",
+    "agreed": true,
+    "settled": false,
+    "note": ""
+   },
+   {
+    "item": "Dentista",
+    "kind": "expense",
+    "parent": "other",
+    "amount": 2400,
+    "date": "2026-12-05",
+    "agreed": true,
+    "settled": false,
+    "note": "Empaste, queda una segunda cita."
+   },
+   {
+    "item": "Abrigo de invierno",
+    "kind": "expense",
+    "parent": "me",
+    "amount": 1200,
+    "date": "2026-12-08",
+    "agreed": true,
+    "settled": true,
+    "note": ""
+   },
+   {
+    "item": "Entrega, viernes",
+    "kind": "exchange",
+    "parent": "shared",
+    "amount": 0,
+    "date": "2026-12-12",
+    "agreed": true,
+    "settled": true,
+    "note": "En la puerta del colegio, 17:00."
+   }
+  ],
+  "pt": [
+   {
+    "item": "Autocarro escolar, dezembro",
+    "kind": "expense",
+    "parent": "me",
+    "amount": 1800,
+    "date": "2026-12-01",
+    "agreed": true,
+    "settled": false,
+    "note": ""
+   },
+   {
+    "item": "Dentista",
+    "kind": "expense",
+    "parent": "other",
+    "amount": 2400,
+    "date": "2026-12-05",
+    "agreed": true,
+    "settled": false,
+    "note": "Restauração, falta a segunda consulta."
+   },
+   {
+    "item": "Casaco de inverno",
+    "kind": "expense",
+    "parent": "me",
+    "amount": 1200,
+    "date": "2026-12-08",
+    "agreed": true,
+    "settled": true,
+    "note": ""
+   },
+   {
+    "item": "Antrega, sexta",
+    "kind": "exchange",
+    "parent": "shared",
+    "amount": 0,
+    "date": "2026-12-12",
+    "agreed": true,
+    "settled": true,
+    "note": "No portão da escola, 17:00."
+   }
+  ]
+ }
 }
