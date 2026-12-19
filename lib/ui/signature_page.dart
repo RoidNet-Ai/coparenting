@@ -2,10 +2,21 @@ import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
 import '../core/cost_split.dart';
+import '../core/l10n.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
 import '../ui/record_editor.dart';
 import '../ui/widgets.dart';
+
+/// "all of it is still open" when the whole amount is unsettled, so the same
+/// figure does not appear twice in one clause ("of the $2,400 you paid, $2,400
+/// is still open" reads like a mistake).
+String openPhrase(int openCents, int paidCents, String currency, L s) =>
+    openCents == paidCents && paidCents > 0
+        ? s.t('statementAllOpen')
+        : s.t('statementOpenPart', {
+            'amount': formatAmount(openCents / 100, currency),
+          });
 
 /// The month at a glance: recorded days, handovers and shared costs on one
 /// calendar, because a co-parenting argument is almost always about a date.
@@ -111,11 +122,14 @@ class _MonthGridState extends State<SignaturePage> {
             Padding(
               padding: const EdgeInsets.only(top: 6),
               child: Text(
+                // One LTR isolate around the whole formula: without it the
+                // equals sign flips the run and the currency sign lands on the
+                // wrong side of the total in Arabic.
                 s.t('monthReconcile', {
-                  'parts': monthParts
-                      .map((v) => formatAmount(v, c.currency))
-                      .join(' + '),
-                  'total': formatAmount(monthTotal, c.currency),
+                  'formula': bidiIsolated(
+                    '${monthParts.map((v) => formatAmount(v, c.currency)).join(' + ')}'
+                    ' = ${formatAmount(monthTotal, c.currency)}',
+                  ),
                 }),
                 style: theme.textTheme.bodySmall,
               ),
@@ -160,30 +174,29 @@ class _MonthGridState extends State<SignaturePage> {
                       color: split.even ? null : p.primary,
                     ),
                     const SizedBox(height: 6),
+                    if (split.unsettledCount > 0)
+                      Text(
+                        s.tn('statementUnsettledCount', split.unsettledCount),
+                        style: theme.textTheme.bodySmall,
+                      ),
+                    if (split.settledCount > 0) ...[
+                      const SizedBox(height: 4),
+                      Text(s.t('statementSettledNote'),
+                          style: theme.textTheme.bodySmall),
+                    ],
+                    const SizedBox(height: 8),
                     Text(
                       s.t('statementOnlyUnsettled', {
                         'mine': formatAmount(split.mineCents / 100, c.currency),
                         'theirs': formatAmount(split.theirsCents / 100, c.currency),
-                        'mineOpen': formatAmount(split.unsettledMineCents / 100, c.currency),
-                        'theirsOpen': formatAmount(split.unsettledTheirsCents / 100, c.currency),
+                        'mineOpen': openPhrase(split.unsettledMineCents, split.mineCents, c.currency, s),
+                        'theirsOpen': openPhrase(split.unsettledTheirsCents, split.theirsCents, c.currency, s),
                         'mineHalf': formatAmount(split.myHalfCents / 100, c.currency),
                         'theirsHalf': formatAmount(split.theirHalfCents / 100, c.currency),
                         'balance': formatAmount(balance.abs(), c.currency),
                       }),
                       style: theme.textTheme.bodySmall,
                     ),
-                    if (split.unsettledCount > 0) ...[
-                      const SizedBox(height: 4),
-                      Text(
-                        s.tn('statementUnsettledCount', split.unsettledCount),
-                        style: theme.textTheme.bodySmall,
-                      ),
-                    ],
-                    if (split.settledCount > 0) ...[
-                      const SizedBox(height: 4),
-                      Text(s.t('statementSettledNote'),
-                          style: theme.textTheme.bodySmall),
-                    ],
                   ],
                 ),
               ),
@@ -415,8 +428,8 @@ class StatementPage extends StatelessWidget {
                   s.t('statementOnlyUnsettled', {
                     'mine': formatAmount(mine, c.currency),
                     'theirs': formatAmount(theirs, c.currency),
-                    'mineOpen': formatAmount(split.unsettledMineCents / 100, c.currency),
-                    'theirsOpen': formatAmount(split.unsettledTheirsCents / 100, c.currency),
+                    'mineOpen': openPhrase(split.unsettledMineCents, split.mineCents, c.currency, s),
+                    'theirsOpen': openPhrase(split.unsettledTheirsCents, split.theirsCents, c.currency, s),
                     'mineHalf': formatAmount(split.myHalfCents / 100, c.currency),
                     'theirsHalf': formatAmount(split.theirHalfCents / 100, c.currency),
                     'balance': formatAmount(net.abs(), c.currency),

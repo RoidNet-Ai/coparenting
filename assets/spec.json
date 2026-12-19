@@ -239,7 +239,7 @@
    "monthGrid": "The month at a glance",
    "monthGridBody": "Recorded days, handovers and shared costs on one calendar. Tap a day to open it.",
    "sharedThisMonth": "Costs this month",
-   "monthReconcile": "{parts} = {total} this month",
+   "monthReconcile": "{formula} this month",
    "weekdays": "M,T,W,T,F,S,S",
    "legendMine": "My day",
    "legendTheirs": "Other parent",
@@ -266,11 +266,13 @@
    "payer_shared": "shared",
    "statementEven": "Nothing owed either way this month.",
    "statementReconcile": "You paid {mine}, the other parent paid {theirs}: {total} of shared costs.",
-   "statementOnlyUnsettled": "Of the {mine} you paid, {mineOpen} is still open and half of it is {mineHalf}. Of the {theirs} the other parent paid, {theirsOpen} is still open and half of it is {theirsHalf}. The difference between those two halves is the balance: {balance}.",
+   "statementOnlyUnsettled": "Of the {mine} you paid, {mineOpen} and half of it is {mineHalf}. Of the {theirs} the other parent paid, {theirsOpen} and half of it is {theirsHalf}. The difference between those two halves is the balance: {balance}.",
    "statementUnsettledCount.one": "{n} shared cost is still open.",
    "statementUnsettledCount.many": "{n} shared costs are still open.",
    "statementSettledNote": "Settled costs count in the total, not in the balance.",
-   "statementOnMonth": "Who owes whom"
+   "statementOnMonth": "Who owes whom",
+   "statementAllOpen": "all of it is still open",
+   "statementOpenPart": "{amount} is still open"
   },
   "ar": {
    "intro1Title": "خط زمني واحد لبيتين",
@@ -283,7 +285,7 @@
    "monthGrid": "الشهر في نظرة",
    "monthGridBody": "الأيام المسجلة وعمليات التسليم والتكاليف المشتركة على تقويم واحد. اضغط يوماً لفتحه.",
    "sharedThisMonth": "تكاليف الشهر",
-   "monthReconcile": "{parts} = {total} هذا الشهر",
+   "monthReconcile": "{formula} هذا الشهر",
    "weekdays": "ن,ث,ر,خ,ج,س,ح",
    "legendMine": "يومي",
    "legendTheirs": "الوالد الآخر",
@@ -310,13 +312,15 @@
    "payer_shared": "مشترك",
    "statementEven": "لا شيء مستحق هذه الفترة.",
    "statementReconcile": "دفعت {mine}، ودفع الوالد الآخر {theirs}: {total} من التكاليف المشتركة.",
-   "statementOnlyUnsettled": "من {mine} التي دفعتها، ما زال {mineOpen} مفتوحاً ونصفه {mineHalf}. ومن {theirs} التي دفعها الوالد الآخر، ما زال {theirsOpen} مفتوحاً ونصفه {theirsHalf}. الفرق بين النصفين هو الرصيد: {balance}.",
+   "statementOnlyUnsettled": "من {mine} الذي دفعته، {mineOpen} ونصفه {mineHalf}. ومن {theirs} الذي دفعه الوالد الآخر، {theirsOpen} ونصفه {theirsHalf}. الفرق بين النصفين هو الرصيد: {balance}.",
    "statementUnsettledCount.one": "تكلفة مشتركة واحدة لم تُسوَّ بعد.",
-   "statementUnsettledCount.two": "تكلفتان مشتركتان لم تُسوَّا بعد.",
+   "statementUnsettledCount.two": "تكلفتان مشتركتان لم تُسوَّيا بعد.",
    "statementUnsettledCount.few": "{n} تكاليف مشتركة لم تُسوَّ بعد.",
    "statementUnsettledCount.many": "{n} تكلفة مشتركة لم تُسوَّ بعد.",
    "statementSettledNote": "التكاليف المسوّاة في الإجمالي وليست في الرصيد.",
-   "statementOnMonth": "ما على كل والد"
+   "statementOnMonth": "ما على كل والد",
+   "statementAllOpen": "كله ما زال مفتوحاً",
+   "statementOpenPart": "{amount} ما زال مفتوحاً"
   }
  },
  "nav": [
