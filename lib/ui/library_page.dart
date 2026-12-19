@@ -27,15 +27,11 @@ class LibraryPage extends StatelessWidget {
                 PageHeader(
                   kicker: s.t('reference'),
                   title: s.t('tabLibrary'),
+                  subtitle: s.t('libraryIntro'),
                   trailing: Pill(
                     text: s.tn('itemsCount', c.content.itemCount),
                     tone: PillTone.quiet,
                   ),
-                ),
-                const SizedBox(height: 6),
-                Text(
-                  s.t('libraryIntro'),
-                  style: theme.textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 16),
                 for (final chapter in c.content.chapters) ...[

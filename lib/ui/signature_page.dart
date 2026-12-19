@@ -82,17 +82,9 @@ class _MonthGridState extends State<SignaturePage> {
         children: [
           PageHeader(
             kicker: c.spec.name(arabic),
-            title: s.t('monthGrid'),
-            trailing: TextButton.icon(
-              onPressed: () => Navigator.of(context).push(
-                MaterialPageRoute<void>(builder: (_) => const StatementPage()),
-              ),
-              icon: const Icon(Icons.receipt_long, size: 18),
-              label: Text(s.t('statement')),
-            ),
+            title: s.t('tabSignature'),
+            subtitle: s.t('monthGridBody'),
           ),
-          const SizedBox(height: 6),
-          Text(s.t('monthGridBody'), style: theme.textTheme.bodyMedium),
           const SizedBox(height: 14),
           Row(
             children: [
@@ -102,19 +94,23 @@ class _MonthGridState extends State<SignaturePage> {
                 ),
                 icon: const Icon(Icons.chevron_left),
               ),
-              Text(formatDate(first, arabic).split(' ').skip(1).join(' '),
-                  style: theme.textTheme.titleLarge),
+              // The month owns the row. It is the one thing this header has to
+              // say, so it gets the whole width between the arrows and the
+              // month's money moved down into the statement below.
+              Expanded(
+                child: Text(
+                  formatDate(first, arabic).split(' ').skip(1).join(' '),
+                  textAlign: TextAlign.center,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.headlineMedium,
+                ),
+              ),
               IconButton(
                 onPressed: () => setState(
                   () => _month = DateTime(_month.year, _month.month + 1),
                 ),
                 icon: const Icon(Icons.chevron_right),
-              ),
-              const Spacer(),
-              Figure(
-                value: formatAmount(monthTotal, c.currency),
-                label: s.t('sharedThisMonth'),
-                size: 18,
               ),
             ],
           ),
@@ -158,6 +154,14 @@ class _MonthGridState extends State<SignaturePage> {
             );
             if (!split.hasAnything) return const SizedBox.shrink();
             final balance = split.balanceCents / 100;
+            String openNote(int openCents) => openCents == 0
+                ? s.t('settled')
+                : s.t('statementOpenPart', {
+                    'amount': formatAmount(openCents / 100, c.currency),
+                  });
+            // A ledger, not a paragraph: the balance, then the two sides that
+            // make it, then the rule that produced it. The arithmetic is on
+            // screen in the numbers; the sentence that explained it is gone.
             return Padding(
               padding: const EdgeInsets.only(bottom: 10),
               child: SectionCard(
@@ -170,32 +174,35 @@ class _MonthGridState extends State<SignaturePage> {
                       label: split.even
                           ? s.t('statementEven')
                           : (balance > 0 ? s.t('owedToYou') : s.t('youOwe')),
-                      size: 24,
+                      size: 26,
                       color: split.even ? null : p.primary,
                     ),
-                    const SizedBox(height: 6),
-                    if (split.unsettledCount > 0)
-                      Text(
-                        s.tn('statementUnsettledCount', split.unsettledCount),
-                        style: theme.textTheme.bodySmall,
+                    const SizedBox(height: 14),
+                    _LedgerLine(
+                      label: s.t('paidByMe'),
+                      amount: formatAmount(split.mineCents / 100, c.currency),
+                      note: openNote(split.unsettledMineCents),
+                    ),
+                    const SizedBox(height: 10),
+                    _LedgerLine(
+                      label: s.t('paidByOther'),
+                      amount: formatAmount(split.theirsCents / 100, c.currency),
+                      note: openNote(split.unsettledTheirsCents),
+                    ),
+                    const SizedBox(height: 12),
+                    Text(s.t('halfNote'), style: theme.textTheme.bodySmall),
+                    const SizedBox(height: 2),
+                    Align(
+                      alignment: AlignmentDirectional.centerStart,
+                      child: TextButton.icon(
+                        onPressed: () => Navigator.of(context).push(
+                          MaterialPageRoute<void>(
+                            builder: (_) => const StatementPage(),
+                          ),
+                        ),
+                        icon: const Icon(Icons.receipt_long, size: 18),
+                        label: Text(s.t('statement')),
                       ),
-                    if (split.settledCount > 0) ...[
-                      const SizedBox(height: 4),
-                      Text(s.t('statementSettledNote'),
-                          style: theme.textTheme.bodySmall),
-                    ],
-                    const SizedBox(height: 8),
-                    Text(
-                      s.t('statementOnlyUnsettled', {
-                        'mine': formatAmount(split.mineCents / 100, c.currency),
-                        'theirs': formatAmount(split.theirsCents / 100, c.currency),
-                        'mineOpen': openPhrase(split.unsettledMineCents, split.mineCents, c.currency, s),
-                        'theirsOpen': openPhrase(split.unsettledTheirsCents, split.theirsCents, c.currency, s),
-                        'mineHalf': formatAmount(split.myHalfCents / 100, c.currency),
-                        'theirsHalf': formatAmount(split.theirHalfCents / 100, c.currency),
-                        'balance': formatAmount(balance.abs(), c.currency),
-                      }),
-                      style: theme.textTheme.bodySmall,
                     ),
                   ],
                 ),
@@ -532,5 +539,46 @@ class StatementPage extends StatelessWidget {
         ],
       ),
     ));
+  }
+}
+
+
+/// One side of the month's ledger: who paid, how much, and how much of it is
+/// still open. The amount sits at the reading edge so the two lines line up
+/// and the difference between them is visible without arithmetic.
+class _LedgerLine extends StatelessWidget {
+  const _LedgerLine({
+    required this.label,
+    required this.amount,
+    required this.note,
+  });
+  final String label;
+  final String amount;
+  final String note;
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final p = Palette.of(AppScope.of(context).spec, theme.brightness);
+    return Row(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Expanded(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(label, style: theme.textTheme.titleSmall),
+              const SizedBox(height: 2),
+              Text(note, style: theme.textTheme.bodySmall),
+            ],
+          ),
+        ),
+        const SizedBox(width: 12),
+        Text(
+          amount,
+          style: theme.textTheme.titleMedium?.copyWith(color: p.ink),
+        ),
+      ],
+    );
   }
 }
