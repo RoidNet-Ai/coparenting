@@ -120,6 +120,16 @@ class _MonthGridState extends State<SignaturePage> {
               ),
             ),
           const SizedBox(height: 10),
+          Wrap(
+            spacing: 12,
+            runSpacing: 6,
+            children: [
+              Pill(text: s.t('legendMine'), tone: PillTone.primary),
+              Pill(text: s.t('legendTheirs'), tone: PillTone.quiet),
+              Pill(text: s.t('legendHandover'), tone: PillTone.accent),
+            ],
+          ),
+          const SizedBox(height: 10),
           SectionCard(
             padding: const EdgeInsets.all(10),
             child: Column(
@@ -188,16 +198,6 @@ class _MonthGridState extends State<SignaturePage> {
                 ),
               ],
             ),
-          ),
-          const SizedBox(height: 12),
-          Wrap(
-            spacing: 12,
-            runSpacing: 6,
-            children: [
-              Pill(text: s.t('legendMine'), tone: PillTone.primary),
-              Pill(text: s.t('legendTheirs'), tone: PillTone.quiet),
-              Pill(text: s.t('legendHandover'), tone: PillTone.accent),
-            ],
           ),
         ],
       ),
