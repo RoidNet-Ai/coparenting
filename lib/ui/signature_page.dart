@@ -466,9 +466,15 @@ class StatementPage extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
+                  // Every term the total is made of, named. The sentence used
+                  // to read "you paid X, the other parent paid Y: Z of shared
+                  // costs" and X + Y did not make Z, because the shared pot was
+                  // in the total and not in the sentence.
                   s.t('statementReconcile', {
                     'mine': formatAmount(mine, c.currency, arabic: c.arabic),
                     'theirs': formatAmount(theirs, c.currency, arabic: c.arabic),
+                    'pot': formatAmount(split.jointCents / 100, c.currency,
+                        arabic: c.arabic),
                     'total': formatAmount(split.totalCents / 100, c.currency, arabic: c.arabic),
                   }),
                   style: theme.textTheme.bodySmall,
