@@ -12,7 +12,7 @@
      "titleEn": "Put the standing pattern in first",
      "titleAr": "أدخل النمط الثابت أولاً",
      "bodyEn": "Which days, which weekends, which holidays. Recording the ordinary pattern once means every swap afterwards is an exception to something written, not a new negotiation.",
-     "bodyAr": "أي أيام وأي عطلات. تسجيل النمط العادي مرة يعني أن كل تسليم بعده استثناء من شيء مكتوب، لا تفاوض جديد.",
+     "bodyAr": "أي أيام وأي نهايات أسبوع وأي عطلات. تسجيل النمط العادي مرة يعني أن كل تسليم بعده استثناء من شيء مكتوب، لا تفاوض جديد.",
      "tasks": [
       {
        "id": "a1t1",
@@ -48,9 +48,9 @@
     {
      "id": "a3",
      "titleEn": "Log a swap when it is agreed",
-     "titleAr": "سجّل التسليم عند الاتفاق",
+     "titleAr": "سجّل التبديل عند الاتفاق",
      "bodyEn": "A swap agreed by message and forgotten by the calendar causes the argument three weeks later. Add it the same day, with the word swap.",
-     "bodyAr": "تسليم متفق عليه برسالة ومنسي في التقويم يسبب الجدال بعد ثلاثة أسابيع. أضفه في اليوم نفسه بكلمة تسليم.",
+     "bodyAr": "تبديل متفق عليه برسالة ومنسي في التقويم يسبب الجدال بعد ثلاثة أسابيع. أضفه في اليوم نفسه بكلمة تبديل.",
      "tasks": [
       {
        "id": "a3t1",
@@ -69,7 +69,7 @@
      "titleEn": "Keep the child's week visible",
      "titleAr": "أبقِ أسبوع الطفل ظاهراً",
      "bodyEn": "School, clubs and appointments belong on the same timeline. Two calendars that disagree are the most common reason a child misses something.",
-     "bodyAr": "المدرسة والأندية والمواعيد على الخط الزمني نفسه. تقويمان متناقضان هما أشهر سبب لتفويت الطفل شيئاً.",
+     "bodyAr": "المدرسة والأندية والمواعيد على الخط الزمني نفسه. تقويمان متناقضان هما أشهر سبب لفوات شيء على الطفل.",
      "tasks": [
       {
        "id": "a4t1",
@@ -167,7 +167,7 @@
      "titleEn": "Record the cost the day you pay it",
      "titleAr": "سجّل التكلفة يوم دفعها",
      "bodyEn": "Amount, what it was for, and the photo. A cost remembered at the end of the month is a cost that will be questioned.",
-     "bodyAr": "المبلغ والغرض والصورة. التكلفة المتذكرة في نهاية الشهر تكلفة ستُشكَّك.",
+     "bodyAr": "المبلغ والغرض والصورة. التكلفة المتذكرة في نهاية الشهر تكلفة سيُشكَّك فيها.",
      "tasks": [
       {
        "id": "c1t1",
@@ -191,7 +191,7 @@
      "titleEn": "Agree the split before the spend",
      "titleAr": "اتفق على التقسيم قبل الإنفاق",
      "bodyEn": "Half, or proportional to income, or one parent covers school and the other covers health. Whatever it is, it should be written once and applied the same way.",
-     "bodyAr": "النصف، أو بنسبة الدخل، أو أحد الطرفين للمدرسة والطرف الآخر للصحة. أياً كان، يُكتب مرة ويُطبق بالطريقة نفسها.",
+     "bodyAr": "يتولى أحد الطرفين المدرسة ويتولى الطرف الآخر الصحة.",
      "tasks": [
       {
        "id": "c2t1",
@@ -243,7 +243,7 @@
      "titleEn": "Keep big costs separate from small ones",
      "titleAr": "افصل الكبيرة عن الصغيرة",
      "bodyEn": "School fees and medical bills follow the arrangement; a pair of shoes is a courtesy. Mixing them makes every small cost a negotiation.",
-     "bodyAr": "الرسوم الدراسية والفواتير الطبية تتبع الاتفاق، وحذاء خدمة معروف. خلطها يجعل كل تكلفة صغيرة تفاوضاً.",
+     "bodyAr": "الرسوم الدراسية والفواتير الطبية تتبع الاتفاق، وحذاء واحد مجاملة معتادة. خلطها يجعل كل تكلفة صغيرة تفاوضاً.",
      "tasks": [
       {
        "id": "c5t1",
@@ -348,7 +348,7 @@
     {
      "id": "e2",
      "titleEn": "Keep a dated record of missed handovers",
-     "titleAr": "احفظ سجلاً مؤرخاً للعمليات تسليم الفائتة",
+     "titleAr": "احفظ سجلاً مؤرخاً لعمليات التسليم الفائتة",
      "bodyEn": "Date, time and what happened, without commentary. A pattern of dated entries is what a mediator reads.",
      "bodyAr": "التاريخ والوقت وما حدث، بلا تعليق. النمط من القيود المؤرخة هو ما يقرأه الوسيط.",
      "tasks": [
@@ -472,12 +472,12 @@
      "titleEn": "Record every change of plan",
      "titleAr": "سجّل كل تغيير في الخطة",
      "bodyEn": "A holiday swap agreed in June and forgotten in July is the argument of August. One entry, with the words swap and the new dates.",
-     "bodyAr": "تسليم عطلة اتُّفق عليه في يونيو ونُسي في يوليو هو جدال أغسطس. قيد واحد بكلمة تسليم والتواريخ الجديدة.",
+     "bodyAr": "تبديل عطلة اتُّفق عليه في يونيو ونُسي في يوليو هو جدال أغسطس. قيد واحد بكلمة تبديل والتواريخ الجديدة.",
      "tasks": [
       {
        "id": "h5-1",
        "en": "Add the swap with both dates",
-       "ar": "أضف التسليم بالتاريخين"
+       "ar": "أضف التبديل بالتاريخين"
       }
      ]
     }
@@ -556,7 +556,7 @@
      "titleEn": "Travel with the child",
      "titleAr": "السفر مع الطفل",
      "bodyEn": "Tickets and documents are usually paid by the parent travelling, but the passport renewal is a shared cost. Write which is which.",
-     "bodyAr": "التذاكر والوثائق يدفعها عادةً الطرف المسافر، لكن تجديد الجواز تكلفة مشتركة. اكتب أيها أيها.",
+     "bodyAr": "التذاكر والوثائق يدفعها عادةً الطرف المسافر، لكن تجديد الجواز تكلفة مشتركة. اكتب أيّها على أي طرف.",
      "tasks": [
       {
        "id": "sh5-1",
@@ -593,7 +593,7 @@
      "titleEn": "Asking for a change",
      "titleAr": "طلب تغيير",
      "bodyEn": "I would like to swap [day] for [day], because [one sentence]. Does that work for you? If yes I will record it as agreed.",
-     "bodyAr": "أرغب باستبدال [يوم] بـ[يوم] لأن [جملة واحدة]. هل يناسبك؟ إن نعم سأسجله كمتّفق عليه.",
+     "bodyAr": "أرغب باستبدال [يوم] بـ[يوم] لأن [جملة واحدة]. هل يناسبك؟ إن كان مناسباً سأسجله متفقاً عليه.",
      "tasks": [
       {
        "id": "ms1-1",
