@@ -19,6 +19,83 @@ String openPhrase(int openCents, int paidCents, String currency, L s) =>
             'amount': formatAmount(openCents / 100, currency),
           });
 
+/// The sentence that totals the month. Each of the three quantities is a term
+/// only when the month has one: a month where one parent paid nothing does not
+/// print "the other parent paid $0", and a month with no shared pot does not
+/// name one. The terms the sentence does name add up to the total it prints.
+String statementTotalSentence({
+  required CostSplit split,
+  required String currency,
+  required L s,
+  required bool arabic,
+}) {
+  String money(num v) => formatAmount(v, currency, arabic: arabic);
+  final paidMine = split.mineCents > 0;
+  final paidTheirs = split.theirsCents > 0;
+  final hasPot = split.jointCents > 0;
+  final String key;
+  if (paidMine && paidTheirs) {
+    key = hasPot ? 'statementReconcile' : 'statementReconcileNoPot';
+  } else if (paidMine) {
+    key = hasPot ? 'statementReconcileMinePot' : 'statementReconcileMineOnly';
+  } else if (paidTheirs) {
+    key = hasPot
+        ? 'statementReconcileTheirsPot'
+        : 'statementReconcileTheirsOnly';
+  } else {
+    key = 'statementReconcilePotOnly';
+  }
+  return s.t(key, {
+    'mine': money(split.mineCents / 100),
+    'theirs': money(split.theirsCents / 100),
+    'pot': money(split.jointCents / 100),
+    'total': money(split.totalCents / 100),
+  });
+}
+
+/// The explanation of the balance, one clause per side. A side that paid
+/// nothing, or whose spending is all settled, has no half to report, and its
+/// clause says that in words: "of the $0 the other parent paid, $0 is still
+/// open and half of it is $0" is three zeroes where the reader wanted one
+/// number. A month where both sides paid keeps the shape it always had.
+String statementBalanceSentence({
+  required CostSplit split,
+  required String currency,
+  required L s,
+  required bool arabic,
+}) {
+  String money(num v) => formatAmount(v, currency, arabic: arabic);
+  final mineClause = split.mineCents == 0
+      ? s.t('statementSideMineNone')
+      : split.unsettledMineCents == 0
+          ? s.t('statementSideMineSettled', {
+              'mine': money(split.mineCents / 100),
+            })
+          : s.t('statementSideMineOpen', {
+              'mine': money(split.mineCents / 100),
+              'mineOpen': openPhrase(
+                  split.unsettledMineCents, split.mineCents, currency, s),
+              'mineHalf': money(split.myHalfCents / 100),
+            });
+  final theirsClause = split.theirsCents == 0
+      ? s.t('statementSideTheirsNone')
+      : split.unsettledTheirsCents == 0
+          ? s.t('statementSideTheirsSettled', {
+              'theirs': money(split.theirsCents / 100),
+            })
+          : s.t('statementSideTheirsOpen', {
+              'theirs': money(split.theirsCents / 100),
+              'theirsOpen': openPhrase(
+                  split.unsettledTheirsCents, split.theirsCents, currency, s),
+              'theirsHalf': money(split.theirHalfCents / 100),
+            });
+  // Nothing owed either way is already said by the figure's own label, so the
+  // sentence does not close on "the balance: $0".
+  if (split.balanceCents == 0) return '$mineClause $theirsClause';
+  return '$mineClause $theirsClause '
+      '${s.t('statementHalves', {'balance': money(split.balanceCents.abs() / 100)})}';
+}
+
 /// The month at a glance: recorded days, handovers and shared costs on one
 /// calendar, because a co-parenting argument is almost always about a date.
 class SignaturePage extends StatefulWidget {
@@ -465,41 +542,36 @@ class StatementPage extends StatelessWidget {
                   color: p.primary,
                 ),
                 const SizedBox(height: 8),
-                Text(
-                  // Every term the total is made of, named. The sentence used
-                  // to read "you paid X, the other parent paid Y: Z of shared
-                  // costs" and X + Y did not make Z, because the shared pot was
-                  // in the total and not in the sentence. A month with no pot
-                  // has no pot term, and naming one would print a term with no
-                  // value in it ("$0 went into the shared pot"), so that month
-                  // names the two terms it does have.
-                  s.t(
-                    split.jointCents > 0
-                        ? 'statementReconcile'
-                        : 'statementReconcileNoPot',
-                    {
-                      'mine': formatAmount(mine, c.currency, arabic: c.arabic),
-                      'theirs': formatAmount(theirs, c.currency, arabic: c.arabic),
-                      'pot': formatAmount(split.jointCents / 100, c.currency,
-                          arabic: c.arabic),
-                      'total': formatAmount(split.totalCents / 100, c.currency, arabic: c.arabic),
-                    },
+                if (split.hasAnything)
+                  Text(
+                    // Every term the total is made of, named. The sentence used
+                    // to read "you paid X, the other parent paid Y: Z of shared
+                    // costs" and X + Y did not make Z, because the shared pot
+                    // was in the total and not in the sentence. A term the month
+                    // does not have is not named either: a month with no pot
+                    // does not print "$0 went into the shared pot", and a month
+                    // where one parent paid nothing does not print "the other
+                    // parent paid $0".
+                    statementTotalSentence(
+                      split: split,
+                      currency: c.currency,
+                      s: s,
+                      arabic: c.arabic,
+                    ),
+                    style: theme.textTheme.bodySmall,
                   ),
-                  style: theme.textTheme.bodySmall,
-                ),
-                const SizedBox(height: 4),
-                Text(
-                  s.t('statementOnlyUnsettled', {
-                    'mine': formatAmount(mine, c.currency, arabic: c.arabic),
-                    'theirs': formatAmount(theirs, c.currency, arabic: c.arabic),
-                    'mineOpen': openPhrase(split.unsettledMineCents, split.mineCents, c.currency, s),
-                    'theirsOpen': openPhrase(split.unsettledTheirsCents, split.theirsCents, c.currency, s),
-                    'mineHalf': formatAmount(split.myHalfCents / 100, c.currency, arabic: c.arabic),
-                    'theirsHalf': formatAmount(split.theirHalfCents / 100, c.currency, arabic: c.arabic),
-                    'balance': formatAmount(net.abs(), c.currency, arabic: c.arabic),
-                  }),
-                  style: theme.textTheme.bodySmall,
-                ),
+                if (split.mineCents > 0 || split.theirsCents > 0) ...[
+                  const SizedBox(height: 4),
+                  Text(
+                    statementBalanceSentence(
+                      split: split,
+                      currency: c.currency,
+                      s: s,
+                      arabic: c.arabic,
+                    ),
+                    style: theme.textTheme.bodySmall,
+                  ),
+                ],
                 if (split.unsettledCount > 0) ...[
                   const SizedBox(height: 4),
                   Text(
