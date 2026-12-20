@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -20,7 +22,19 @@ void main() {
     tester.view.devicePixelRatio = 1;
     tester.view.physicalSize = const Size(390, 844);
 
-    SharedPreferences.setMockInitialValues({'language': 'en'});
+    // Seeded with records, so the money card is required rather than optional:
+    // with an empty store the card may legitimately be absent, and an assertion
+    // that only runs when it finds the card passes when the card is deleted.
+    final month =
+        '${DateTime.now().year}-${DateTime.now().month.toString().padLeft(2, '0')}-12';
+    SharedPreferences.setMockInitialValues({
+      'language': 'en',
+      'examples_seeded': true,
+      'records': jsonEncode([
+        {'id': 'a', 'kind': 'expense', 'parent': 'me', 'amount': 100, 'settled': false, 'date': month, 'title': 'School trip'},
+        {'id': 'b', 'kind': 'expense', 'parent': 'other', 'amount': 30, 'settled': false, 'date': month, 'title': 'Boots'},
+      ]),
+    });
     final controller = await AppController.load();
     await tester.pumpWidget(RoidApp(controller: controller));
     await tester.pump(const Duration(milliseconds: 400));
@@ -34,10 +48,13 @@ void main() {
 
     // The money card and the child's card must now sit below it.
     final money = find.text(s.t('statementOnMonth'));
-    if (money.evaluate().isNotEmpty) {
-      expect(tester.getTopLeft(money).dy > gridTop, isTrue,
-          reason: 'the money card is above the month grid again');
-    }
+    expect(money, findsOneWidget,
+        reason: 'no money card on the home screen: the seed has records, so the '
+            'card is part of the screen and its absence is a regression');
+    expect(tester.getTopLeft(money).dy > gridTop, isTrue,
+        reason: 'the money card is above the month grid again');
+    // The child card follows the child's profile, which this seed does not set,
+    // so it stays conditional: the money card is the one the records require.
     final child = find.text(s.t('childCardTitle'));
     if (child.evaluate().isNotEmpty) {
       expect(tester.getTopLeft(child).dy > gridTop, isTrue,
