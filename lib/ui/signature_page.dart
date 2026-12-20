@@ -469,14 +469,22 @@ class StatementPage extends StatelessWidget {
                   // Every term the total is made of, named. The sentence used
                   // to read "you paid X, the other parent paid Y: Z of shared
                   // costs" and X + Y did not make Z, because the shared pot was
-                  // in the total and not in the sentence.
-                  s.t('statementReconcile', {
-                    'mine': formatAmount(mine, c.currency, arabic: c.arabic),
-                    'theirs': formatAmount(theirs, c.currency, arabic: c.arabic),
-                    'pot': formatAmount(split.jointCents / 100, c.currency,
-                        arabic: c.arabic),
-                    'total': formatAmount(split.totalCents / 100, c.currency, arabic: c.arabic),
-                  }),
+                  // in the total and not in the sentence. A month with no pot
+                  // has no pot term, and naming one would print a term with no
+                  // value in it ("$0 went into the shared pot"), so that month
+                  // names the two terms it does have.
+                  s.t(
+                    split.jointCents > 0
+                        ? 'statementReconcile'
+                        : 'statementReconcileNoPot',
+                    {
+                      'mine': formatAmount(mine, c.currency, arabic: c.arabic),
+                      'theirs': formatAmount(theirs, c.currency, arabic: c.arabic),
+                      'pot': formatAmount(split.jointCents / 100, c.currency,
+                          arabic: c.arabic),
+                      'total': formatAmount(split.totalCents / 100, c.currency, arabic: c.arabic),
+                    },
+                  ),
                   style: theme.textTheme.bodySmall,
                 ),
                 const SizedBox(height: 4),
