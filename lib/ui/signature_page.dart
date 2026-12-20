@@ -115,6 +115,87 @@ class _MonthGridState extends State<SignaturePage> {
               ),
             ],
           ),
+          const SizedBox(height: 10),
+          Wrap(
+            spacing: 12,
+            runSpacing: 6,
+            children: [
+              Pill(text: s.t('legendMine'), tone: PillTone.primary),
+              Pill(text: s.t('legendTheirs'), tone: PillTone.quiet),
+              Pill(text: s.t('legendHandover'), tone: PillTone.accent),
+            ],
+          ),
+          const SizedBox(height: 10),
+          SectionCard(
+            padding: const EdgeInsets.all(10),
+            child: Column(
+              children: [
+                Row(
+                  children: [
+                    for (final label in s.t('weekdays').split(','))
+                      Expanded(
+                        child: Text(
+                          label,
+                          textAlign: TextAlign.center,
+                          style: theme.textTheme.labelMedium?.copyWith(
+                            color: p.inkSoft,
+                            fontSize: 10,
+                          ),
+                        ),
+                      ),
+                  ],
+                ),
+                const SizedBox(height: 6),
+                GridView.builder(
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemCount: leading + daysInMonth,
+                  gridDelegate:
+                      const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 7,
+                    childAspectRatio: 1,
+                    mainAxisSpacing: 4,
+                    crossAxisSpacing: 4,
+                  ),
+                  itemBuilder: (context, index) {
+                    if (index < leading) return const SizedBox.shrink();
+                    final day = index - leading + 1;
+                    final entries = byDay[day] ?? const [];
+                    final isToday = DateTime.now().year == _month.year &&
+                        DateTime.now().month == _month.month &&
+                        DateTime.now().day == day;
+                    return GestureDetector(
+                      onTap: entries.isEmpty
+                          ? null
+                          : () => _openDay(context, c, day, entries),
+                      child: Container(
+                        decoration: BoxDecoration(
+                          color: entries.isEmpty ? p.paper : dayColor(entries),
+                          borderRadius: BorderRadius.circular(8),
+                          border: Border.all(
+                            color: isToday ? p.accent : p.line,
+                            width: isToday ? 2 : 1,
+                          ),
+                        ),
+                        child: Center(
+                          child: Text(
+                            '$day',
+                            style: theme.textTheme.bodySmall?.copyWith(
+                              color: entries.isEmpty ? p.inkSoft : p.ink,
+                              fontWeight: entries.isEmpty
+                                  ? FontWeight.w400
+                                  : FontWeight.w700,
+                            ),
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 10),
           if (monthParts.length > 1)
             Padding(
               padding: const EdgeInsets.only(top: 6),
@@ -131,16 +212,6 @@ class _MonthGridState extends State<SignaturePage> {
                 style: theme.textTheme.bodySmall,
               ),
             ),
-          const SizedBox(height: 10),
-          Wrap(
-            spacing: 12,
-            runSpacing: 6,
-            children: [
-              Pill(text: s.t('legendMine'), tone: PillTone.primary),
-              Pill(text: s.t('legendTheirs'), tone: PillTone.quiet),
-              Pill(text: s.t('legendHandover'), tone: PillTone.accent),
-            ],
-          ),
           const SizedBox(height: 10),
           Builder(builder: (context) {
             // Who owes whom, for the month on screen, from the same records the
@@ -246,75 +317,6 @@ class _MonthGridState extends State<SignaturePage> {
               ),
             ),
           if (c.spec.profile != null) const SizedBox(height: 10),
-          SectionCard(
-            padding: const EdgeInsets.all(10),
-            child: Column(
-              children: [
-                Row(
-                  children: [
-                    for (final label in s.t('weekdays').split(','))
-                      Expanded(
-                        child: Text(
-                          label,
-                          textAlign: TextAlign.center,
-                          style: theme.textTheme.labelMedium?.copyWith(
-                            color: p.inkSoft,
-                            fontSize: 10,
-                          ),
-                        ),
-                      ),
-                  ],
-                ),
-                const SizedBox(height: 6),
-                GridView.builder(
-                  shrinkWrap: true,
-                  physics: const NeverScrollableScrollPhysics(),
-                  itemCount: leading + daysInMonth,
-                  gridDelegate:
-                      const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 7,
-                    childAspectRatio: 1,
-                    mainAxisSpacing: 4,
-                    crossAxisSpacing: 4,
-                  ),
-                  itemBuilder: (context, index) {
-                    if (index < leading) return const SizedBox.shrink();
-                    final day = index - leading + 1;
-                    final entries = byDay[day] ?? const [];
-                    final isToday = DateTime.now().year == _month.year &&
-                        DateTime.now().month == _month.month &&
-                        DateTime.now().day == day;
-                    return GestureDetector(
-                      onTap: entries.isEmpty
-                          ? null
-                          : () => _openDay(context, c, day, entries),
-                      child: Container(
-                        decoration: BoxDecoration(
-                          color: entries.isEmpty ? p.paper : dayColor(entries),
-                          borderRadius: BorderRadius.circular(8),
-                          border: Border.all(
-                            color: isToday ? p.accent : p.line,
-                            width: isToday ? 2 : 1,
-                          ),
-                        ),
-                        child: Center(
-                          child: Text(
-                            '$day',
-                            style: theme.textTheme.bodySmall?.copyWith(
-                              color: entries.isEmpty ? p.inkSoft : p.ink,
-                              fontWeight: entries.isEmpty
-                                  ? FontWeight.w400
-                                  : FontWeight.w700,
-                            ),
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              ],
-            ),
-          ),
         ],
       ),
     ));
