@@ -140,12 +140,12 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
         icon(MOTIFS.get(cfg.APP["motif"], "list"), 26, "#fff"), name, promise, src)
     shot(html, os.path.join(out_dir, lang, "feature.png"), (1024, 500))
 
-    claim = cfg.SEARCH["claim_en"] if lang == "en" else cfg.SEARCH["claim_ar"]
-    inner = "<div style='line-height:0'><img src='file://%s' style='display:block;width:396px'></div>" % src
-    html = canvas2.canvas_html(p, lang, name, claim, "", inner, motif=cfg.APP["motif"],
-                               phone_top=cfg.SEARCH["phone_top"],
-                               headline_size=cfg.SEARCH["headline_size"])
-    shot(html, os.path.join(out_dir, lang, "search.png"), (1290, 2796))
+    # No search graphic. A 1290x2796 image under graphics/<locale>/ is a phone
+    # frame in the feature-graphic folder, and the store tree takes exactly the
+    # 1024x500 feature graphic there (roidnet-workflows/checks/store-tree-schema.md).
+    # Uploaded, it becomes the feature graphic. It has no listing slot either: it
+    # is text-led, and Apple 2.3.3 wants a screenshot of the app in use. Removed
+    # here, not only from the tree.
 
 
 def main():

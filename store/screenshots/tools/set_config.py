@@ -70,5 +70,14 @@ PLAY = [
      None, (1495, 1427)),
 ]
 
-SEARCH = {}
-FEATURE = {}
+FEATURE = {
+    # The home capture: the month card is the screen the promise is about.
+    "capture": "home",
+    # The app's own sentence, trimmed to what one graphic can carry: the intro
+    # says "Days, handovers, swaps and shared costs, recorded as they happen
+    # rather than argued about later." The frame's headline says "The month at a
+    # glance, and what it costs", so the graphic names the same three things and
+    # adds only the reason the app exists.
+    "promise_en": "Days, handovers and shared costs, recorded as they happen.",
+    "promise_ar": "الأيام وعمليات التسليم والتكاليف المشتركة، تُسجل حين تحدث.",
+}
