@@ -19,3 +19,8 @@ ios/Flutter/flutter_export_environment.sh
 # copy is a permanent diff nobody can use and everybody has to skip past.
 tool/shots/
 store/captures/
+
+# Bytecode the harness scripts leave behind: three .pyc files were tracked and
+# showed up in every diff as noise.
+__pycache__/
+*.pyc
