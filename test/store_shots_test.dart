@@ -189,7 +189,9 @@ String _shootDir = '';
 Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
   final dir = _shootDir.isEmpty ? captureDir() : _shootDir;
   final path = '$dir/$name.png';
-  if (File(path).existsSync()) return;
+  // Always write: a helper that returns early when the PNG exists makes a
+  // capture run a no-op, and a no-op is indistinguishable from success in the
+  // log. The set cannot go stale if it cannot be refreshed.
   final boundary = key.currentContext!.findRenderObject()! as RenderRepaintBoundary;
   await tester.runAsync(() async {
     final image = await boundary.toImage(pixelRatio: 3.0);
