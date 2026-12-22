@@ -44,6 +44,8 @@ def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
     else:
         size = steps[0]
     sub_size = pr["sub"] if len(sub or "") < 78 else pr["sub_small"]
+    # A caption may carry its own line break: the count here keeps the card
+    # where the words need it, and the <br> in the markup is what draws it.
     nlines = headline.count("\n") + 1
     sub_top = pr["head_top"] + int(size * 1.09) * nlines + int(pr["inset"] * 0.42)
     text_w = pr["sub_w"]
@@ -102,7 +104,7 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#000}}
   <span class="dot" style="background:rgba(255,255,255,.16)">{icon(MOTIFS.get(motif,'list'),pr['icon'],'#fff')}</span>
   <span>{app_name}</span>
 </div>
-<div class="headline" style="font-size:{size}px">{headline}</div>
+<div class="headline" style="font-size:{size}px">{headline.replace(chr(10), '<br>')}</div>
 {sub_html}
 <div class="phone"><div class="scaler">
 <div class="screen" style="background:{p.paper}">{phone_inner}</div>

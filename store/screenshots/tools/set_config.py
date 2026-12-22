@@ -24,7 +24,7 @@ APP = {
     "motif": "calendar",
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures_play",
-    "captures_commit": "15d0ad399bc01c324a0a173ac357e0543f72327e",
+    "captures_commit": "7a9d619",
     "phone_bottom": True,
 }
 
@@ -32,7 +32,7 @@ APP = {
 APPLE = [
     ("home", (0, 0),
      "The month at a glance, and what it costs",
-     "الشهر في لمحة، وما يكلفه",
+     "الشهر في لمحة،\nوما يكلفه",
      None, (2360, 2360)),
     ("statement", (0, 0),
      "Who owes whom, and the arithmetic behind it",
