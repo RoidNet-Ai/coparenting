@@ -25,3 +25,5 @@ store/captures/
 __pycache__/
 *.pyc
 store/screenshots/tools/out/
+
+store/captures_play/

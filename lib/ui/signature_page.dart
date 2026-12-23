@@ -1,3 +1,4 @@
+import 'package:clock/clock.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
@@ -106,7 +107,7 @@ class SignaturePage extends StatefulWidget {
 }
 
 class _MonthGridState extends State<SignaturePage> {
-  late DateTime _month = DateTime(DateTime.now().year, DateTime.now().month);
+  late DateTime _month = DateTime(clock.now().year, clock.now().month);
 
   @override
   Widget build(BuildContext context) {
@@ -238,9 +239,9 @@ class _MonthGridState extends State<SignaturePage> {
                     if (index < leading) return const SizedBox.shrink();
                     final day = index - leading + 1;
                     final entries = byDay[day] ?? const [];
-                    final isToday = DateTime.now().year == _month.year &&
-                        DateTime.now().month == _month.month &&
-                        DateTime.now().day == day;
+                    final isToday = clock.now().year == _month.year &&
+                        clock.now().month == _month.month &&
+                        clock.now().day == day;
                     return GestureDetector(
                       onTap: entries.isEmpty
                           ? null
@@ -479,7 +480,7 @@ class StatementPage extends StatelessWidget {
       'يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
       'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر',
     ];
-    final today = DateTime.now();
+    final today = clock.now();
     final expenses = c.sortedRecords.where((r) {
       if ('${r['kind'] ?? ''}' != 'expense') return false;
       final d = parseDate(r[c.spec.record.dateField]);
