@@ -122,7 +122,11 @@ def frame(shot_cfg, lang, out, profile="apple"):
         offset = offset[0] if lang == "en" else offset[1]
     src = capture_path(capture, lang, profile)
     if not os.path.exists(src):
-        raise SystemExit("missing capture: " + src)
+        raise SystemExit(
+            "missing capture: " + src +
+            "\nthe captures are build output, not source: run\n"
+            "  flutter test test/store_shots_test.dart\n"
+            "in the app root first, then render again")
     # offset is a row in the capture itself, cropped with PIL before the card is
     # built. Cropping in css px with a negative margin put the cut at a position
     # that depended on the card's scale, so the same number landed inside the
