@@ -29,7 +29,6 @@ void main() {
         '${DateTime.now().year}-${DateTime.now().month.toString().padLeft(2, '0')}-12';
     SharedPreferences.setMockInitialValues({
       'language': 'en',
-      'examples_seeded': true,
       'records': jsonEncode([
         {'id': 'a', 'kind': 'expense', 'parent': 'me', 'amount': 100, 'settled': false, 'date': month, 'title': 'School trip'},
         {'id': 'b', 'kind': 'expense', 'parent': 'other', 'amount': 30, 'settled': false, 'date': month, 'title': 'Boots'},
