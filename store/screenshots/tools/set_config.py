@@ -24,11 +24,15 @@ APP = {
     "motif": "calendar",
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures_play",
-    "captures_commit": "7a9d619",
+    "captures_commit": "5e267f8",
     "phone_bottom": True,
 }
 
 # capture, offset (en, ar), caption en, caption ar, height, bottom (en, ar)
+# No search frame: the stores search this app by name, and a frame of a
+# search result is a picture of the store, not of the app.
+SEARCH = {}
+
 APPLE = [
     ("home", (0, 0),
      "The month at a glance, and what it costs",

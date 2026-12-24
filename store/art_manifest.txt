@@ -2,11 +2,11 @@
 # Written by scripts/art_manifest.py --write; checked by --check.
 # A line that no longer matches is a graphic that changed without the manifest,
 # which is how a stale count or a stale screenshot reaches a store page.
-store/screenshots/app-store/ar/01.png	07151bfbe567024e53bd3d36a79d79f76bb317041d35e320b8d3ad44eb8e654a
+store/screenshots/app-store/ar/01.png	1c5b9e96e4da16f434b32f5f2ae12e22251d4641da5bfe151b97165098ec8d65
 store/screenshots/app-store/ar/02.png	929a8b8e51272e1559c42c384531dfd96679ddfaea600149e52c196981da6472
 store/screenshots/app-store/ar/03.png	6e8b25130801e2dc31e0ae4087e13afb1b0b8425003e39e3c216a26db2f74400
 store/screenshots/app-store/ar/04.png	163b18eecbe5b2eb123b2f555f38181047923079f07bcf69e2392e8d4839ab4a
-store/screenshots/app-store/en/01.png	2ff1808d590e95bfd9b55f97d77bae8b902ac1d12a6400316f9b7283484269e7
+store/screenshots/app-store/en/01.png	8aeeaf97ddc8c4a8ef94120e18c64469d60a5b4940e6820e88c994f97e835606
 store/screenshots/app-store/en/02.png	202216a1804e2044cc20ddafb80d3ea233ee29479d604a41bbf2fb4d933f01ea
 store/screenshots/app-store/en/03.png	5511364bc19409848d1a52a50fa3d86e89faeff8797fe023575717b086648a5a
 store/screenshots/app-store/en/04.png	838ed14266df8d9689563c237397e5c00a143a7874d19cdb692f3f2036c9bc0c
@@ -18,5 +18,5 @@ store/screenshots/google-play/en/01.png	1efefdd3ed5ee52d34fc95a162bf02c5a797a130
 store/screenshots/google-play/en/02.png	724cd7ccec76d2512f7027287b660288beb6697b67c6ba1b648adbf15cb17301
 store/screenshots/google-play/en/03.png	bd1d9e19ccb3a70eff7280d16b8cbee48ebb91080753c37f42c08748f6828332
 store/screenshots/google-play/en/04.png	fb9d9f31a86a5df15c53e5fa2ecaf658ebbbd37ab89fafd72a8a065582b31466
-store/screenshots/graphics/ar/feature.png	eacd9f70b8cf8023ce23397deba8b02085b307e77400a0202abaf37e8508be9a
-store/screenshots/graphics/en/feature.png	4f81c9059c2750e41184039ec627f8288cfb1357f4fea087fb7c418494a87f56
+store/screenshots/graphics/ar/feature.png	e0421ab3fdbed7fbeefee39d9309ee08cb9b4e1a46c27875c3444fc7babc2c3b
+store/screenshots/graphics/en/feature.png	c7d3097c0b8f2398ce76ed1aba55ef96eb8cf95e6e26e86d9e77b739817f79e7

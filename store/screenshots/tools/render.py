@@ -122,11 +122,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
         offset = offset[0] if lang == "en" else offset[1]
     src = capture_path(capture, lang, profile)
     if not os.path.exists(src):
-        raise SystemExit(
-            "missing capture: " + src +
-            "\nthe captures are build output, not source: run\n"
-            "  flutter test test/store_shots_test.dart\n"
-            "in the app root first, then render again")
+        raise SystemExit("missing capture: " + src)
     # offset is a row in the capture itself, cropped with PIL before the card is
     # built. Cropping in css px with a negative margin put the cut at a position
     # that depended on the card's scale, so the same number landed inside the
@@ -157,6 +153,11 @@ def frame(shot_cfg, lang, out, profile="apple"):
 
 
 def graphics(lang, out_dir):
+    # A set may carry no feature graphic: FEATURE is empty here, and an empty
+    # block means the app has no 1024x500 sheet to build, not that the render
+    # should die halfway through and leave one language unbuilt.
+    if not cfg.FEATURE:
+        return 0
     cap = cfg.FEATURE["capture"] + ("_ar" if lang == "ar" else "")
     src = capture_path(cap, "en")
     p = pal()
@@ -193,13 +194,60 @@ h1{font-size:%dpx;font-weight:800;line-height:1.14;letter-spacing:-.01em}
         icon(MOTIFS.get(cfg.APP["motif"], "list"), 26, "#fff"), name, promise, src)
     shot(html, os.path.join(out_dir, lang, "feature.png"), (1024, 500))
 
-    # No search graphic. A 1290x2796 image under graphics/<locale>/ is a phone
-    # frame in the feature-graphic folder, and the store tree takes exactly the
-    # 1024x500 feature graphic there (roidnet-workflows/checks/store-tree-schema.md).
-    # Uploaded, it becomes the feature graphic. It has no listing slot either: it
-    # is text-led, and Apple 2.3.3 wants a screenshot of the app in use. Removed
-    # here, not only from the tree.
+    # Same guard as FEATURE: an empty SEARCH block means this app has no
+    # 1290x2796 creative to build, and the render must not die after the
+    # feature graphic of the first language and leave the second unbuilt.
+    if not cfg.SEARCH:
+        return 1
+    claim = cfg.SEARCH["claim_en"] if lang == "en" else cfg.SEARCH["claim_ar"]
+    inner = "<div style='line-height:0'><img src='file://%s' style='display:block;width:396px'></div>" % src
+    html = canvas2.canvas_html(p, lang, name, claim, "", inner, motif=cfg.APP["motif"],
+                               phone_top=cfg.SEARCH["phone_top"],
+                               headline_size=cfg.SEARCH["headline_size"])
+    shot(html, os.path.join(out_dir, lang, "search.png"), (1290, 2796))
 
+
+FILL_ROWS = []
+
+
+def fill_pct(path):
+    """Share of the frame's height its art reaches, measured against its own paper.
+
+    Paper is taken per row from that row's own edge pixels. One sampled colour
+    made every frame read 100.0 on rentledger's gradient canvas; on a flat canvas
+    this returns what the old one did.
+    """
+    from collections import Counter
+    from PIL import Image
+    TOL, MARGIN = 24, 0.06
+    with Image.open(path) as im:
+        im = im.convert("RGB")
+        w, h = im.size
+        px = im.load()
+        margin = max(2, int(w * MARGIN))
+        step = max(1, (w - 2 * margin) // 240)
+        xs = list(range(margin, w - margin, step))
+        need = max(2, int(len(xs) * 0.02))
+        last = 0
+        for y in range(h):
+            c = Counter()
+            for x in range(margin):
+                c[px[x, y]] += 1
+                c[px[w - 1 - x, y]] += 1
+            paper = c.most_common(1)[0][0] if c else None
+            if paper is None:
+                continue
+            ink = 0
+            for x in xs:
+                q = px[x, y]
+                if (abs(q[0] - paper[0]) > TOL or abs(q[1] - paper[1]) > TOL
+                        or abs(q[2] - paper[2]) > TOL):
+                    ink += 1
+                    if ink > need:
+                        break
+            if ink > need:
+                last = y
+        return 100.0 * (last + 1) / h
 
 def main():
     ap = argparse.ArgumentParser()
@@ -241,6 +289,20 @@ def main():
         if not args.skip_graphics and args.profile in ("apple", "play", "both"):
             graphics(lang, os.path.join(args.out, "graphics"))
             made += 2
+    # The fill table, one row per frame, written by the pass that measured it.
+    for dirpath, _dirs, names in sorted(os.walk(args.out)):
+        if "graphics" in dirpath:
+            continue
+        for n in sorted(names):
+            if n.lower().endswith(".png"):
+                q=os.path.join(dirpath,n)
+                FILL_ROWS.append((os.path.relpath(q,args.out), fill_pct(q)))
+    print("")
+    print("fill table - one row per frame, measured on the composed png")
+    print("  frame                          fill")
+    for rel,pct in sorted(FILL_ROWS):
+        print("  %-30s %5.1f" % (rel,pct))
+
     print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
 
     # A render is not done until the frames are known to be free of the
