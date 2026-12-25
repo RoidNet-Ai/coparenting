@@ -45,7 +45,7 @@ APPLE = [
     ("entry", (0, 0),
      "What it was, who paid, and if it is settled",
      "ما كانت، ومن دفع، وهل تمت التسوية",
-     None, (2316, 2324)),
+     None, (2316, 2370)),
     ("chapter", (0, 0),
      "The rules behind the money",
      "القواعد التي تحكم المصاريف",
@@ -60,7 +60,7 @@ PLAY = [
     ("chapter", (0, 0),
      "The rules behind the money",
      "القواعد التي تحكم المصاريف",
-     None, (1732, 1844)),
+     None, (1650, 1844)),
     ("records", (0, 0),
      # No entry row reaches this window, so the caption counts what the frame
      # shows: the eleven and the total.
