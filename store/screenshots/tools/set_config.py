@@ -45,7 +45,7 @@ APPLE = [
     ("entry", (0, 0),
      "What it was, who paid, and if it is settled",
      "ما كانت، ومن دفع، وهل تمت التسوية",
-     None, (2316, 2370)),
+     None, (2316, 2312)),
     ("chapter", (0, 0),
      "The rules behind the money",
      "القواعد التي تحكم المصاريف",
