@@ -62,11 +62,18 @@ PLAY = [
      "القواعد التي تحكم المصاريف",
      None, (1650, 1844)),
     ("records", (0, 0),
-     # No entry row reaches this window, so the caption counts what the frame
-     # shows: the eleven and the total.
+     # The caption counts the eleven from the badge and the total from the card,
+     # both of which the frame shows.
      "Eleven entries, and the month's total",
      "أحد عشر قيداً، وإجمالي الشهر",
-     None, (1615, 1615)),
+     # 1571, capture row 1410, the paper between the first entry row and the one
+     # under it. 1615 put the frame's edge at capture row 1470, six rows past the
+     # row the app's own list viewport clips at 1464: the clipped row's glyphs
+     # were already cut in the capture, so no bottom below 1464 ends on a whole
+     # row. 1431 ended on the next row's icon instead - a pale grey fill the ink
+     # rule does not count - leaving five rows of it along the edge. At 1410 the
+     # last row is whole and the list card runs to the edge.
+     None, (1571, 1571)),
     ("total", (0, 0),
      # The sum sits below this window, so the caption does not promise it.
      "Three costs, typed in and ready to add",
