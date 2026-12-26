@@ -30,8 +30,8 @@ on:
       - 'integration_test/**'
       - 'store/**'
       - 'android/**'
-      - 'ios/**'
       - '.github/workflows/**'
+      - 'ios/**'
   pull_request:
     paths:
       - '**/*.dart'
@@ -40,6 +40,8 @@ on:
       - 'test/**'
       - 'lib/**'
       - "store/**"
+      - 'android/**'
+      - '.github/workflows/**'
   workflow_dispatch:
 
 concurrency:
