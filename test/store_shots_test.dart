@@ -344,13 +344,13 @@ void main() {
         await tester.pump(const Duration(milliseconds: 600));
 
         // The month: the statement, who owes what, and the week's entries.
-        await _shoot(tester, key, '$suffixhome');
+        await _shoot(tester, key, '${suffix}home');
 
         // Every entry, with the filters and the totals.
         await tester.tap(find.byType(NavigationDestination).at(1));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 600));
-        await _shoot(tester, key, '$suffixrecords');
+        await _shoot(tester, key, '${suffix}records');
 
         // The tools list is a menu of three rows and a blank page under it, so
         // the frame is a calculator actually run instead: three receipts added
@@ -372,12 +372,12 @@ void main() {
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 400));
         }
-        await _shoot(tester, toolKey, '$suffixtotal');
+        await _shoot(tester, toolKey, '${suffix}total');
 
         // The child's details: school, health, who to call, the ordinary day.
         final profileKey = GlobalKey();
         await _pumpPage(tester, controller, profileKey, const ProfilePage());
-        await _shoot(tester, profileKey, '$suffixprofile');
+        await _shoot(tester, profileKey, '${suffix}profile');
 
         // One shared cost, open: the dentist's filling, paid by the other
         // parent, agreed and not yet settled.
@@ -392,7 +392,7 @@ void main() {
             ),
           ),
         );
-        await _shoot(tester, entryKey, '$suffixentry');
+        await _shoot(tester, entryKey, '${suffix}entry');
 
         // The money chapter, with its first rule open so the frame shows the
         // steps and not only the headings.
@@ -413,26 +413,26 @@ void main() {
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 500));
         }
-        await _shoot(tester, chapterKey, '$suffixchapter');
+        await _shoot(tester, chapterKey, '${suffix}chapter');
 
         // The statement: who owes whom and the arithmetic behind it, on the
         // page the money card opens. The home screen now puts the calendar
         // first, which pushes the card itself below the fold.
         final stmtKey = GlobalKey();
         await _pumpPage(tester, controller, stmtKey, const StatementPage());
-        await _shoot(tester, stmtKey, '$suffixstatement');
+        await _shoot(tester, stmtKey, '${suffix}statement');
 
         // The library: every chapter as a card, with how far through its steps
         // the reader is. This is the screen the app calls its reference.
         final libKey = GlobalKey();
         await _pumpPage(tester, controller, libKey, const LibraryPage());
-        await _shoot(tester, libKey, '$suffixlibrary');
+        await _shoot(tester, libKey, '${suffix}library');
 
         // The overview: the month grid the app opens on its signature page,
         // with the handovers and the costs marked on the days they fall.
         final overviewKey = GlobalKey();
         await _pumpPage(tester, controller, overviewKey, const SignaturePage());
-        await _shoot(tester, overviewKey, '$suffixoverview');
+        await _shoot(tester, overviewKey, '${suffix}overview');
 
         // No tenth screen. A settled record open on the same page as "entry"
         // measured 0.94% different in English and 0.87% in Arabic: the shared
