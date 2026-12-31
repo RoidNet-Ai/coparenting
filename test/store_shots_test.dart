@@ -312,11 +312,13 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    // Apple 6.7in at 1170x2900, then Play's 9:16 at 1080x1920 (360x640 logical,
-    // a real Play phone). Same pages, same seeds, measured separately: the Play
-    // card is a different height, so its bands are not the Apple ones.
+    // Apple 6.7in at 1170x2900, the 13in iPad at 2064x2752, then Play's 9:16 at
+    // 1080x1920 (360x640 logical, a real Play phone). Same pages, same seeds,
+    // measured separately: the three cards are different heights, so a band
+    // read on one store says nothing about another.
     for (final pass in const [
       (size: Size(1170, 2900), dir: ''),
+      (size: Size(2064, 2752), dir: '_ipad'),
       (size: Size(1080, 1920), dir: '_play'),
     ]) {
       tester.view.physicalSize = pass.size;
@@ -413,9 +415,38 @@ void main() {
         await _pumpPage(tester, controller, stmtKey, const StatementPage());
         await _shoot(tester, stmtKey, 'statement$suffix');
 
+        // The library: every chapter as a card, with how far through its steps
+        // the reader is. This is the screen the app calls its reference.
+        final libKey = GlobalKey();
+        await _pumpPage(tester, controller, libKey, const LibraryPage());
+        await _shoot(tester, libKey, 'library$suffix');
+
+        // The overview: the month grid the app opens on its signature page,
+        // with the handovers and the costs marked on the days they fall.
+        final overviewKey = GlobalKey();
+        await _pumpPage(tester, controller, overviewKey, const SignaturePage());
+        await _shoot(tester, overviewKey, 'overview$suffix');
+
+        // One entry open and settled, with its note: the record as the app
+        // shows it after the money has moved. The unsettled one is the "entry"
+        // frame, so the two are different states of the same page and the set
+        // does not carry the same picture twice.
+        final viewKey = GlobalKey();
+        await _pumpPage(
+          tester,
+          controller,
+          viewKey,
+          RecordEditorPage(
+            record: Map<String, dynamic>.from(
+              (arabic ? _recordsAr : _recordsEn)[2],
+            ),
+          ),
+        );
+        await _shoot(tester, viewKey, 'record$suffix');
+
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();
       }
     }
-  }, timeout: const Timeout(Duration(seconds: 240)));
+  }, timeout: const Timeout(Duration(seconds: 420)));
 }
