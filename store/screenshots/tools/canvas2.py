@@ -36,11 +36,14 @@ PROFILES = {
 
 def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
                 phone_top="auto", phone_scale=None, headline_size=None, profile="apple",
-                phone_h=None, phone_bottom=None, sub_lines=None):
+                phone_h=None, phone_bottom=None, sub_lines=None, phone_w=None):
     pr = PROFILES[profile]
     W, H = pr["W"], pr["H"]
     if phone_scale is None:
         phone_scale = pr["phone_scale"]
+    # A frame may narrow its own card: the screen is 396 CSS px scaled by
+    # phone_scale, so the card's width is that product and the two have to agree.
+    card_w = int(phone_w) if phone_w else pr["phone_w"]
     rtl = lang == "ar"
     fam = "'Almarai', sans-serif" if rtl else "'Noto Sans', 'Almarai', sans-serif"
     hlen = len(headline) * (0.95 if rtl else 1.0)
@@ -132,7 +135,7 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#000}}
   inset-inline-end:{pr['inset']}px;font-weight:800;line-height:1.09;letter-spacing:-0.01em}}
 .sub{{position:absolute;inset-inline-start:{pr['inset']}px;inset-inline-end:{pr['inset']}px;
   font-weight:400;line-height:1.36}}
-.phone{{position:absolute;inset-inline-start:{pr['phone_inset']}px;width:{pr['phone_w']}px;
+.phone{{position:absolute;inset-inline-start:{pr['phone_inset']}px;width:{card_w}px;
   top:{phone_top}px;height:{phone_h}px;border-radius:{pr['radius']}px;overflow:hidden;background:{p.paper};
   box-shadow:0 50px 130px rgba(0,0,0,.34)}}
 .scaler{{position:absolute;top:0;left:0;width:396px;transform-origin:top left;transform:scale({phone_scale})}}

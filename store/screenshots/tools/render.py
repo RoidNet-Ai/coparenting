@@ -210,12 +210,35 @@ def frame(shot_cfg, lang, out, profile="apple"):
         _require_gap(im, offset, im.height)
         im.crop((0, offset, im.width, im.height)).save(cropped)
         src = cropped
+    # A frame may narrow its own phone. The card is a window on a capture taller
+    # than the canvas can hold, so on a page whose content runs to the screen's
+    # own bottom edge there is no blank row to end on and every interior cut
+    # slices a row. Narrowing the phone fits the whole screen inside the card
+    # instead, which is the honest frame: the app's own edge, nothing cut.
+    phone = shot_cfg[6] if len(shot_cfg) > 6 else None
+    if isinstance(phone, (tuple, list)):
+        phone = phone[0] if lang == "en" else phone[1]
     inner = ("<div style='%sline-height:0'><img src='file://%s' "
              "style='display:block;width:396px'></div>" % (shift, src))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = cap_en if lang == "en" else cap_ar
+    scale_override = None
+    if phone:
+        # The card is exactly the whole capture, at the narrowed width, so the
+        # frame ends on the app's own bottom edge and nothing is cut. The card's
+        # width on the canvas is 396 CSS px times the scale, so narrowing is the
+        # scale and not the image: narrowing the image alone leaves the card at
+        # its full width with the app's screen sitting in the left of it.
+        from PIL import Image as _Image
+        _w, _h = _Image.open(src).size
+        base = canvas2.PROFILES[profile]["phone_scale"]
+        scale_override = float(phone) * base / 396.0
+        phone_h = int(round(_h * 396.0 / _w * scale_override))
+        bottom = None
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile,
+                               phone_scale=scale_override,
+                               phone_w=(int(round(396 * scale_override)) if scale_override else None),
                                phone_h=phone_h,
                                phone_bottom=bottom)
     size = {"play": (1080, 1920), "ipad": (2064, 2752)}.get(profile, (1290, 2796))

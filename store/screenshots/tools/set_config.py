@@ -56,6 +56,18 @@ APPLE = [
      "The rules behind the money",
      "القواعد التي تحكم المصاريف",
      None, (2565, 2491)),
+    # Narrowed phones: 275 CSS px against the profile's 396. At 396 the card can
+    # hold 2015 of the capture's 2900 rows, and this page has content on every
+    # one of them, so any cut slices a row. At 275 the whole screen fits inside
+    # the frame's card and the frame ends on the app's own bottom edge.
+    ("records", (0, 0),
+     "Every entry, and what the month totals",
+     "كل قيد، وإجمالي الشهر",
+     None, (None, None), (275, 275)),
+    ("profile", (0, 0),
+     "School, health, and the ordinary day",
+     "المدرسة والصحة واليوم العادي",
+     None, (None, None), (275, 275)),
     ("library", (0, 0),
      "Every chapter, and how far you are",
      "كل فصل، وكم أنجزت منه",
@@ -66,14 +78,9 @@ APPLE = [
      None, (2497, 2688)),
 ]
 
-# Four screens were measured for this set and are not in it yet, each for a
-# reason that is a property of the screen, not of the crop:
+# Two screens were measured for this set and are not in it, each for a reason
+# that is a property of the screen, not of the crop:
 #
-#   records   the list runs to the capture's own bottom edge with no blank row
-#             between the last entry and it, so every interior cut slices a row.
-#             The honest fix is a narrower phone for this frame so the whole
-#             screen fits the card (movingday's per-frame width), not a cut.
-#   profile   the same shape: content to the bottom edge, no blank row to end on.
 #   total     the calculator page ends at capture row 1328 of 2900, so a card
 #             that reaches the frame's bottom line carries a dead third under the
 #             total. This is the frame the earlier set shipped as Play 04 and
