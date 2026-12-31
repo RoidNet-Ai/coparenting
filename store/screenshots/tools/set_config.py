@@ -50,6 +50,30 @@ APPLE = [
      "The rules behind the money",
      "القواعد التي تحكم المصاريف",
      None, (2565, 2491)),
+    ("records", (0, 0),
+     "Every shared cost in one list",
+     "كل مصروف مشترك في قائمة واحدة",
+     None, (2360, 2360)),
+    ("profile", (0, 0),
+     "Your child details on one page",
+     "تفاصيل طفلك في صفحة واحدة",
+     None, (2360, 2360)),
+    ("library", (0, 0),
+     "Guides for schedule, money and school",
+     "أدلة للجدول والمصاريف والمدرسة",
+     None, (2565, 2491)),
+    ("chapter_schedule", (0, 0),
+     "A clear schedule both parents can follow",
+     "جدول واضح يستطيع الوالدان اتباعه",
+     None, (2565, 2491)),
+    ("chapter_handover", (0, 0),
+     "Handovers that stay calm",
+     "تسليم هادئ دون توتر",
+     None, (2565, 2491)),
+    ("settings", (0, 0),
+     "Export the record as a file you own",
+     "صدر السجل في ملف خاص بك",
+     None, (2360, 2360)),
 ]
 
 PLAY = [
@@ -65,7 +89,7 @@ PLAY = [
      # The caption counts the eleven from the badge and the total from the card,
      # both of which the frame shows.
      "Eleven entries, and the month's total",
-     "أحد عشر قيداً، وإجمالي الشهر",
+     "11 قيدا والمبلغ الكلي للشهر",
      # 1389, capture row 1160: the paper between the totals card and the list.
      # 1615 put the edge at capture row 1470, six rows past the row the app's own
      # list viewport clips at 1464, so the frame ended on a row sliced inside the
@@ -80,6 +104,23 @@ PLAY = [
      "Three costs, typed in and ready to add",
      "ثلاث تكاليف مدخلة، جاهزة للجمع",
      None, (1495, 1427)),
+    ("home", (0, 0),
+     "The month at a glance, and what it costs",
+     "الشهر في لمحة وما يكلفه",
+     None, (1720, 1724)),
+    ("statement", (0, 0),
+     "Who owes whom, and the arithmetic behind it",
+     "من يدين لمن، والحساب الذي خلفه",
+     None, (1720, 1724)),
+    ("profile", (0, 0),
+     "Your child details on one page",
+     "تفاصيل طفلك في صفحة واحدة",
+     None, (1720, 1724)),
+    ("library", (0, 0),
+     "Guides for schedule, money and school",
+     "أدلة للجدول والمصاريف والمدرسة",
+     None, (1650, 1844)),
+
 ]
 
 FEATURE = {
@@ -91,5 +132,5 @@ FEATURE = {
     # glance, and what it costs", so the graphic names the same three things and
     # adds only the reason the app exists.
     "promise_en": "Days, handovers and shared costs, recorded as they happen.",
-    "promise_ar": "الأيام وعمليات التسليم والتكاليف المشتركة، تُسجل حين تحدث.",
+    "promise_ar": "الأيام والتسليم والمصاريف المشتركة تسجل وقت حدوثها.",
 }

@@ -41,7 +41,7 @@ def shot(html, path, size):
         if not os.path.exists(ignore):
             with open(ignore, "w") as f:
                 f.write("*\n")
-    hp = path.replace(".png", ".html")
+    hp = os.path.abspath(path.replace(".png", ".html"))
     with open(hp, "w", encoding="utf-8") as f:
         f.write(html)
     subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
