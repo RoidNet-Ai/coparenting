@@ -24,6 +24,7 @@ APP = {
     "motif": "calendar",
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures_play",
+    "captures_dir_ipad": "store/captures_ipad",
     "captures_commit": "d2842dc",
     "phone_bottom": True,
 }
@@ -38,7 +39,18 @@ SEARCH = {}
 # needs a crop: the card is the screen, ending on the app's own bottom edge. The
 # phone width is passed for every entry to say exactly that - it is the flag that
 # makes the card the capture's own height instead of the profile's bottom line.
-IPAD = []
+IPAD = [
+    # No narrowing, and no crop: a tablet capture is 2064x2752, the canvas is the
+    # same shape, and at the profile's 1560 px the whole screen is 2080 px tall
+    # against 2120 available under the caption. The card is the device.
+    ("home", (0, 0), "The month at a glance, and what it costs", "الشهر في لمحة،\nوما يكلفه", None, (None, None), (396, 396)),
+    ("statement", (0, 0), "Who owes whom, and the arithmetic behind it", "من يدين لمن، والحساب الذي خلفه", None, (None, None), (396, 396)),
+    ("entry", (0, 0), "What it was, who paid, and if it is settled", "ما كانت، ومن دفع، وهل تمت التسوية", None, (None, None), (396, 396)),
+    ("chapter", (0, 0), "The rules behind the money", "القواعد التي تحكم المصاريف", None, (None, None), (396, 396)),
+    ("records", (0, 0), "Every entry, and what the month totals", "كل قيد، وإجمالي الشهر", None, (None, None), (396, 396)),
+    ("profile", (0, 0), "School, health, and the ordinary day", "المدرسة والصحة واليوم العادي", None, (None, None), (396, 396)),
+    ("library", (0, 0), "Every chapter, and how far you are", "كل فصل، وكم أنجزت منه", None, (None, None), (396, 396)),
+]
 # The tablet list is measured but not built yet. At the profile's width a tablet
 # card needs 3867 px of canvas against the 2240 the frame has under its caption,
 # so every tablet frame has to narrow first - about 903 canvas px, which the
