@@ -25,7 +25,10 @@ APP = {
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures_play",
     "captures_dir_ipad": "store/captures_ipad",
-    "captures_commit": "d2842dc",
+    "captures_commit": "990474a1",  # run 53015690705, green 18:18:38Z: the head the
+    # 54 captures were taken at. Not the head the frames were later built on:
+    # six commits after it changed the art, and a pointer naming one of those
+    # would name a commit that produced no capture at all.
     "phone_bottom": True,
 }
 
