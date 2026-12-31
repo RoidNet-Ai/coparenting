@@ -27,6 +27,7 @@ import 'package:coparenting/ui/profile_page.dart';
 import 'package:coparenting/ui/signature_page.dart';
 import 'package:coparenting/ui/record_editor.dart';
 import 'package:coparenting/ui/tools_page.dart';
+import 'package:coparenting/ui/settings_page.dart';
 
 import 'package:clock/clock.dart';
 
@@ -412,6 +413,66 @@ void main() {
         final stmtKey = GlobalKey();
         await _pumpPage(tester, controller, stmtKey, const StatementPage());
         await _shoot(tester, stmtKey, 'statement$suffix');
+
+
+        final libraryKey = GlobalKey();
+        await _pumpPage(tester, controller, libraryKey, const LibraryPage());
+        await _shoot(tester, libraryKey, 'library$suffix');
+
+        final settingsKey = GlobalKey();
+        await _pumpPage(tester, controller, settingsKey, const SettingsPage());
+        await _shoot(tester, settingsKey, 'settings$suffix');
+
+        final scheduleKey = GlobalKey();
+        await _pumpPage(
+          tester,
+          controller,
+          scheduleKey,
+          ChapterPage(
+            chapter: controller.content.chapters.firstWhere((c) => c.id == 'schedule'),
+          ),
+        );
+        final scheduleTile = find.byType(ExpansionTile).first;
+        if (scheduleTile.evaluate().isNotEmpty) {
+          await tester.tap(scheduleTile);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+        await _shoot(tester, scheduleKey, 'chapter_schedule$suffix');
+
+        final handoverKey = GlobalKey();
+        await _pumpPage(
+          tester,
+          controller,
+          handoverKey,
+          ChapterPage(
+            chapter: controller.content.chapters.firstWhere((c) => c.id == 'handover'),
+          ),
+        );
+        final handoverTile = find.byType(ExpansionTile).first;
+        if (handoverTile.evaluate().isNotEmpty) {
+          await tester.tap(handoverTile);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+        await _shoot(tester, handoverKey, 'chapter_handover$suffix');
+
+        final schoolKey = GlobalKey();
+        await _pumpPage(
+          tester,
+          controller,
+          schoolKey,
+          ChapterPage(
+            chapter: controller.content.chapters.firstWhere((c) => c.id == 'school'),
+          ),
+        );
+        final schoolTile = find.byType(ExpansionTile).first;
+        if (schoolTile.evaluate().isNotEmpty) {
+          await tester.tap(schoolTile);
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 500));
+        }
+        await _shoot(tester, schoolKey, 'chapter_school$suffix');
 
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();
