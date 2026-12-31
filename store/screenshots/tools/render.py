@@ -93,13 +93,17 @@ def capture_path(name, lang, profile="apple"):
     # looking for a narrower card, when the real answer was that the tablet
     # directory had never been declared. A missing key that quietly substitutes
     # the wrong thing is the same defect as a manifest that certifies itself.
-    for key, name in (("captures_dir_play", "play"), ("captures_dir_ipad", "ipad")):
-        if profile != name:
+    # `want`, not `name`: the loop variable used to be called name and it
+    # shadowed this function's own argument, so every lookup resolved to
+    # en_ipad.png and the whole render failed on a missing capture that had
+    # nothing to do with the frame being built.
+    for key, want in (("captures_dir_play", "play"), ("captures_dir_ipad", "ipad")):
+        if profile != want:
             continue
         if not cfg.APP.get(key):
             raise SystemExit(
                 "profile %r has no capture directory: APP declares no %s. Add it, "
-                "or render the set from the captures it names." % (name, key))
+                "or render the set from the captures it names." % (want, key))
         d = cfg.APP[key]
     # The language is a prefix: en_home.png, ar_home.png. A suffix leaves the
     # English file with no language token, and the shared guard then reads two
@@ -210,8 +214,16 @@ def frame(shot_cfg, lang, out, profile="apple"):
     shift = ""
     if offset:
         from PIL import Image
+        # The key carries the store and the bottom as well as the top: a cache
+        # right about some of the things it needs serves a plausible picture,
+        # which is worse than no cache at all. The Apple pass and the Play pass
+        # shoot the same screen names at different heights, and a crop made for
+        # one of them was being served to the other.
+        from PIL import Image as _PILImage
+        _probe = _PILImage.open(src)
         cropped = os.path.join(tempfile.gettempdir(),
-                               "crop_%s_%s_%d.png" % (capture, lang, offset))
+                               "crop_%s_%s_%s_%d_%d.png" % (profile, capture, lang,
+                                                             offset, _probe.height))
         im = Image.open(src)
         # The cut has to land in a gap: the row above it and the row at it must
         # not both carry ink. Only the top is cut here - this renderer ends the
