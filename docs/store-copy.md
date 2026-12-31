@@ -28,7 +28,7 @@ The timeline exports as a file, which is what a mediator or a lawyer asks for an
 
 Three calculators cover the recurring arguments: the split of a shared cost, the monthly total each parent carried, and the days each parent had.
 
-Offline, no account, English and Arabic. It holds twenty records as it stands; the one-time Pro unlock removes the ads and lifts that limit.
+Offline, no account, English and Arabic. It holds 20 records as it stands; the one-time Pro unlock removes the ads and lifts that limit.
 
 Arabic:
 
@@ -40,7 +40,7 @@ Arabic:
 
 ثلاث حاسبات تغطي الخلافات المتكررة: تقسيم تكلفة مشتركة، والمجموع الشهري الذي حمله كل طرف، والأيام التي قضاها.
 
-يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية. يحفظ عشرين سجلاً كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد.
+يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية. يحفظ 20 سجلاً كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد.
 
 ## App Store
 
@@ -77,11 +77,10 @@ same page.
 
 ## Declarations on the store page
 
-- Contains ads: yes, one banner. It is non-personalised only: the request is
+- Contains ads: yes, five formats (banner above the bottom bar, interstitial after a saved record, app-open on return from background, native in the records list labelled as an ad, rewarded for 5 extra free records). Pro removes all ads. It is non-personalised only: the request is
   built from a single constant in the app and a check fails the build if it ever
   asks for a personalised one. No tracking permission, no ATT prompt.
-- In-app purchases: one, `pro_lifetime`, a one-time 6.99 USD unlock. It removes
-  the ads and lifts the free limit of 20 records.
+- In-app purchases: `pro_lifetime` one-time 9.99 USD and `pro_lifetime_discount` one-time 6.99 USD (discount offer shown when the first paywall is closed). Either removes all ads and lifts the free limit of 20 records. Prices matched across Google Play, Apple and RevenueCat; regional prices by the stores' standard conversion.
 - No account, no sign-in, no server, no analytics. Works offline.
 
 ## What this copy does not claim
@@ -89,3 +88,6 @@ same page.
 - No legal advice and no court-ready certification: it produces a record, not evidence admitted by itself.
 - No messaging with the other parent inside the app.
 - No automatic sync between two parents' phones.
+
+- Rewarded ads add 5 free records each; the free limit (20) is shown in the app before it is reached.
+- Version 1.1.0+2 prepared 2026-12-31; not submitted before Muhammad's APK test.

@@ -21,5 +21,12 @@ flutter build apk --release
 
 - Package: `com.roidnet.coparenting`
 - Repo: `coparenting`
-- Ads and purchases are wired but inert until their ids exist: an empty id means
-  no ad is requested and billing stays unconfigured.
+- Version 1.1.0+2. All five ad formats are wired (banner above the bottom
+  bar, interstitial after a saved record, app-open on return from
+  background, native in the records list labelled as an ad, rewarded for
+  5 extra free records); Pro removes all ads. One-time Pro
+  `pro_lifetime` 9.99 USD, discount `pro_lifetime_discount`
+  6.99 USD shown when the first paywall is closed. Free
+  limit 20 records, visible in the app. AdMob ids are pinned
+  by CI from the live records named `coparenting`; no store submission before
+  Muhammad's APK test.

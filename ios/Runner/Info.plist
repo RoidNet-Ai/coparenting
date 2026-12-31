@@ -3,9 +3,9 @@
 <plist version="1.0">
 <dict>
 	<key>NSCameraUsageDescription</key>
-	<string>Take a photo of the odometer when you start or end a trip, so the distance has a picture behind it.</string>
+	<string>Take a photo of a receipt, so the shared cost has proof with it.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
-	<string>Attach a photo of the odometer from your library to a trip.</string>
+	<string>Attach a photo of a receipt from your library.</string>
 
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
@@ -71,5 +71,9 @@
 		<string>UIInterfaceOrientationLandscapeLeft</string>
 		<string>UIInterfaceOrientationLandscapeRight</string>
 	</array>
+	<key>GADApplicationIdentifier</key>
+	<string>$(ADMOB_APP_ID_IOS)</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 </dict>
 </plist>
