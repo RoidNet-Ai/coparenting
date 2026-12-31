@@ -87,10 +87,20 @@ def capture_path(name, lang, profile="apple"):
     screens and the same seeds, shot at 1080x1920 instead of 1170x2900.
     """
     d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
-    if profile == "play":
-        d = cfg.APP.get("captures_dir_play") or d
-    elif profile == "ipad":
-        d = cfg.APP.get("captures_dir_ipad") or d
+    # A profile that asks for its own captures gets them or gets an error. The
+    # fallback to the phone set is silent and it is plausible: on this app it
+    # produced a 3867 px card height from the 2900-row phone capture and sent me
+    # looking for a narrower card, when the real answer was that the tablet
+    # directory had never been declared. A missing key that quietly substitutes
+    # the wrong thing is the same defect as a manifest that certifies itself.
+    for key, name in (("captures_dir_play", "play"), ("captures_dir_ipad", "ipad")):
+        if profile != name:
+            continue
+        if not cfg.APP.get(key):
+            raise SystemExit(
+                "profile %r has no capture directory: APP declares no %s. Add it, "
+                "or render the set from the captures it names." % (name, key))
+        d = cfg.APP[key]
     # The language is a prefix: en_home.png, ar_home.png. A suffix leaves the
     # English file with no language token, and the shared guard then reads two
     # languages of one screen as a capture that did not move.
