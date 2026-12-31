@@ -68,6 +68,8 @@ def capture_path(name, lang, profile="apple"):
     d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
     if profile == "play":
         d = cfg.APP.get("captures_dir_play") or d
+    elif profile == "ipad":
+        d = cfg.APP.get("captures_dir_ipad") or d
     return os.path.join(ROOT, d, name + ("_ar" if lang == "ar" else "") + ".png")
 
 
@@ -86,6 +88,51 @@ def _ink_rows(im):
     return out
 
 
+def page_colour(im, tol=6):
+    """The capture's page colour, read from its outer edge.
+
+    No card is ever drawn against the capture's own left and right edges, so the
+    commonest colour there is the page. On a dark screen the ink measure below
+    fails the other way round: the gap between two cards is the darkest thing in
+    the capture, so a brightness threshold reads the gap as content and reports
+    that the page has no blank row at all.
+    """
+    from collections import Counter
+    rgb = im.convert("RGB")
+    w, h = rgb.size
+    px = rgb.load()
+    c = Counter()
+    step = max(1, h // 240)
+    for y in range(0, h, step):
+        for x in list(range(0, 4)) + list(range(w - 4, w)):
+            c[px[x, y]] += 1
+    return c.most_common(1)[0][0]
+
+
+def blank_rows(im, tol=6):
+    """Rows that are entirely the page colour.
+
+    A row is blank only when every sampled pixel in it is the page colour, so a
+    gap is measured by colour rather than by ink. This is the measure that
+    describes the gap between two cards on a dark page.
+    """
+    page = page_colour(im)
+    rgb = im.convert("RGB")
+    w, h = rgb.size
+    px = rgb.load()
+    out = []
+    for y in range(h):
+        blank = True
+        for x in range(0, w, 4):
+            q = px[x, y]
+            if (abs(q[0] - page[0]) > tol or abs(q[1] - page[1]) > tol
+                    or abs(q[2] - page[2]) > tol):
+                blank = False
+                break
+        out.append(blank)
+    return out
+
+
 def _require_gap(im, top, bottom):
     """Refuse a crop whose cut falls inside a line of text.
 
@@ -93,16 +140,15 @@ def _require_gap(im, top, bottom):
     must not both carry ink. The capture's own edge is not a cut, so only an
     interior cut is tested.
     """
-    ink = _ink_rows(im)
-    h = len(ink)
-    for cut, outside, inside, name in ((top, top - 1, top, "top"),
-                                       (bottom, bottom, bottom - 1, "bottom")):
+    blank = blank_rows(im)
+    h = len(blank)
+    for cut, name in ((top, "top"), (bottom, "bottom")):
         if cut <= 0 or cut >= h:
             continue
-        if ink[outside] > 0 and ink[inside] > 0:
+        if not blank[cut]:
             raise SystemExit(
-                "crop %s at row %d cuts through a line: rows %d and %d both carry ink"
-                % (name, cut, outside, inside))
+                "crop %s at row %d is not a blank row: it is not entirely the "
+                "capture's page colour, so the cut falls inside content" % (name, cut))
 
 
 def frame(shot_cfg, lang, out, profile="apple"):
@@ -148,7 +194,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
                                motif=cfg.APP["motif"], profile=profile,
                                phone_h=phone_h,
                                phone_bottom=bottom)
-    size = (1080, 1920) if profile == "play" else (1290, 2796)
+    size = {"play": (1080, 1920), "ipad": (2064, 2752)}.get(profile, (1290, 2796))
     return shot(html, out, size)
 
 
@@ -254,7 +300,7 @@ def main():
     ap.add_argument("--repo")
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--langs", default="en,ar")
-    ap.add_argument("--profile", default="both", choices=["apple", "play", "both"])
+    ap.add_argument("--profile", default="both", choices=["apple", "ipad", "play", "both", "all"])
     ap.add_argument("--skip-graphics", action="store_true")
     ap.add_argument("--allow-partial", action="store_true",
                     help="render fewer than every shipped language on purpose")
@@ -277,16 +323,21 @@ def main():
                              + ", ".join(skipped))
     made = 0
     for lang in langs:
-        if args.profile in ("apple", "both"):
+        if args.profile in ("apple", "both", "all"):
             for i, s in enumerate(cfg.APPLE, start=1):
                 frame(s, lang, os.path.join(args.out, "app-store", lang, "%02d.png" % i))
                 made += 1
-        if args.profile in ("play", "both"):
+        if args.profile in ("ipad", "all"):
+            for i, s in enumerate(cfg.IPAD, start=1):
+                frame(s, lang, os.path.join(args.out, "app-store-ipad", lang, "%02d.png" % i),
+                      profile="ipad")
+                made += 1
+        if args.profile in ("play", "both", "all"):
             for i, s in enumerate(cfg.PLAY, start=1):
                 frame(s, lang, os.path.join(args.out, "google-play", lang, "%02d.png" % i),
                       profile="play")
                 made += 1
-        if not args.skip_graphics and args.profile in ("apple", "play", "both"):
+        if not args.skip_graphics and args.profile in ("apple", "ipad", "play", "both", "all"):
             graphics(lang, os.path.join(args.out, "graphics"))
             made += 2
     # The fill table, one row per frame, written by the pass that measured it.

@@ -33,6 +33,12 @@ APP = {
 # search result is a picture of the store, not of the app.
 SEARCH = {}
 
+# The tablet set. Entries land here once the tablet captures are measured: the
+# frame list is written against the captures' own blank rows, one language at a
+# time, and an entry guessed before the capture exists is a frame that has to be
+# re-cut the moment it is looked at.
+IPAD = []
+
 APPLE = [
     ("home", (0, 0),
      "The month at a glance, and what it costs",
