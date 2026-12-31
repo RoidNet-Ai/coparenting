@@ -253,9 +253,11 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
     final label = text.data ?? text.textSpan?.toPlainText() ?? '';
     if (label.isNotEmpty) seenTexts.add(label);
   }
-  tree.writeln('app_root: ${appRoot ?? 'none'}');
-  tree.writeln('error_widget: $errorWidget');
-  tree.writeln('texts: ${seenTexts.length}');
+  // The guard reads these by name: frame, root, error-widget, then one text
+  // line per visible string. Any other spelling is a field it does not see.
+  tree.writeln('root: ${appRoot ?? ''}');
+  tree.writeln('route: ${appRoot == null ? '' : '/'}');
+  tree.writeln('error-widget: ${errorWidget ? 'present' : 'absent'}');
   for (final label in seenTexts) {
     tree.writeln('text: $label');
   }
