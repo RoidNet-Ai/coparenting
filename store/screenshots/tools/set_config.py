@@ -117,7 +117,11 @@ PLAY = [
     ("chapter", (0, 0),
      "The rules behind the money",
      "القواعد التي تحكم المصاريف",
-     None, (1650, 1844)),
+     # Arabic's page runs past the set's bottom line and its last visible line
+     # of text was sliced there. 1740 puts the card's bottom in the capture's
+     # paper band at rows 1629 to 1640, measured on the capture rather than
+     # guessed: the card loses 84 px and nothing else about the frame changes.
+     None, (1650, 1740)),
     ("records", (0, 0),
      # The caption counts the eleven from the badge and the total from the card,
      # both of which the frame shows.
