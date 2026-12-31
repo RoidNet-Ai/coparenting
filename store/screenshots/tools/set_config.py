@@ -33,11 +33,17 @@ APP = {
 # search result is a picture of the store, not of the app.
 SEARCH = {}
 
-# The tablet set. Entries land here once the tablet captures are measured: the
-# frame list is written against the captures' own blank rows, one language at a
-# time, and an entry guessed before the capture exists is a frame that has to be
-# re-cut the moment it is looked at.
+# The tablet set. A tablet capture is 2064x2752 and the frame's card holds 2079
+# canvas px of it at the profile's width, so the whole screen fits and no frame
+# needs a crop: the card is the screen, ending on the app's own bottom edge. The
+# phone width is passed for every entry to say exactly that - it is the flag that
+# makes the card the capture's own height instead of the profile's bottom line.
 IPAD = []
+# The tablet list is measured but not built yet. At the profile's width a tablet
+# card needs 3867 px of canvas against the 2240 the frame has under its caption,
+# so every tablet frame has to narrow first - about 903 canvas px, which the
+# renderer names in its own refusal. Writing the list before that number is
+# solved would leave seven entries that cannot render.
 
 APPLE = [
     ("home", (0, 0),
