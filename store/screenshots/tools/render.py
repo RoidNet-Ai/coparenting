@@ -70,7 +70,10 @@ def capture_path(name, lang, profile="apple"):
         d = cfg.APP.get("captures_dir_play") or d
     elif profile == "ipad":
         d = cfg.APP.get("captures_dir_ipad") or d
-    return os.path.join(ROOT, d, name + ("_ar" if lang == "ar" else "") + ".png")
+    # The language is a prefix: en_home.png, ar_home.png. A suffix leaves the
+    # English file with no language token, and the shared guard then reads two
+    # languages of one screen as a capture that did not move.
+    return os.path.join(ROOT, d, lang + "_" + name + ".png")
 
 
 def _ink_rows(im):
