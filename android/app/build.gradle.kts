@@ -12,7 +12,7 @@ plugins {
 // side still refuses to request an ad unless the unit ids are real too.
 // Pinned by .github/scripts/pin_admob.py from the live AdMob record
 // named "coparenting"; do not edit by hand.
-val pinnedAdmobAppId = ""
+val pinnedAdmobAppId = "ca-app-pub-1953373847953177~8578681093"
 
 val admobAppId: String =
     (System.getenv("ADMOB_APP_ID_ANDROID")
