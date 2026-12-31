@@ -216,6 +216,50 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
     File(path).writeAsBytesSync(bytes!.buffer.asUint8List());
     image.dispose();
   });
+  // The evidence beside the picture. A guard downstream cannot tell a real
+  // screen from a blank one by pixels alone, and the store-capture lane refuses
+  // a frame with no evidence: a widget lane writes the tree it shot, at the
+  // moment of the shot, named for the frame. The dump names the frame and the
+  // screen, so a dump copied beside thirty frames proves nothing and is refused.
+  final tree = StringBuffer();
+  tree.writeln('frame: $name.png');
+  tree.writeln('screen: $name');
+  final seenTexts = <String>{};
+  String? appRoot;
+  var errorWidget = false;
+  void walk(Element e, int depth) {
+    if (depth > 60) return;
+    final w = e.widget;
+    final type = w.runtimeType.toString();
+    if (type == 'ErrorWidget') errorWidget = true;
+    if (appRoot == null && (type == 'RoidApp' || type == 'AppScope')) {
+      appRoot = type;
+    }
+    if (type.startsWith('_') ||
+        type.contains('Inherited') ||
+        type.contains('Builder')) {
+      e.visitChildren((c) => walk(c, depth));
+      return;
+    }
+    final label = w is Text ? (w.data ?? w.textSpan?.toPlainText() ?? '') : '';
+    if (label.isNotEmpty) seenTexts.add(label);
+    tree.writeln('${'  ' * depth}$type${label.isEmpty ? '' : ' "$label"'}');
+    e.visitChildren((c) => walk(c, depth + 1));
+  }
+
+  final root = tester.binding.rootElement;
+  if (root != null) walk(root, 0);
+  for (final text in tester.widgetList<Text>(find.byType(Text))) {
+    final label = text.data ?? text.textSpan?.toPlainText() ?? '';
+    if (label.isNotEmpty) seenTexts.add(label);
+  }
+  tree.writeln('app_root: ${appRoot ?? 'none'}');
+  tree.writeln('error_widget: $errorWidget');
+  tree.writeln('texts: ${seenTexts.length}');
+  for (final label in seenTexts) {
+    tree.writeln('text: $label');
+  }
+  File('$dir/tree-$name.txt').writeAsStringSync(tree.toString());
 }
 
 /// The app's own theme and scope around one page, so a capture does not depend
