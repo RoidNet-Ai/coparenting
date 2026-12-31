@@ -24,7 +24,7 @@ APP = {
     "motif": "calendar",
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures_play",
-    "captures_commit": "5e267f8",
+    "captures_commit": "d2842dc",
     "phone_bottom": True,
 }
 
