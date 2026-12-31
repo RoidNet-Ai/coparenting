@@ -1,7 +1,9 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../app.dart';
-import '../core/ads/banner_ad_bar.dart';
+import '../core/ads/native_ad_card.dart';
+import '../core/ads/rewarded_ad.dart';
+import '../core/billing.dart';
 import '../core/theme.dart';
 import '../data/store.dart';
 import '../report/export.dart';
@@ -202,6 +204,48 @@ class _RecordsPageState extends State<RecordsPage> {
                       ],
                     ),
                   ),
+                const SizedBox(height: 14),
+                if (!Billing.isPro.value) ...[
+                  SectionCard(
+                    title: s.t('rewardedTitle'),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(
+                          s.t('freeCount', {
+                            'n': '${all.length}',
+                            'total': '${c.effectiveFreeLimit}',
+                          }),
+                          style: theme.textTheme.bodyMedium,
+                        ),
+                        const SizedBox(height: 6),
+                        Text(s.t('rewardedBody'),
+                            style: theme.textTheme.bodyMedium),
+                        const SizedBox(height: 10),
+                        FilledButton.icon(
+                          onPressed: () async {
+                            final earned = await RewardedAds.show();
+                            if (!context.mounted) return;
+                            if (earned) {
+                              await c.addRewardedExtra(5);
+                            }
+                            if (!context.mounted) return;
+                            ScaffoldMessenger.of(context).showSnackBar(
+                              SnackBar(
+                                content: Text(s.t(
+                                    earned ? 'rewardedThanks' : 'rewardedFailed')),
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.play_circle_outline),
+                          label: Text(s.t('rewardedWatch')),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 14),
+                  NativeAdCard(lang: c.arabic ? 'ar' : 'en'),
+                ],
                 const SizedBox(height: 18),
                 Row(
                   children: [
@@ -255,7 +299,6 @@ class _RecordsPageState extends State<RecordsPage> {
               ],
             ),
           ),
-          const BannerAdBar(),
         ],
       ),
     ));

@@ -1,0 +1,20 @@
+Co-Parent Calendar & Costs - App Review Notes
+
+Purpose and audience: A private record of parenting time, handovers, shared expenses and receipts between two homes, with a timeline export. It is a record, not legal advice or a court agreement. For adults, in Arabic and English.
+
+Access: no account, no login, no demo credentials. Everything works
+offline on the device. Onboarding can be skipped; example data is
+labelled and can be cleared in Settings.
+
+Free and paid: 20 records free (shown in the app), plus 5
+more per rewarded ad. One-time Pro unlock pro_lifetime (9.99
+USD) and the same unlock as pro_lifetime_discount (6.99
+USD, shown when the first paywall is closed) remove all ads and lift
+the record limit. Restore Purchases is in Settings and on the paywall.
+
+External services: Google AdMob (non-personalized ads, no tracking, no
+ATT prompt) and RevenueCat for purchases. No server, no analytics, no
+user content leaves the device except a file the user exports/shares.
+
+Regional differences: none in features. Arabic UI shows a WhatsApp
+contact button; English UI shows support email first.
