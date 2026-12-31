@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Canvas layouts per store: Apple 6.7in 1290x2796, Google Play 1080x1920 (9:16)."""
+"""Canvas layouts per store: Apple 6.7in 1290x2796, iPad 13in 2064x2752, Google Play 1080x1920 (9:16)."""
 import os
 import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -18,16 +18,32 @@ PROFILES = {
                  sub_gap=56, head_gap=77, phone_inset=48, phone_w=790,
                  phone_scale=790/396.0, dot_radius=14, screen_min=440, floor=980, radius=46, cap_lo=540, cap_hi=800,
                  bottom=1760),
+    # The iPad frame: 2064x2752, the 13in portrait size App Store Connect asks
+    # for. A tablet capture is 2064x2752, so at 396 CSS px wide it is 528 CSS px
+    # tall; at scale s the card is 528*s. The canvas is 2752 and the card may
+    # start no lower than 632 if 40 px of paper are to stay under it, so
+    # 2752 - 632 - 40 = 2080 is the tallest card, and 2080 / 528 = 3.939, which
+    # is 1560 / 396. That leaves 252 px either side: a tablet frame with the
+    # app's own column in the middle of it. The bottom line is the canvas less
+    # that 40 px of paper, the same rule the other two profiles follow.
+    "ipad": dict(W=2064, H=2752, brand_top=120, brand_size=44, dot=84, icon=44, inset=200,
+                 head_top=250, steps=(96, 88, 80, 72), sub=52, sub_small=46, sub_w=1400,
+                 sub_gap=90, head_gap=120, phone_inset=252, phone_w=1560,
+                 phone_scale=1560/396.0, dot_radius=26, screen_min=900, floor=2000, radius=80,
+                 cap_lo=560, cap_hi=632, bottom=2712),
 }
 
 
 def canvas_html(p, lang, app_name, headline, sub, phone_inner, motif="list",
                 phone_top="auto", phone_scale=None, headline_size=None, profile="apple",
-                phone_h=None, phone_bottom=None, sub_lines=None):
+                phone_h=None, phone_bottom=None, sub_lines=None, phone_w=None):
     pr = PROFILES[profile]
     W, H = pr["W"], pr["H"]
     if phone_scale is None:
         phone_scale = pr["phone_scale"]
+    # A frame may narrow its own card: the screen is 396 CSS px scaled by
+    # phone_scale, so the card's width is that product and the two have to agree.
+    card_w = int(phone_w) if phone_w else pr["phone_w"]
     rtl = lang == "ar"
     fam = "'Almarai', sans-serif" if rtl else "'Noto Sans', 'Almarai', sans-serif"
     hlen = len(headline) * (0.95 if rtl else 1.0)
@@ -119,7 +135,7 @@ body{{width:{W}px;height:{H}px;overflow:hidden;background:#000}}
   inset-inline-end:{pr['inset']}px;font-weight:800;line-height:1.09;letter-spacing:-0.01em}}
 .sub{{position:absolute;inset-inline-start:{pr['inset']}px;inset-inline-end:{pr['inset']}px;
   font-weight:400;line-height:1.36}}
-.phone{{position:absolute;inset-inline-start:{pr['phone_inset']}px;width:{pr['phone_w']}px;
+.phone{{position:absolute;inset-inline-start:{pr['phone_inset']}px;width:{card_w}px;
   top:{phone_top}px;height:{phone_h}px;border-radius:{pr['radius']}px;overflow:hidden;background:{p.paper};
   box-shadow:0 50px 130px rgba(0,0,0,.34)}}
 .scaler{{position:absolute;top:0;left:0;width:396px;transform-origin:top left;transform:scale({phone_scale})}}

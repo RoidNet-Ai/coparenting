@@ -10,7 +10,7 @@ Reads captures from the app's captures_dir (store/captures here) and fonts from 
 writes the frames into --out. The repo root is found from this file's path
 (store/screenshots/tools/render.py -> three levels up), or pass --repo.
 """
-import argparse, os, subprocess, sys, tempfile
+import argparse, os, subprocess, sys, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -44,13 +44,34 @@ def shot(html, path, size):
     hp = path.replace(".png", ".html")
     with open(hp, "w", encoding="utf-8") as f:
         f.write(html)
-    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
-                    "--hide-scrollbars", "--force-device-scale-factor=1",
-                    "--window-size=%d,%d" % size, "--allow-file-access-from-files",
-                    "--virtual-time-budget=1500", "--screenshot=" + path,
-                    "file://" + hp], capture_output=True, text=True, timeout=180)
-    if not os.path.exists(path):
-        raise RuntimeError("render failed: " + path)
+    # Absolute, because a relative --screenshot path is resolved against
+    # whatever directory Chrome decides it is working in, which on a runner is
+    # not the repo. A fresh profile per shot, because a shared default profile on
+    # a locked-down runner is where first-run setup goes to fail.
+    out_path = os.path.abspath(path)
+    profile = tempfile.mkdtemp(prefix="chrome-shot-")
+    # Delete the target first. A shot that fails leaves the previous frame in
+    # place, and the existence check below then reports success for a render that
+    # never happened: that is how four frames here stayed at an older head while
+    # the pass looked like it had rebuilt them.
+    if os.path.exists(out_path):
+        os.remove(out_path)
+    cmd = [CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
+           "--disable-dev-shm-usage", "--hide-scrollbars",
+           "--no-first-run", "--no-default-browser-check",
+           "--user-data-dir=" + profile,
+           "--force-device-scale-factor=1",
+           "--window-size=%d,%d" % size, "--allow-file-access-from-files",
+           "--virtual-time-budget=1500", "--screenshot=" + out_path,
+           "file://" + os.path.abspath(hp)]
+    try:
+        subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    except FileNotFoundError as exc:
+        raise RuntimeError("render failed: %s is not on this machine (%s)" % (CHROME, exc))
+    for _ in range(60):
+        if os.path.exists(out_path) and os.path.getsize(out_path) > 0:
+            break
+        time.sleep(0.5)
     return path
 
 
@@ -66,9 +87,28 @@ def capture_path(name, lang, profile="apple"):
     screens and the same seeds, shot at 1080x1920 instead of 1170x2900.
     """
     d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
-    if profile == "play":
-        d = cfg.APP.get("captures_dir_play") or d
-    return os.path.join(ROOT, d, name + ("_ar" if lang == "ar" else "") + ".png")
+    # A profile that asks for its own captures gets them or gets an error. The
+    # fallback to the phone set is silent and it is plausible: on this app it
+    # produced a 3867 px card height from the 2900-row phone capture and sent me
+    # looking for a narrower card, when the real answer was that the tablet
+    # directory had never been declared. A missing key that quietly substitutes
+    # the wrong thing is the same defect as a manifest that certifies itself.
+    # `want`, not `name`: the loop variable used to be called name and it
+    # shadowed this function's own argument, so every lookup resolved to
+    # en_ipad.png and the whole render failed on a missing capture that had
+    # nothing to do with the frame being built.
+    for key, want in (("captures_dir_play", "play"), ("captures_dir_ipad", "ipad")):
+        if profile != want:
+            continue
+        if not cfg.APP.get(key):
+            raise SystemExit(
+                "profile %r has no capture directory: APP declares no %s. Add it, "
+                "or render the set from the captures it names." % (want, key))
+        d = cfg.APP[key]
+    # The language is a prefix: en_home.png, ar_home.png. A suffix leaves the
+    # English file with no language token, and the shared guard then reads two
+    # languages of one screen as a capture that did not move.
+    return os.path.join(ROOT, d, lang + "_" + name + ".png")
 
 
 def _ink_rows(im):
@@ -86,6 +126,51 @@ def _ink_rows(im):
     return out
 
 
+def page_colour(im, tol=6):
+    """The capture's page colour, read from its outer edge.
+
+    No card is ever drawn against the capture's own left and right edges, so the
+    commonest colour there is the page. On a dark screen the ink measure below
+    fails the other way round: the gap between two cards is the darkest thing in
+    the capture, so a brightness threshold reads the gap as content and reports
+    that the page has no blank row at all.
+    """
+    from collections import Counter
+    rgb = im.convert("RGB")
+    w, h = rgb.size
+    px = rgb.load()
+    c = Counter()
+    step = max(1, h // 240)
+    for y in range(0, h, step):
+        for x in list(range(0, 4)) + list(range(w - 4, w)):
+            c[px[x, y]] += 1
+    return c.most_common(1)[0][0]
+
+
+def blank_rows(im, tol=6):
+    """Rows that are entirely the page colour.
+
+    A row is blank only when every sampled pixel in it is the page colour, so a
+    gap is measured by colour rather than by ink. This is the measure that
+    describes the gap between two cards on a dark page.
+    """
+    page = page_colour(im)
+    rgb = im.convert("RGB")
+    w, h = rgb.size
+    px = rgb.load()
+    out = []
+    for y in range(h):
+        blank = True
+        for x in range(0, w, 4):
+            q = px[x, y]
+            if (abs(q[0] - page[0]) > tol or abs(q[1] - page[1]) > tol
+                    or abs(q[2] - page[2]) > tol):
+                blank = False
+                break
+        out.append(blank)
+    return out
+
+
 def _require_gap(im, top, bottom):
     """Refuse a crop whose cut falls inside a line of text.
 
@@ -93,16 +178,15 @@ def _require_gap(im, top, bottom):
     must not both carry ink. The capture's own edge is not a cut, so only an
     interior cut is tested.
     """
-    ink = _ink_rows(im)
-    h = len(ink)
-    for cut, outside, inside, name in ((top, top - 1, top, "top"),
-                                       (bottom, bottom, bottom - 1, "bottom")):
+    blank = blank_rows(im)
+    h = len(blank)
+    for cut, name in ((top, "top"), (bottom, "bottom")):
         if cut <= 0 or cut >= h:
             continue
-        if ink[outside] > 0 and ink[inside] > 0:
+        if not blank[cut]:
             raise SystemExit(
-                "crop %s at row %d cuts through a line: rows %d and %d both carry ink"
-                % (name, cut, outside, inside))
+                "crop %s at row %d is not a blank row: it is not entirely the "
+                "capture's page colour, so the cut falls inside content" % (name, cut))
 
 
 def frame(shot_cfg, lang, out, profile="apple"):
@@ -130,8 +214,16 @@ def frame(shot_cfg, lang, out, profile="apple"):
     shift = ""
     if offset:
         from PIL import Image
+        # The key carries the store and the bottom as well as the top: a cache
+        # right about some of the things it needs serves a plausible picture,
+        # which is worse than no cache at all. The Apple pass and the Play pass
+        # shoot the same screen names at different heights, and a crop made for
+        # one of them was being served to the other.
+        from PIL import Image as _PILImage
+        _probe = _PILImage.open(src)
         cropped = os.path.join(tempfile.gettempdir(),
-                               "crop_%s_%s_%d.png" % (capture, lang, offset))
+                               "crop_%s_%s_%s_%d_%d.png" % (profile, capture, lang,
+                                                             offset, _probe.height))
         im = Image.open(src)
         # The cut has to land in a gap: the row above it and the row at it must
         # not both carry ink. Only the top is cut here - this renderer ends the
@@ -140,15 +232,38 @@ def frame(shot_cfg, lang, out, profile="apple"):
         _require_gap(im, offset, im.height)
         im.crop((0, offset, im.width, im.height)).save(cropped)
         src = cropped
+    # A frame may narrow its own phone. The card is a window on a capture taller
+    # than the canvas can hold, so on a page whose content runs to the screen's
+    # own bottom edge there is no blank row to end on and every interior cut
+    # slices a row. Narrowing the phone fits the whole screen inside the card
+    # instead, which is the honest frame: the app's own edge, nothing cut.
+    phone = shot_cfg[6] if len(shot_cfg) > 6 else None
+    if isinstance(phone, (tuple, list)):
+        phone = phone[0] if lang == "en" else phone[1]
     inner = ("<div style='%sline-height:0'><img src='file://%s' "
              "style='display:block;width:396px'></div>" % (shift, src))
     name = cfg.APP["name_en"] if lang == "en" else cfg.APP["name_ar"]
     caption = cap_en if lang == "en" else cap_ar
+    scale_override = None
+    if phone:
+        # The card is exactly the whole capture, at the narrowed width, so the
+        # frame ends on the app's own bottom edge and nothing is cut. The card's
+        # width on the canvas is 396 CSS px times the scale, so narrowing is the
+        # scale and not the image: narrowing the image alone leaves the card at
+        # its full width with the app's screen sitting in the left of it.
+        from PIL import Image as _Image
+        _w, _h = _Image.open(src).size
+        base = canvas2.PROFILES[profile]["phone_scale"]
+        scale_override = float(phone) * base / 396.0
+        phone_h = int(round(_h * 396.0 / _w * scale_override))
+        bottom = None
     html = canvas2.canvas_html(pal(), lang, name, caption, "", inner,
                                motif=cfg.APP["motif"], profile=profile,
+                               phone_scale=scale_override,
+                               phone_w=(int(round(396 * scale_override)) if scale_override else None),
                                phone_h=phone_h,
                                phone_bottom=bottom)
-    size = (1080, 1920) if profile == "play" else (1290, 2796)
+    size = {"play": (1080, 1920), "ipad": (2064, 2752)}.get(profile, (1290, 2796))
     return shot(html, out, size)
 
 
@@ -254,7 +369,7 @@ def main():
     ap.add_argument("--repo")
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--langs", default="en,ar")
-    ap.add_argument("--profile", default="both", choices=["apple", "play", "both"])
+    ap.add_argument("--profile", default="both", choices=["apple", "ipad", "play", "both", "all"])
     ap.add_argument("--skip-graphics", action="store_true")
     ap.add_argument("--allow-partial", action="store_true",
                     help="render fewer than every shipped language on purpose")
@@ -277,16 +392,21 @@ def main():
                              + ", ".join(skipped))
     made = 0
     for lang in langs:
-        if args.profile in ("apple", "both"):
+        if args.profile in ("apple", "both", "all"):
             for i, s in enumerate(cfg.APPLE, start=1):
                 frame(s, lang, os.path.join(args.out, "app-store", lang, "%02d.png" % i))
                 made += 1
-        if args.profile in ("play", "both"):
+        if args.profile in ("ipad", "all"):
+            for i, s in enumerate(cfg.IPAD, start=1):
+                frame(s, lang, os.path.join(args.out, "app-store-ipad", lang, "%02d.png" % i),
+                      profile="ipad")
+                made += 1
+        if args.profile in ("play", "both", "all"):
             for i, s in enumerate(cfg.PLAY, start=1):
                 frame(s, lang, os.path.join(args.out, "google-play", lang, "%02d.png" % i),
                       profile="play")
                 made += 1
-        if not args.skip_graphics and args.profile in ("apple", "play", "both"):
+        if not args.skip_graphics and args.profile in ("apple", "ipad", "play", "both", "all"):
             graphics(lang, os.path.join(args.out, "graphics"))
             made += 2
     # The fill table, one row per frame, written by the pass that measured it.

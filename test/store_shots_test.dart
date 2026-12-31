@@ -312,11 +312,13 @@ void main() {
     addTearDown(tester.view.resetPhysicalSize);
     addTearDown(tester.view.resetDevicePixelRatio);
 
-    // Apple 6.7in at 1170x2900, then Play's 9:16 at 1080x1920 (360x640 logical,
-    // a real Play phone). Same pages, same seeds, measured separately: the Play
-    // card is a different height, so its bands are not the Apple ones.
+    // Apple 6.7in at 1170x2900, the 13in iPad at 2064x2752, then Play's 9:16 at
+    // 1080x1920 (360x640 logical, a real Play phone). Same pages, same seeds,
+    // measured separately: the three cards are different heights, so a band
+    // read on one store says nothing about another.
     for (final pass in const [
       (size: Size(1170, 2900), dir: ''),
+      (size: Size(2064, 2752), dir: '_ipad'),
       (size: Size(1080, 1920), dir: '_play'),
     ]) {
       tester.view.physicalSize = pass.size;
@@ -325,7 +327,14 @@ void main() {
       Directory(_shootDir).createSync(recursive: true);
 
       for (final arabic in [false, true]) {
-        final suffix = arabic ? '_ar' : '';
+        // The language is a prefix, not a suffix, because the shared guard
+        // reads a capture's name to decide whether a near-identical pair is one
+        // screen in two languages or one screen shot twice. A suffix leaves the
+        // English file with no language token at all, and the guard then reads
+        // two languages of the same screen as a capture that did not move: on
+        // the tablet pass it refused en and ar of the totals page, which differ
+        // by 0.12%, because the English name declared no language.
+        final suffix = arabic ? 'ar_' : 'en_';
         final controller = await _boot(arabic: arabic);
         final key = GlobalKey();
         await tester.pumpWidget(
@@ -335,13 +344,13 @@ void main() {
         await tester.pump(const Duration(milliseconds: 600));
 
         // The month: the statement, who owes what, and the week's entries.
-        await _shoot(tester, key, 'home$suffix');
+        await _shoot(tester, key, '${suffix}home');
 
         // Every entry, with the filters and the totals.
         await tester.tap(find.byType(NavigationDestination).at(1));
         await tester.pump();
         await tester.pump(const Duration(milliseconds: 600));
-        await _shoot(tester, key, 'records$suffix');
+        await _shoot(tester, key, '${suffix}records');
 
         // The tools list is a menu of three rows and a blank page under it, so
         // the frame is a calculator actually run instead: three receipts added
@@ -363,12 +372,12 @@ void main() {
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 400));
         }
-        await _shoot(tester, toolKey, 'total$suffix');
+        await _shoot(tester, toolKey, '${suffix}total');
 
         // The child's details: school, health, who to call, the ordinary day.
         final profileKey = GlobalKey();
         await _pumpPage(tester, controller, profileKey, const ProfilePage());
-        await _shoot(tester, profileKey, 'profile$suffix');
+        await _shoot(tester, profileKey, '${suffix}profile');
 
         // One shared cost, open: the dentist's filling, paid by the other
         // parent, agreed and not yet settled.
@@ -383,7 +392,7 @@ void main() {
             ),
           ),
         );
-        await _shoot(tester, entryKey, 'entry$suffix');
+        await _shoot(tester, entryKey, '${suffix}entry');
 
         // The money chapter, with its first rule open so the frame shows the
         // steps and not only the headings.
@@ -404,18 +413,36 @@ void main() {
           await tester.pump();
           await tester.pump(const Duration(milliseconds: 500));
         }
-        await _shoot(tester, chapterKey, 'chapter$suffix');
+        await _shoot(tester, chapterKey, '${suffix}chapter');
 
         // The statement: who owes whom and the arithmetic behind it, on the
         // page the money card opens. The home screen now puts the calendar
         // first, which pushes the card itself below the fold.
         final stmtKey = GlobalKey();
         await _pumpPage(tester, controller, stmtKey, const StatementPage());
-        await _shoot(tester, stmtKey, 'statement$suffix');
+        await _shoot(tester, stmtKey, '${suffix}statement');
+
+        // The library: every chapter as a card, with how far through its steps
+        // the reader is. This is the screen the app calls its reference.
+        final libKey = GlobalKey();
+        await _pumpPage(tester, controller, libKey, const LibraryPage());
+        await _shoot(tester, libKey, '${suffix}library');
+
+        // The overview: the month grid the app opens on its signature page,
+        // with the handovers and the costs marked on the days they fall.
+        final overviewKey = GlobalKey();
+        await _pumpPage(tester, controller, overviewKey, const SignaturePage());
+        await _shoot(tester, overviewKey, '${suffix}overview');
+
+        // No tenth screen. A settled record open on the same page as "entry"
+        // measured 0.94% different in English and 0.87% in Arabic: the shared
+        // guard reads that as a capture that did not move, and it is right to -
+        // two frames of one page are one picture with different words on it.
+        // The set carries nine rather than exempting a real duplicate.
 
         await tester.pumpWidget(const SizedBox.shrink());
         await tester.pump();
       }
     }
-  }, timeout: const Timeout(Duration(seconds: 240)));
+  }, timeout: const Timeout(Duration(seconds: 420)));
 }
