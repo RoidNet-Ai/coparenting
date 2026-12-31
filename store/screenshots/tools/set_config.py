@@ -56,7 +56,30 @@ APPLE = [
      "The rules behind the money",
      "القواعد التي تحكم المصاريف",
      None, (2565, 2491)),
+    ("library", (0, 0),
+     "Every chapter, and how far you are",
+     "كل فصل، وكم أنجزت منه",
+     # Per language: the Arabic chapter titles wrap a line the English ones do
+     # not, so the blank row under the third card is at capture row 1856 in
+     # English and 2049 in Arabic. A shared number slices a title in one of them.
+     # Bands 10.7% and 3.9%.
+     None, (2497, 2688)),
 ]
+
+# Four screens were measured for this set and are not in it yet, each for a
+# reason that is a property of the screen, not of the crop:
+#
+#   records   the list runs to the capture's own bottom edge with no blank row
+#             between the last entry and it, so every interior cut slices a row.
+#             The honest fix is a narrower phone for this frame so the whole
+#             screen fits the card (movingday's per-frame width), not a cut.
+#   profile   the same shape: content to the bottom edge, no blank row to end on.
+#   total     the calculator page ends at capture row 1328 of 2900, so a card
+#             that reaches the frame's bottom line carries a dead third under the
+#             total. This is the frame the earlier set shipped as Play 04 and
+#             that was already read out of the set in both languages.
+#   overview  the app's first tab is the signature page, so this is the same
+#             screen as "home" and not a second frame at all.
 
 PLAY = [
     ("entry", (0, 0),

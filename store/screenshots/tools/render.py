@@ -10,7 +10,7 @@ Reads captures from the app's captures_dir (store/captures here) and fonts from 
 writes the frames into --out. The repo root is found from this file's path
 (store/screenshots/tools/render.py -> three levels up), or pass --repo.
 """
-import argparse, os, subprocess, sys, tempfile
+import argparse, os, subprocess, sys, tempfile, time
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
@@ -44,13 +44,34 @@ def shot(html, path, size):
     hp = path.replace(".png", ".html")
     with open(hp, "w", encoding="utf-8") as f:
         f.write(html)
-    subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
-                    "--hide-scrollbars", "--force-device-scale-factor=1",
-                    "--window-size=%d,%d" % size, "--allow-file-access-from-files",
-                    "--virtual-time-budget=1500", "--screenshot=" + path,
-                    "file://" + hp], capture_output=True, text=True, timeout=180)
-    if not os.path.exists(path):
-        raise RuntimeError("render failed: " + path)
+    # Absolute, because a relative --screenshot path is resolved against
+    # whatever directory Chrome decides it is working in, which on a runner is
+    # not the repo. A fresh profile per shot, because a shared default profile on
+    # a locked-down runner is where first-run setup goes to fail.
+    out_path = os.path.abspath(path)
+    profile = tempfile.mkdtemp(prefix="chrome-shot-")
+    # Delete the target first. A shot that fails leaves the previous frame in
+    # place, and the existence check below then reports success for a render that
+    # never happened: that is how four frames here stayed at an older head while
+    # the pass looked like it had rebuilt them.
+    if os.path.exists(out_path):
+        os.remove(out_path)
+    cmd = [CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
+           "--disable-dev-shm-usage", "--hide-scrollbars",
+           "--no-first-run", "--no-default-browser-check",
+           "--user-data-dir=" + profile,
+           "--force-device-scale-factor=1",
+           "--window-size=%d,%d" % size, "--allow-file-access-from-files",
+           "--virtual-time-budget=1500", "--screenshot=" + out_path,
+           "file://" + os.path.abspath(hp)]
+    try:
+        subprocess.run(cmd, capture_output=True, text=True, timeout=180)
+    except FileNotFoundError as exc:
+        raise RuntimeError("render failed: %s is not on this machine (%s)" % (CHROME, exc))
+    for _ in range(60):
+        if os.path.exists(out_path) and os.path.getsize(out_path) > 0:
+            break
+        time.sleep(0.5)
     return path
 
 
