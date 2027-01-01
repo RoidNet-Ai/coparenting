@@ -34,9 +34,9 @@ void main() {
     // words are what this test is about, not the invisible marks around them.
     String plain(String v) => v.replaceAll(RegExp('[\u200e\u200f\u202a-\u202e\u2066-\u2069]'), '');
     expect(plain(ar.tn('itemsCount', 5)), '5 عناصر');
-    expect(ar.tn('itemsCount', 46), '46 عنصراً');
-    expect(ar.tn('recordsCount', 4), '4 سجلات');
-    expect(ar.tn('recordsCount', 12), '12 سجلاً');
+    expect(plain(ar.tn('itemsCount', 46)), '46 عنصراً');
+    expect(plain(ar.tn('recordsCount', 4)), '4 سجلات');
+    expect(plain(ar.tn('recordsCount', 12)), '12 سجلاً');
   });
 
   testWidgets('the app opens with its own spec and content', (tester) async {

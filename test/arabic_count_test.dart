@@ -16,11 +16,11 @@ void main() {
     // comparison: this test is about the noun that follows the number.
     String plain(String v) => v.replaceAll(RegExp('[\u200e\u200f\u202a-\u202e\u2066-\u2069]'), '');
     expect(plain(steps(1)), '1 من 1 خطوة');
-    expect(steps(2), '2 من 2 خطوتين');
-    expect(steps(7), '7 من 7 خطوات');
-    expect(steps(10), '10 من 10 خطوات');
-    expect(steps(11), '11 من 11 خطوةً');
-    expect(steps(41), '41 من 41 خطوةً');
+    expect(plain(steps(2)), '2 من 2 خطوتين');
+    expect(plain(steps(7)), '7 من 7 خطوات');
+    expect(plain(steps(10)), '10 من 10 خطوات');
+    expect(plain(steps(11)), '11 من 11 خطوةً');
+    expect(plain(steps(41)), '41 من 41 خطوةً');
 
     final en = L('en', baseStrings['en']!);
     expect(en.tn('stepsDone', 7, {'done': '3', 'total': '7'}), '3 of 7 steps');
