@@ -31,10 +31,38 @@ claims a whole-frame 1:1 read.
 | google-play/en/06.png | Instinct Agent | 2027-01-01 | bottom 220px band | clean | last row whole, card closes in paper |
 | google-play/ar/07.png | Instinct Agent | 2027-01-01 | bottom 220px band | clean | progress row "6 من 9 خطوات" whole, card closes below it |
 | google-play/en/07.png | Instinct Agent | 2027-01-01 | bottom 220px band | clean | card closes in paper, nothing at the edge |
+| app-store/en/01.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | clean | sum line whole in two lines, card closes in paper |
+| app-store/ar/01.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | clean | sum line whole, digits in order, card closes in paper |
+| app-store/en/02.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | clean | last record row and its Settled chip whole, card closes |
+| app-store/ar/02.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | clean | last record row and its chip whole, card closes |
+| app-store/en/03.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | clean | Settled row and toggle whole, paper under |
+| app-store/ar/03.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | clean | the settled row and toggle whole, paper under |
+| app-store/en/04.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | clean | bottom edge crosses paper under the last tile |
+| app-store/ar/04.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | clean | bottom edge crosses paper under the last tile |
+| app-store/en/05.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | sliced | 10 Dec 2026 - Shared is cut by the card's bottom edge |
+| app-store/ar/05.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | sliced | the date line under the last record is cut by the edge |
+| app-store/en/06.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | sliced | 08:40 to 15:15 is cut by the card's bottom edge |
+| app-store/ar/06.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | clean | row above closes on a divider, card closes in paper |
+| app-store/en/07.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | sliced | a line of text is cut to its top pixels by the edge |
+| app-store/ar/07.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | sliced | the sentence under the chapter header is cut by the edge |
+| app-store/en/08.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | clean | last tile whole with its chevron, card closes |
+| app-store/ar/08.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | sliced | a line of text is cut to its top pixels by the edge |
+| app-store/en/09.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | sliced | Mark all done is cut through its bottom edge |
+| app-store/ar/09.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | sliced | the select-all button is cut through its bottom edge |
+| app-store/en/10.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | clean | Save a backup button whole with its border, card closes |
+| app-store/ar/10.png | Instinct Agent | 2027-01-01 | bottom 150px at 1:1 | clean | the restore row whole, card closes |
+| app-store-ipad/en/02.png | Instinct Agent | 2027-01-01 | bottom 330px at 0.64x | clean | card closes in paper, no crop at the bottom |
+| app-store-ipad/ar/02.png | Instinct Agent | 2027-01-01 | bottom 330px at 0.64x | clean | card closes in paper, no crop at the bottom |
 | app-store-ipad/en/01.png | Instinct Agent | 2027-01-01 | whole frame 0.3x | clean | card is the screen: sum line, add button and tab bar all whole |
 | app-store-ipad/ar/05.png | Instinct Agent | 2027-01-01 | card top + tab bar, 1:1 | clean | badge "11 سجل" whole at the card top, tab labels whole at the bottom |
 
-Counts: 58 graphics, 24 read, 0 sliced, 34 unread.
+Counts: 58 graphics, 46 read, 8 sliced, 12 unread.
+
+The eight sliced frames are all in the App Store set: 05 both languages (the date line
+under the last record), 06 English, 07 both languages, 08 Arabic, 09 both languages (a
+button cut through its bottom edge). They are the previous lane's bottoms, re-rendered
+here and read for the first time. Each needs its cut moved into the gap above the line
+or control it slices, by the widget-box method the Play set got.
 
 The six that were sliced on the first pass (Play 01, 02 and 04 in both languages) are re-cut
 and read clean at 1:1. The cuts were chosen from the widget boxes in the capture's own tree

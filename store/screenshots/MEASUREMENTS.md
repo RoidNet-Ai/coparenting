@@ -51,6 +51,15 @@ agreed with each other. A black block is the visible version; the same fault dro
 is a frame missing a line, which reads as a legitimate crop and ships. With the flag the whole Play
 set re-rendered byte-identical to the renders that agreed, 16 of 16.
 
+## The boxes choose the cut; the eye at 1:1 judges the frame
+
+Two different questions, and only one of them can be scripted. The RenderBox rects choose where
+a cut goes - the 14 px spacer above the notes field, the gap above each language's last tile, the
+space under the add button all came from them. They cannot judge a finished frame: a box's rect
+includes its padding, so "the cut is inside a box" is not "the cut is through ink", and a check
+built on it flags 15 of 16 correct Play frames. A check that fails correct work gets switched off,
+which is worse than no check. The verdict on a finished frame is the 1:1 read of its bottom edge.
+
 ## Method
 
 1. Delete the capture dirs, run the widget test at all three sizes, keep the captures out
@@ -66,8 +75,9 @@ set re-rendered byte-identical to the renders that agreed, 16 of 16.
 
 ## How much of the set has been read
 
-**24 of 58 frames read** on 2027-01-01: 12 clean at 1:1 across the bottom edge, 12 clean on a
-220 px band, none sliced. 34 unread. This number changes
+**46 of 58 frames read** on 2027-01-01: 24 clean at 1:1 across the bottom edge, 12 clean on a
+220 px band, 2 tablet frames on a band, 8 sliced (all App Store: 05 both languages, 06 en,
+07 both, 08 ar, 09 both). 12 tablet frames unread. This number changes
 only when a frame is read and READS.md gains its line; it is not a summary written at the end.
 A set at 18 of 58 is not a finished set.
 
