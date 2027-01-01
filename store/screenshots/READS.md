@@ -19,10 +19,28 @@ claims a whole-frame 1:1 read.
 | google-play/en/03.png | Instinct Agent | 2027-01-01 | bottom 60px at 1:1 | clean | same shape in English; "Handover Friday" whole well above the edge |
 | google-play/ar/08.png | Instinct Agent | 2027-01-01 | bottom 60px at 1:1 | clean | "مسح التقدم" whole with its descenders, paper under it |
 | google-play/en/08.png | Instinct Agent | 2027-01-01 | bottom 60px at 1:1 | clean | "Mark all done" whole, button border complete, paper under it |
+| google-play/ar/01.png | Instinct Agent | 2027-01-01 | bottom 220px band | sliced | the notes field's box is cut by the card's bottom edge |
+| google-play/en/01.png | Instinct Agent | 2027-01-01 | bottom 220px band | sliced | "Notes" field box cut by the card's bottom edge |
+| google-play/ar/02.png | Instinct Agent | 2027-01-01 | bottom 220px band | sliced | the last card's line runs under the edge |
+| google-play/en/02.png | Instinct Agent | 2027-01-01 | bottom 220px band | sliced | "Mark a cost settled only when" is cut mid-line by the edge |
+| google-play/ar/04.png | Instinct Agent | 2027-01-01 | bottom 220px band | sliced | the add button is cut by the card's bottom edge |
+| google-play/en/04.png | Instinct Agent | 2027-01-01 | bottom 220px band | sliced | the add button is cut by the card's bottom edge |
+| google-play/ar/05.png | Instinct Agent | 2027-01-01 | bottom 220px band | clean | last row whole, card closes in paper |
+| google-play/en/05.png | Instinct Agent | 2027-01-01 | bottom 220px band | clean | last row whole, card closes in paper |
+| google-play/ar/06.png | Instinct Agent | 2027-01-01 | bottom 220px band | clean | last row whole, card closes in paper |
+| google-play/en/06.png | Instinct Agent | 2027-01-01 | bottom 220px band | clean | last row whole, card closes in paper |
+| google-play/ar/07.png | Instinct Agent | 2027-01-01 | bottom 220px band | clean | progress row "6 من 9 خطوات" whole, card closes below it |
+| google-play/en/07.png | Instinct Agent | 2027-01-01 | bottom 220px band | clean | card closes in paper, nothing at the edge |
 | app-store-ipad/en/01.png | Instinct Agent | 2027-01-01 | whole frame 0.3x | clean | card is the screen: sum line, add button and tab bar all whole |
 | app-store-ipad/ar/05.png | Instinct Agent | 2027-01-01 | card top + tab bar, 1:1 | clean | badge "11 سجل" whole at the card top, tab labels whole at the bottom |
 
-Counts: 58 graphics, 6 read, 0 sliced, 52 unread.
+Counts: 58 graphics, 18 read, 6 sliced, 40 unread.
+
+The six sliced frames are the same defect she flagged on google-play/03, in both
+languages rather than Arabic only: 01 and 02 end inside a field and inside a line of
+copy, 04 ends through the add button. They are the previous lane's bottoms and were
+never read. They are not to be fixed by nudging one number at a time - the cut has to
+land in the gap above the control, which is the same method 03 got.
 
 The 52 unread frames are the 20 App Store frames, 12 Play frames (01, 02, 04-07 in both
 languages) and 12 tablet frames. They are rendered from real captures and pass every

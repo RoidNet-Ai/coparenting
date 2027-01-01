@@ -27,6 +27,17 @@ The tablet profile is the only one where the card is the whole capture: 1560 px 
 is 396 CSS px at 3.939, and 2080 px of card is all 2752 rows at 0.7558. So the tablet
 frames have no offset and no solved bottom, and no row of the app is cut.
 
+## The composer flag, and what it prevents
+
+`shot()` passes `--run-all-compositor-stages-before-draw`. It is load-bearing, not tidiness:
+`--virtual-time-budget` takes the picture when virtual time expires, which does not wait for a
+compositor paint, and a layer that has not painted is simply absent from the picture. On
+2027-01-01 the third render of the Play set put 80,511 unpainted pixels of black across the
+bottom-right of `google-play/en/07` (y 1779-1919) while the other two renders of the same config
+agreed with each other. A black block is the visible version; the same fault dropping a text layer
+is a frame missing a line, which reads as a legitimate crop and ships. With the flag the whole Play
+set re-rendered byte-identical to the renders that agreed, 16 of 16.
+
 ## Method
 
 1. Delete the capture dirs, run the widget test at all three sizes, keep the captures out
