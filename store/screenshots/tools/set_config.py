@@ -83,11 +83,18 @@ PLAY = [
     ("entry", (0, 0),
      "What it was, who paid, and if it is settled",
      "ما كانت، ومن دفع، وهل تمت التسوية",
-     None, (1808, 1820)),
+     # 1758 both languages: the notes field starts at logical 563 and runs past
+    # the screen, so no crop shows it whole. The cut goes in the 14 px spacer
+    # above it (logical 549-563), leaving the switch row whole with paper under
+    # it - the field is then out of the frame rather than sliced by it.
+    None, (1758, 1758)),
     ("chapter", (0, 0),
      "The rules behind the money",
      "القواعد التي تحكم المصاريف",
-     None, (1885, 1785)),
+     # 1791 en / 1879 ar: the chapter's last open tile crosses the viewport at
+    # logical 576 (en) and 617 (ar); the cut sits above it in each language's
+    # own gap, so the tile is out of the frame instead of cut by it.
+    None, (1791, 1879)),
     ("records", (0, 0),
      # The caption counts the eleven from the badge and the total from the card,
      # both of which the frame shows.
@@ -117,7 +124,11 @@ PLAY = [
     ("home", (0, 0),
      "The month at a glance, and what it costs",
      "الشهر في لمحة وما يكلفه",
-     None, (1720, 1724)),
+     # 1791 both languages: the add button sits at logical 504-560 and the old
+    # 1720/1724 cut through it (538-540 logical). The cut is below the button,
+    # which is then whole, and the list card continues past the edge - the
+    # legitimate continuing end of rule 15.
+    None, (1791, 1791)),
     ("statement", (0, 0),
      "Who owes whom, and the arithmetic behind it",
      "من يدين لمن، والحساب الذي خلفه",

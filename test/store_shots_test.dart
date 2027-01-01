@@ -229,7 +229,7 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
   String? appRoot;
   var errorWidget = false;
   void walk(Element e, int depth) {
-    if (depth > 60) return;
+    if (depth > 240) return;
     final w = e.widget;
     final type = w.runtimeType.toString();
     if (type == 'ErrorWidget') errorWidget = true;
@@ -245,6 +245,23 @@ Future<void> _shoot(WidgetTester tester, GlobalKey key, String name) async {
     final label = w is Text ? (w.data ?? w.textSpan?.toPlainText() ?? '') : '';
     if (label.isNotEmpty) seenTexts.add(label);
     tree.writeln('${'  ' * depth}$type${label.isEmpty ? '' : ' "$label"'}');
+    // The box, in logical pixels of the capture: a crop that has to land in a
+    // gap needs to know where the boxes are, and a contrast threshold cannot
+    // tell a filled field from the page - it offered a cut through the middle
+    // of the notes box on google-play/01. A RenderBox knows its own rect, so
+    // the dump carries it and no threshold decides what is content.
+    final ro = e.renderObject;
+    if (ro is RenderBox && ro.hasSize && ro.attached) {
+      final o = ro.localToGlobal(Offset.zero);
+      final full = o.dx <= 0.5 && o.dy <= 0.5 &&
+          ro.size.width >= 359.5 && ro.size.height >= 639.5;
+      // Full-screen wrappers are not boxes the eye sees; writing them would put
+      // a rect over every row of the frame and there would be no gap anywhere.
+      if (!full) {
+        tree.writeln('box: $type ${o.dx.toStringAsFixed(1)},${o.dy.toStringAsFixed(1)},'
+            '${ro.size.width.toStringAsFixed(1)},${ro.size.height.toStringAsFixed(1)}');
+      }
+    }
     e.visitChildren((c) => walk(c, depth + 1));
   }
 
