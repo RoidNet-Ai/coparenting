@@ -49,6 +49,13 @@ set re-rendered byte-identical to the renders that agreed, 16 of 16.
 4. Render, measure the dead band on the composed png, then read the frame in both
    languages at 1:1 across the bottom edge.
 
+## How much of the set has been read
+
+**18 of 58 frames read** on 2027-01-01: 6 clean at 1:1 across the bottom edge, 6 clean on a
+220 px band, 6 sliced (Play 01, 02 and 04 in both languages). 40 unread. This number changes
+only when a frame is read and READS.md gains its line; it is not a summary written at the end.
+A set at 18 of 58 is not a finished set.
+
 ## The set: 58 graphics
 
 20 App Store, 16 Play (eight per language), 14 iPad, 2 feature, 2 header, 2 search-ads,
