@@ -32,13 +32,10 @@ jobs:
           flutter pub get
           flutter build apk --release --target-platform android-arm64,android-x64
           cp build/app/outputs/flutter-apk/app-release.apk icon-proof.apk
-          python3 - <<'PY'
-          import zipfile
-          z=zipfile.ZipFile('icon-proof.apk')
-          icons=[n for n in z.namelist() if 'ic_launcher' in n]
-          print('APK_ICON_ENTRIES', icons)
-          assert icons, 'no launcher icon resources in APK'
-          PY
+          AAPT2=$(ls "$ANDROID_HOME"/build-tools/*/aapt2 | sort -V | tail -1)
+          "$AAPT2" dump badging icon-proof.apk > badging.txt
+          grep -E "^(package|application:|application-icon)" badging.txt || true
+          grep -q "application-icon" badging.txt
       - name: Enable KVM
         run: |
           set -euo pipefail
