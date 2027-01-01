@@ -80,11 +80,11 @@ PLAY = [
     ("entry", (0, 0),
      "What it was, who paid, and if it is settled",
      "ما كانت، ومن دفع، وهل تمت التسوية",
-     None, (1720, 1724)),
+     None, (1808, 1820)),
     ("chapter", (0, 0),
      "The rules behind the money",
      "القواعد التي تحكم المصاريف",
-     None, (1650, 1844)),
+     None, (1885, 1785)),
     ("records", (0, 0),
      # The caption counts the eleven from the badge and the total from the card,
      # both of which the frame shows.
@@ -98,12 +98,13 @@ PLAY = [
      # the list, so the last thing in the frame is the totals card closing.
      # The caption still says what the frame shows: the eleven entries are the
      # badge and the month's total is the number on that card.
-     None, (1389, 1389)),
-    ("total", (0, 0),
-     # The sum sits below this window, so the caption does not promise it.
-     "Three costs, typed in and ready to add",
-     "ثلاث تكاليف مدخلة، جاهزة للجمع",
-     None, (1495, 1427)),
+     None, (1905, 1906)),
+    # The calculator page is out of the Play set: its content ends at capture
+    # row 1264 (English) and 1185 (Arabic), so a card of it fills about a
+    # third of the canvas whatever row the crop ends on - 22.1% dead band in
+    # English and 25.7% in Arabic, over the 25% rule in one language, and the
+    # rule says the frame drops in both. The thinness is the app's own page,
+    # not the frame: see the note on it in the report.
     ("home", (0, 0),
      "The month at a glance, and what it costs",
      "الشهر في لمحة وما يكلفه",
