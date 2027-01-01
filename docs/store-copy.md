@@ -14,7 +14,7 @@ what the app says.
 ### Short description (limit 80)
 
     EN  The schedule, the swaps and what each parent owes, in one record.
-    AR  الجدول وعمليات التسليم وما على كل طرف، في سجل واحد.
+    AR  الجدول والتسليم والمصاريف المشتركة بين الوالدين في سجل واحد.
 
 ### Full description (limit 4000)
 
@@ -24,11 +24,11 @@ The two things that get disputed after a separation, kept in one timeline: the t
 
 Parenting time and handovers are recorded with the date, so the schedule is a record rather than a recollection. Shared expenses are recorded with the receipt, whether it was agreed in advance and whether it was settled.
 
-The timeline exports as a file, which is what a mediator or a lawyer asks for and what nobody can reconstruct from messages six months later.
+The timeline exports as a PDF or CSV file, the kind of record a mediator or a lawyer asks for and nobody can reconstruct from messages six months later.
 
 Three calculators cover the recurring arguments: the split of a shared cost, the monthly total each parent carried, and the days each parent had.
 
-Offline, no account, English and Arabic. It holds 20 records as it stands; the one-time Pro unlock removes the ads and lifts that limit.
+Your records work offline, with no account, in English and Arabic. They stay on your phone and are not sent to a server, because custody time, expenses and disagreements are not things to share. The network is used only for ads. It holds 20 records as it stands; the one-time Pro unlock removes the ads and lifts that limit.
 
 Arabic:
 
@@ -36,11 +36,11 @@ Arabic:
 
 يُسجَّل وقت الحضانة وعمليات التسليم بالتاريخ، فيكون الجدول سجلاً لا ذكرى. وتُسجَّل المصاريف المشتركة مع الإيصال، وهل اتُّفق عليها مسبقاً وهل سُدِّدت.
 
-يُصدَّر الخط الزمني ملفاً، وهو ما يطلبه الوسيط أو المحامي، وما لا يستطيع أحد إعادة تركيبه من الرسائل بعد ستة أشهر.
+يُصدَّر الخط الزمني ملف PDF أو CSV، وهو ما يطلبه الوسيط أو المحامي، وما لا يستطيع أحد إعادة بنائه من الرسائل بعد ستة أشهر.
 
 ثلاث حاسبات تغطي الخلافات المتكررة: تقسيم تكلفة مشتركة، والمجموع الشهري الذي حمله كل طرف، والأيام التي قضاها.
 
-يعمل دون إنترنت، بلا حساب، بالعربية والإنجليزية. يحفظ 20 سجلاً كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد.
+تعمل سجلاتك دون إنترنت وبلا حساب، بالعربية والإنجليزية، وتبقى على هاتفك ولا تُرسَل إلى خادم، لأن وقت الحضانة والمصاريف والخلافات ليست مما يُشارَك. ولا تُستخدم الشبكة إلا للإعلانات. يحفظ 20 سجلاً كما هو، وفتح Pro لمرة واحدة يزيل الإعلانات ويرفع ذلك الحد.
 
 ## App Store
 
