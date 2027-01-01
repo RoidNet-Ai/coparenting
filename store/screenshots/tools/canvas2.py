@@ -13,6 +13,15 @@ PROFILES = {
                   sub_gap=84, head_gap=110, phone_inset=66, phone_w=1158,
                   phone_scale=2.9242, dot_radius=20, screen_min=700, floor=1700, radius=66, cap_lo=660, cap_hi=1120,
                   bottom=2650),
+    # A tablet canvas is the same shape as the tablet capture (2064x2752), so the
+    # card is the device: 1560 px wide is 396 CSS px at the profile's 3.939, and
+    # 2080 px of card is the whole 2752-row capture at that scale. No crop, no
+    # narrowing - the rows the frame shows are the rows the app drew.
+    "ipad": dict(W=2064, H=2752, brand_top=120, brand_size=44, dot=84, icon=44, inset=200,
+                 head_top=250, steps=(96, 88, 80, 72), sub=52, sub_small=46, sub_w=1400,
+                 sub_gap=90, head_gap=120, phone_inset=252, phone_w=1560,
+                 phone_scale=1560/396.0, dot_radius=26, screen_min=900, floor=2000, radius=80,
+                 cap_lo=560, cap_hi=632, bottom=2640),
     "play": dict(W=1080, H=1920, brand_top=74, brand_size=26, dot=48, icon=26, inset=70,
                  head_top=170, steps=(84, 74, 68, 62), sub=33, sub_small=29, sub_w=817,
                  sub_gap=56, head_gap=77, phone_inset=48, phone_w=790,

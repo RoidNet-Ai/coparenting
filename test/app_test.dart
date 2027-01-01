@@ -29,10 +29,14 @@ void main() {
     expect(en.tn('recordsCount', 7), contains('7'));
     expect(ar.tn('itemsCount', 1), 'عنصر واحد');
     expect(ar.tn('itemsCount', 2), 'عنصران');
-    expect(ar.tn('itemsCount', 5), '5 عناصر');
-    expect(ar.tn('itemsCount', 46), '46 عنصراً');
-    expect(ar.tn('recordsCount', 4), '4 سجلات');
-    expect(ar.tn('recordsCount', 12), '12 سجلاً');
+    // A number run carries bidi isolates now, so the comparison strips the
+    // marks the way statement_balance_sentence_test does: the digits and the
+    // words are what this test is about, not the invisible marks around them.
+    String plain(String v) => v.replaceAll(RegExp('[\u200e\u200f\u202a-\u202e\u2066-\u2069]'), '');
+    expect(plain(ar.tn('itemsCount', 5)), '5 عناصر');
+    expect(plain(ar.tn('itemsCount', 46)), '46 عنصراً');
+    expect(plain(ar.tn('recordsCount', 4)), '4 سجلات');
+    expect(plain(ar.tn('recordsCount', 12)), '12 سجلاً');
   });
 
   testWidgets('the app opens with its own spec and content', (tester) async {

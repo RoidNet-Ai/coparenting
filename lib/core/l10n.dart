@@ -103,7 +103,12 @@ String bidiIsolated(String text) {
   return '\u2068$text\u2069';
 }
 
-final RegExp _numberRun = RegExp(r'\d+(?:[.,:/-]\d+)+');
+// Every digit run, not only the ones with a separator in them. A bare integer
+// inside an Arabic sentence is still a left-to-right run in a right-to-left
+// paragraph, and the reader who found this saw it move next to the punctuation
+// around it: the pattern used to require a separator, so "395" and "45" were
+// the numbers it never touched.
+final RegExp _numberRun = RegExp(r'\d+(?:[.,:/-]\d+)*');
 
 String bidiNumbers(String text) {
   if (text.isEmpty) return text;
