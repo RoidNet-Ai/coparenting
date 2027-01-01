@@ -24,7 +24,9 @@ APP = {
     "motif": "calendar",
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures_play",
-    "captures_commit": "5e267f8",
+    # No captures_commit literal. The stamp is read from the capture run's own
+    # record (captures_stamp below), because a hand-written sha is a claim about
+    # a run nobody can check: 5e267f8 sat here through three app commits.
     "phone_bottom": True,
 }
 
@@ -151,3 +153,29 @@ FEATURE = {
     "promise_en": "Days, handovers and shared costs, recorded as they happen.",
     "promise_ar": "الأيام والتسليم والمصاريف المشتركة تسجل وقت حدوثها.",
 }
+
+
+PROVENANCE = "store/captures/PROVENANCE.json"
+
+
+def captures_stamp(root=None):
+    """The capture run's own record: head, run id, engine revision.
+
+    Written by the capture workflow beside the captures it shot, from the run's
+    own environment - never typed here. Returns None when the record is absent,
+    which is UNVERIFIED, not a pass: a missing record that reads as verified is
+    the defect this exists to prevent.
+    """
+    import json, os
+    base = root or os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", ".."))
+    path = os.path.join(base, PROVENANCE)
+    if not os.path.exists(path):
+        return None
+    try:
+        with open(path, encoding="utf-8") as f:
+            d = json.load(f)
+    except Exception:
+        return None
+    if not d.get("head"):
+        return None
+    return d

@@ -362,7 +362,13 @@ def main():
     for rel,pct in sorted(FILL_ROWS):
         print("  %-30s %5.1f" % (rel,pct))
 
-    print("built %d files into %s (captures from %s)" % (made, args.out, cfg.APP["captures_commit"]))
+    stamp = cfg.captures_stamp(root)
+    if stamp is None:
+        print("built %d files into %s (captures UNVERIFIED: no %s in this tree, so the "
+              "frames cannot be dated to a run)" % (made, args.out, cfg.PROVENANCE))
+    else:
+        print("built %d files into %s (captures from %s, run %s)"
+              % (made, args.out, stamp["head"][:7], stamp.get("run", "?")))
 
     # A render is not done until the frames are known to be free of the
     # framework's debug banner: a flag in a harness can be dropped again, a pixel

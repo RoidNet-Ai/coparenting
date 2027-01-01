@@ -18,6 +18,25 @@ jobs:
       - run: flutter pub get
       - name: Capture
         run: flutter test test/store_shots_test.dart
+      # The run's own record of what it shot. render.py reads this instead of a
+      # hand-written sha in set_config: a stamp nobody can trace to a run is a
+      # claim, and this one is the run's own environment written beside the
+      # pixels it produced. Absent file = UNVERIFIED in the render, never a pass.
+      - name: Record the capture's provenance
+        run: |
+          cat > store/captures/PROVENANCE.json <<JSON
+          {
+            "head": "${{ github.sha }}",
+            "ref": "${{ github.ref }}",
+            "run": "${{ github.run_id }}",
+            "attempt": "${{ github.run_attempt }}",
+            "artifact": "coparenting-store-frames",
+            "flutter": "3.50.3",
+            "shot_at": "$(date -u +%Y-%m-%dT%H:%M:%SZ)"
+          }
+          JSON
+          cat store/captures/PROVENANCE.json
+
       - name: Render frames
         run: |
           pip install --quiet pillow numpy
