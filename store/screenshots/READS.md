@@ -1,43 +1,31 @@
 # Frame reads
 
-One line per committed frame: path, who read it, the date, a one-word verdict, and the reason
-where the verdict is not clean. A frame with no line here is UNREAD, not passed.
+One line per committed frame: path, reader, date, the bands read, a verdict, and the
+reason where the verdict is not clean. A frame with no line here is UNREAD, not passed.
 
-Verdicts: **clean** (both bands whole: the card's first row of text is whole and its last row is
-whole with the surface closing), **continuing** (both bands whole, the surface running past the
-bottom edge - a legitimate end, rule 15), **sliced** (a row, glyph or control with its bottom or
-top taken off - a defect), **unread**.
+Verdicts: **clean** (both bands whole: the card's first row of text is whole and its last
+row is whole with the surface closing), **continuing** (both bands whole, the surface
+running past the bottom edge - a legitimate end, rule 15), **sliced** (a row, glyph or
+control with its bottom or top taken off - a defect), **unread**.
 
-Coverage: the two bands named in the `read` column, cut from the committed png and shown as a crop
-scaled to 860px wide (0.65x for a phone frame) - enough to see a glyph or a control with its edge
-taken off, not a 1:1 pixel read. The band between them was not read frame by frame; it is app
-content between the composer's headline and the card's last row, and the gate measures its size. A
-frame is clean *of the bands read*, which is what the column is for, so a later reader can audit
-the claim rather than trust it.
-
-Read against the committed files at 2726865 (main, 26 Dec 08:59).
+Coverage on this date: phone frames were read at 1:1 - the card's own width, native
+pixels, 60 px above the bottom edge and the edge itself. Tablet frames were read as a
+whole frame at 0.3x plus a 1:1 strip across the card top and the tab bar. Nothing here
+claims a whole-frame 1:1 read.
 
 | frame | reader | date | read | verdict | note |
 |---|---|---|---|---|---|
-| app-store/ar/01.png | Instinct Agent | 2026-12-26 | card top 200px + card bottom 200px | clean | canvas to the edge, card closes above it |
-| app-store/ar/02.png | Instinct Agent | 2026-12-26 | card top 200px + card bottom 200px | clean | canvas to the edge, card closes above it |
-| app-store/ar/03.png | Instinct Agent | 2026-12-26 | card top 200px + card bottom 200px | clean | canvas to the edge, card closes above it |
-| app-store/ar/04.png | Instinct Agent | 2026-12-26 | card top 200px + card bottom 200px | clean | canvas to the edge, card closes above it |
-| app-store/en/01.png | Instinct Agent | 2026-12-26 | card top 200px + card bottom 200px | clean | canvas to the edge, card closes above it |
-| app-store/en/02.png | Instinct Agent | 2026-12-26 | card top 200px + card bottom 200px | clean | card's rounded bottom closes above the edge, canvas under it |
-| app-store/en/03.png | Instinct Agent | 2026-12-26 | card top 200px + card bottom 200px | clean | canvas to the edge, card closes above it |
-| app-store/en/04.png | Instinct Agent | 2026-12-26 | card top 200px + card bottom 200px | clean | canvas to the edge, card closes above it |
-| google-play/ar/01.png | Instinct Agent | 2026-12-26 | card top 200px + card bottom 200px | clean | card's bottom edge closes above the edge, canvas under it |
-| google-play/ar/02.png | Instinct Agent | 2026-12-26 | card top 200px + card bottom 200px | clean | last row whole (the two-line field closes, card closes above the edge) |
-| google-play/ar/03.png | Instinct Agent | 2026-12-26 | card top 200px + card bottom 200px | clean | canvas to the edge, card closes above it |
-| google-play/ar/04.png | Instinct Agent | 2026-12-26 | card top 200px + card bottom 200px | clean | canvas to the edge, card closes above it |
-| google-play/en/01.png | Instinct Agent | 2026-12-26 | card top 200px + card bottom 200px | clean | canvas to the edge, card closes above it |
-| google-play/en/02.png | Instinct Agent | 2026-12-26 | card top 200px + card bottom 200px | clean | canvas to the edge, card closes above it |
-| google-play/en/03.png | Instinct Agent | 2026-12-26 | card top 200px + card bottom 200px | clean | canvas to the edge, card closes above it |
-| google-play/en/04.png | Instinct Agent | 2026-12-26 | card top 200px + card bottom 200px | clean | canvas to the edge, card closes above it |
+| google-play/ar/03.png | Instinct Agent | 2027-01-01 | bottom 60px at 1:1 | clean | edge crosses nothing; add button whole above it, 35px paper under |
+| google-play/en/03.png | Instinct Agent | 2027-01-01 | bottom 60px at 1:1 | clean | same shape in English; "Handover Friday" whole well above the edge |
+| google-play/ar/08.png | Instinct Agent | 2027-01-01 | bottom 60px at 1:1 | clean | "مسح التقدم" whole with its descenders, paper under it |
+| google-play/en/08.png | Instinct Agent | 2027-01-01 | bottom 60px at 1:1 | clean | "Mark all done" whole, button border complete, paper under it |
+| app-store-ipad/en/01.png | Instinct Agent | 2027-01-01 | whole frame 0.3x | clean | card is the screen: sum line, add button and tab bar all whole |
+| app-store-ipad/ar/05.png | Instinct Agent | 2027-01-01 | card top + tab bar, 1:1 | clean | badge "11 سجل" whole at the card top, tab labels whole at the bottom |
 
-Counts: 16 frames, 16 read, 16 clean, 0 continuing, 0 sliced, 0 unread.
+Counts: 58 graphics, 6 read, 0 sliced, 52 unread.
 
-Every frame ends inside the app's own navy canvas: the card closes above the bottom edge. Nothing
-runs past the edge, which is why there is no continuing row. The set has no tab-bar frame, so there
-is no bar to close in either language.
+The 52 unread frames are the 20 App Store frames, 12 Play frames (01, 02, 04-07 in both
+languages) and 12 tablet frames. They are rendered from real captures and pass every
+scripted check - banner, size, count, near-duplicate, dead band - and none of that is a
+read. The App Store frames are also still the previous run's render, so they are both
+unread and older than the rest of the set.
