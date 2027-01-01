@@ -27,6 +27,19 @@ The tablet profile is the only one where the card is the whole capture: 1560 px 
 is 396 CSS px at 3.939, and 2080 px of card is all 2752 rows at 0.7558. So the tablet
 frames have no offset and no solved bottom, and no row of the app is cut.
 
+## Local renders and CI renders are not the same pixels
+
+The Play and tablet frames in this tree were rendered on a lane's own machine from captures
+shot on it; the App Store frames were rendered by CI. A lane measured the difference on its own
+repo: two local renders of one config came back byte-identical to each other, and all twenty
+frames differed from the ones CI had committed. "Byte-identical" is a statement about one
+machine.
+
+So when CI's capture run first renders this set, frames that were read and passed here may move.
+That is not a regression - it is the same app through a different rasteriser - and the CI frames
+are the ones that ship. The set should end up committed by the renderer that will also produce
+the next set, or "byte-identical" means nothing across a push.
+
 ## The composer flag, and what it prevents
 
 `shot()` passes `--run-all-compositor-stages-before-draw`. It is load-bearing, not tidiness:
