@@ -319,6 +319,9 @@ void main() {
     for (final pass in const [
       (size: Size(1170, 2900), dir: ''),
       (size: Size(1080, 1920), dir: '_play'),
+      // The tablet pass: the canvas is the capture, so the card is the whole
+      // screen and the set needs no crop of its own.
+      (size: Size(2064, 2752), dir: '_ipad'),
     ]) {
       tester.view.physicalSize = pass.size;
       tester.view.devicePixelRatio = 3.0;

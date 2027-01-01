@@ -24,6 +24,7 @@ APP = {
     "motif": "calendar",
     "captures_dir": "store/captures",
     "captures_dir_play": "store/captures_play",
+    "captures_dir_ipad": "store/captures_ipad",
     # No captures_commit literal. The stamp is read from the capture run's own
     # record (captures_stamp below), because a hand-written sha is a claim about
     # a run nobody can check: 5e267f8 sat here through three app commits.
@@ -179,3 +180,32 @@ def captures_stamp(root=None):
     if not d.get("head"):
         return None
     return d
+
+
+# The tablet set: the same seven screens, shot at 2064x2752, which is the canvas
+# too. The card is the whole capture at that profile (2080 px of card), so no
+# offset and no bottom are solved for here - the rows the frame shows are the
+# rows the app drew. Captions are the Apple ones where the screen is the same.
+IPAD = [
+    ("home", (0, 0),
+     "The month at a glance, and what it costs",
+     "الشهر في لمحة،\nوما يكلفه", 2080, None),
+    ("statement", (0, 0),
+     "Who owes whom, and the arithmetic behind it",
+     "من يدين لمن، والحساب الذي خلفه", 2080, None),
+    ("entry", (0, 0),
+     "What it was, who paid, and if it is settled",
+     "ما كانت، ومن دفع، وهل تمت التسوية", 2080, None),
+    ("chapter", (0, 0),
+     "The rules behind the money",
+     "القواعد التي تحكم المصاريف", 2080, None),
+    ("records", (0, 0),
+     "Every shared cost in one list",
+     "كل مصروف مشترك في قائمة واحدة", 2080, None),
+    ("profile", (0, 0),
+     "Your child details on one page",
+     "تفاصيل طفلك في صفحة واحدة", 2080, None),
+    ("library", (0, 0),
+     "Guides for schedule, money and school",
+     "أدلة للجدول والمصاريف والمدرسة", 2080, None),
+]

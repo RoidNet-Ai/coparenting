@@ -71,6 +71,14 @@ def capture_path(name, lang, profile="apple"):
     d = cfg.APP.get("captures_dir") or os.path.join("test", "goldens")
     if profile == "play":
         d = cfg.APP.get("captures_dir_play") or d
+    elif profile == "ipad":
+        # A profile that asks for its own captures gets them or gets an error:
+        # falling back to the phone set silently builds a tablet card from a
+        # 2900-row phone capture, which is a picture of the wrong screen.
+        d = cfg.APP.get("captures_dir_ipad")
+        if not d:
+            raise SystemExit("profile 'ipad' has no capture directory: APP declares no "
+                             "captures_dir_ipad. Add it, or render the set it names.")
     return os.path.join(ROOT, d, name + ("_ar" if lang == "ar" else "") + ".png")
 
 
@@ -119,7 +127,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
     bottom = shot_cfg[5] if len(shot_cfg) > 5 else None
     if isinstance(bottom, (tuple, list)):
         bottom = bottom[0] if lang == "en" else bottom[1]
-    if bottom is None:
+    if bottom is None and profile != "ipad":
         bottom = cfg.APP.get("phone_bottom")
     if isinstance(offset, (tuple, list)):
         offset = offset[0] if lang == "en" else offset[1]
@@ -151,7 +159,7 @@ def frame(shot_cfg, lang, out, profile="apple"):
                                motif=cfg.APP["motif"], profile=profile,
                                phone_h=phone_h,
                                phone_bottom=bottom)
-    size = (1080, 1920) if profile == "play" else (1290, 2796)
+    size = {"play": (1080, 1920), "ipad": (2064, 2752)}.get(profile, (1290, 2796))
     return shot(html, out, size)
 
 
@@ -312,7 +320,7 @@ def main():
     ap.add_argument("--repo")
     ap.add_argument("--out", default=os.path.join(HERE, "out"))
     ap.add_argument("--langs", default="en,ar")
-    ap.add_argument("--profile", default="both", choices=["apple", "play", "both"])
+    ap.add_argument("--profile", default="both", choices=["apple", "play", "ipad", "both", "all"])
     ap.add_argument("--skip-graphics", action="store_true")
     ap.add_argument("--allow-partial", action="store_true",
                     help="render fewer than every shipped language on purpose")
@@ -339,12 +347,17 @@ def main():
             for i, s in enumerate(cfg.APPLE, start=1):
                 frame(s, lang, os.path.join(args.out, "app-store", lang, "%02d.png" % i))
                 made += 1
-        if args.profile in ("play", "both"):
+        if args.profile in ("ipad", "all"):
+            for i, s in enumerate(cfg.IPAD, start=1):
+                frame(s, lang, os.path.join(args.out, "app-store-ipad", lang, "%02d.png" % i),
+                      profile="ipad")
+                made += 1
+        if args.profile in ("play", "both", "all"):
             for i, s in enumerate(cfg.PLAY, start=1):
                 frame(s, lang, os.path.join(args.out, "google-play", lang, "%02d.png" % i),
                       profile="play")
                 made += 1
-        if not args.skip_graphics and args.profile in ("apple", "play", "both"):
+        if not args.skip_graphics and args.profile in ("apple", "play", "ipad", "both", "all"):
             graphics(lang, os.path.join(args.out, "graphics"))
             made += 2
             made += creatives(lang, os.path.join(args.out, "graphics"))
