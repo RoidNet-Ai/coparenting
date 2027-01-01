@@ -98,7 +98,13 @@ PLAY = [
      # the list, so the last thing in the frame is the totals card closing.
      # The caption still says what the frame shows: the eleven entries are the
      # badge and the month's total is the number on that card.
-     None, (1905, 1906)),
+     # 1813 both languages: the card ends in the gap under the list (capture rows
+    # 1696-1744), above the add button and the nav bar. The old 1905/1906 put the
+    # edge on the bar's first inked row - the bar came out sliced in both
+    # languages, with "تسليم الجمعة" sitting on the card's edge. Ending at 1813
+    # leaves 49 capture rows (36 px) of paper under the last row, so the card
+    # closes above the button rather than through it.
+    None, (1813, 1813)),
     # The calculator page is out of the Play set: its content ends at capture
     # row 1264 (English) and 1185 (Arabic), so a card of it fills about a
     # third of the canvas whatever row the crop ends on - 22.1% dead band in
@@ -121,6 +127,16 @@ PLAY = [
      "Guides for schedule, money and school",
      "أدلة للجدول والمصاريف والمدرسة",
      None, (1650, 1844)),
+    # The eighth frame, and not the calculator. The calculator page's content
+    # ends at capture row 1328 (en) and 1253 (ar), so no crop of it is under the
+    # 25% rule in both languages - measured again on this run's captures, 30.8%
+    # and 34.7% of the canvas empty. The school chapter is a real screen the
+    # Play set does not otherwise show, and it fills: 1898 en / 1871 ar, cut at
+    # the first blank row of the gap under its last section (1857 en, 1820 ar).
+    ("chapter_school", (0, 0),
+     "School contacts, health notes, the year's reports",
+     "جهات المدرسة وملاحظات الصحة وتقارير السنة",
+     None, (1917, 1917)),
 
 ]
 
