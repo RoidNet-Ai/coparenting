@@ -75,6 +75,8 @@ void main() {
     expect(iap.contains("'pro_lifetime_discount'"), isTrue);
     final settings = read('lib/ui/settings_page.dart');
     expect(settings.contains('restorePurchases'), isTrue);
+    // Paywall once after onboarding, not only at the free limit.
+    expect(read('lib/app.dart').contains('showPaywall(navContext)'), isTrue);
   });
 
   test('Latin digits only, no Turkish number, no residue', () {
