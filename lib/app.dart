@@ -14,6 +14,7 @@ import 'data/store.dart';
 import 'ui/extra_page.dart';
 import 'ui/intro.dart';
 import 'ui/library_page.dart';
+import 'ui/paywall.dart';
 import 'ui/records_page.dart';
 import 'ui/settings_page.dart';
 import 'ui/signature_page.dart';
@@ -46,6 +47,7 @@ class RoidApp extends StatefulWidget {
 }
 
 class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
+  final _navigatorKey = GlobalKey<NavigatorState>();
   bool _resumed = true;
   late bool _intro = widget.showIntro;
 
@@ -81,6 +83,7 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
           return TickerMode(
             enabled: _resumed,
             child: MaterialApp(
+              navigatorKey: _navigatorKey,
               title: controller.spec.nameEn,
               debugShowCheckedModeBanner: false,
               theme: AppTheme.build(controller.spec, Brightness.light, arabic: arabic),
@@ -108,6 +111,13 @@ class _RoidAppState extends State<RoidApp> with WidgetsBindingObserver {
                       onDone: () {
                         setState(() => _intro = false);
                         unawaited(_rememberIntroSeen());
+                        // Paywall once, right after onboarding (owner rule);
+                        // closing it shows the discount offer, closing that
+                        // lands home. Intro is seen once, so this is once.
+                        WidgetsBinding.instance.addPostFrameCallback((_) {
+                          final navContext = _navigatorKey.currentContext;
+                          if (navContext != null) showPaywall(navContext);
+                        });
                       },
                     )
                   : const RootShell(),
