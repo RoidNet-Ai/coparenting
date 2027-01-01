@@ -49,7 +49,14 @@ def shot(html, path, size):
     _result = subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-sandbox",
                     "--hide-scrollbars", "--force-device-scale-factor=1", "--user-data-dir=" + _prof,
                     "--window-size=%d,%d" % size, "--allow-file-access-from-files",
-                    "--virtual-time-budget=1500", "--screenshot=" + path,
+                    "--virtual-time-budget=1500",
+                    # Virtual time expiring is not the compositor finishing: a
+                    # layer that has not painted is simply absent, and an absent
+                    # layer at the bottom of a frame reads as a black block or as
+                    # a missing line that looks like a legitimate crop. This
+                    # forces every compositor stage to finish first.
+                    "--run-all-compositor-stages-before-draw",
+                    "--screenshot=" + path,
                     "file://" + hp], capture_output=True, text=True, timeout=180)
     _shutil.rmtree(_prof, ignore_errors=True)
     if not os.path.exists(path):
