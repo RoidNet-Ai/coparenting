@@ -19,12 +19,12 @@ claims a whole-frame 1:1 read.
 | google-play/en/03.png | Instinct Agent | 2027-01-01 | bottom 60px at 1:1 | clean | same shape in English; "Handover Friday" whole well above the edge |
 | google-play/ar/08.png | Instinct Agent | 2027-01-01 | bottom 60px at 1:1 | clean | "مسح التقدم" whole with its descenders, paper under it |
 | google-play/en/08.png | Instinct Agent | 2027-01-01 | bottom 60px at 1:1 | clean | "Mark all done" whole, button border complete, paper under it |
-| google-play/ar/01.png | Instinct Agent | 2027-01-01 | bottom 220px band | sliced | the notes field's box is cut by the card's bottom edge |
-| google-play/en/01.png | Instinct Agent | 2027-01-01 | bottom 220px band | sliced | "Notes" field box cut by the card's bottom edge |
-| google-play/ar/02.png | Instinct Agent | 2027-01-01 | bottom 220px band | sliced | the last card's line runs under the edge |
-| google-play/en/02.png | Instinct Agent | 2027-01-01 | bottom 220px band | sliced | "Mark a cost settled only when" is cut mid-line by the edge |
-| google-play/ar/04.png | Instinct Agent | 2027-01-01 | bottom 220px band | sliced | the add button is cut by the card's bottom edge |
-| google-play/en/04.png | Instinct Agent | 2027-01-01 | bottom 220px band | sliced | the add button is cut by the card's bottom edge |
+| google-play/ar/01.png | Instinct Agent | 2027-01-01 | bottom 60px at 1:1 | clean | re-cut to 1758; switch row whole with paper under it, the notes field is out of the frame |
+| google-play/en/01.png | Instinct Agent | 2027-01-01 | bottom 60px at 1:1 | clean | re-cut to 1758; the settled row whole, toggle whole, paper under it |
+| google-play/ar/02.png | Instinct Agent | 2027-01-01 | bottom 60px at 1:1 | clean | re-cut to 1879; last tile whole, card closes in paper |
+| google-play/en/02.png | Instinct Agent | 2027-01-01 | bottom 60px at 1:1 | clean | re-cut to 1791; the keep-a-monthly-total tile whole, card closes in paper |
+| google-play/ar/04.png | Instinct Agent | 2027-01-01 | bottom 60px at 1:1 | clean | re-cut to 1791; add button whole with paper under it, card continues past the edge |
+| google-play/en/04.png | Instinct Agent | 2027-01-01 | bottom 60px at 1:1 | clean | re-cut to 1791; add button whole with paper under it, card continues past the edge |
 | google-play/ar/05.png | Instinct Agent | 2027-01-01 | bottom 220px band | clean | last row whole, card closes in paper |
 | google-play/en/05.png | Instinct Agent | 2027-01-01 | bottom 220px band | clean | last row whole, card closes in paper |
 | google-play/ar/06.png | Instinct Agent | 2027-01-01 | bottom 220px band | clean | last row whole, card closes in paper |
@@ -34,13 +34,13 @@ claims a whole-frame 1:1 read.
 | app-store-ipad/en/01.png | Instinct Agent | 2027-01-01 | whole frame 0.3x | clean | card is the screen: sum line, add button and tab bar all whole |
 | app-store-ipad/ar/05.png | Instinct Agent | 2027-01-01 | card top + tab bar, 1:1 | clean | badge "11 سجل" whole at the card top, tab labels whole at the bottom |
 
-Counts: 58 graphics, 18 read, 6 sliced, 40 unread.
+Counts: 58 graphics, 24 read, 0 sliced, 34 unread.
 
-The six sliced frames are the same defect she flagged on google-play/03, in both
-languages rather than Arabic only: 01 and 02 end inside a field and inside a line of
-copy, 04 ends through the add button. They are the previous lane's bottoms and were
-never read. They are not to be fixed by nudging one number at a time - the cut has to
-land in the gap above the control, which is the same method 03 got.
+The six that were sliced on the first pass (Play 01, 02 and 04 in both languages) are re-cut
+and read clean at 1:1. The cuts were chosen from the widget boxes in the capture's own tree
+dump - box: lines carrying each RenderBox's global rect - not from a contrast threshold,
+because a threshold cannot tell a filled field from the page: it offered a cut through the
+middle of the Arabic notes box on Play 01.
 
 The 52 unread frames are the 20 App Store frames, 12 Play frames (01, 02, 04-07 in both
 languages) and 12 tablet frames. They are rendered from real captures and pass every

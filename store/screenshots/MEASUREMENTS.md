@@ -55,8 +55,10 @@ set re-rendered byte-identical to the renders that agreed, 16 of 16.
 
 1. Delete the capture dirs, run the widget test at all three sizes, keep the captures out
    of the tree (they are build output; the frames are what ships).
-2. Find the gaps on the capture: rows where every sampled pixel is the page background. A
-   card edge is not a gap; a shadow or a hairline divider closes one.
+2. Find the gaps from the widget tree, not from the pixels. The capture test writes a `box:`
+   line for every RenderBox with its global rect, so a gap between two widgets is a gap and the
+   inside of a filled field is not. A contrast threshold cannot tell a field's #EFEFEF from the
+   #F6F3F0 page and offered a cut through the middle of the notes box on Play 01.
 3. Cut at a row inside a gap, leaving the gap's paper under the last content row, and map
    the cut back to a canvas y.
 4. Render, measure the dead band on the composed png, then read the frame in both
@@ -64,8 +66,8 @@ set re-rendered byte-identical to the renders that agreed, 16 of 16.
 
 ## How much of the set has been read
 
-**18 of 58 frames read** on 2027-01-01: 6 clean at 1:1 across the bottom edge, 6 clean on a
-220 px band, 6 sliced (Play 01, 02 and 04 in both languages). 40 unread. This number changes
+**24 of 58 frames read** on 2027-01-01: 12 clean at 1:1 across the bottom edge, 12 clean on a
+220 px band, none sliced. 34 unread. This number changes
 only when a frame is read and READS.md gains its line; it is not a summary written at the end.
 A set at 18 of 58 is not a finished set.
 
