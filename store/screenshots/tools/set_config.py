@@ -56,23 +56,50 @@ APPLE = [
     ("records", (0, 0),
      "Every shared cost in one list",
      "كل مصروف مشترك في قائمة واحدة",
-     None, (2360, 2360)),
+     # 2220 both languages: the old 2360 put the edge through a record row's date
+    # line in both languages, with the row's own text running past it. The gap
+    # above that row is logical 729.7-752.0; the cut sits at 740, so the last
+    # complete row ends with 10 px of paper under it and the sliced row is out of
+    # the frame rather than cut by it.
+    None, (2220, 2220)),
     ("profile", (0, 0),
      "Your child details on one page",
      "تفاصيل طفلك في صفحة واحدة",
-     None, (2360, 2360)),
+     # 2360 both languages: the last line of the details card ends at logical
+    # 780.3 and the next divider is at 797.3, so 2360 leaves 6.4 px of paper
+    # under the line and 10.6 px above the divider. 2400 was tried first and put
+    # the frame on that divider, which reads as a rule at the card's edge.
+    None, (2360, 2360)),
     ("library", (0, 0),
      "Guides for schedule, money and school",
      "أدلة للجدول والمصاريف والمدرسة",
-     None, (2565, 2491)),
+     # 2346 en / 2274 ar: 2565 and 2491 landed inside the third guide's body text
+    # in both languages. English's gap is 776.7-788.7 and the cut sits at 782.
+    # Arabic's first attempt at 2325 (logical 775) still ended 10 px below the
+    # third tile's top border at 764.3, so the tile showed as a hairline at the
+    # edge; 2274 sits in the gap between the second tile closing at 751.7 and
+    # that border, so the second guide is the last thing in the frame.
+    None, (2346, 2274)),
     ("chapter_schedule", (0, 0),
      "A clear schedule both parents can follow",
      "جدول واضح يستطيع الوالدان اتباعه",
-     None, (2565, 2491)),
+     # 2615 en / 2394 ar: the Arabic edge at 2491 cut the top pixels of the next
+    # tile's first line, and 2451 still ended below that tile's top border at
+    # 808. 2394 sits in the 19 px gap above it. English at 2565 ended 20 px
+    # short of the visible tile's own bottom border at 2585, which left the tile
+    # open at the card's edge; 2615 sits 27 px under that border and 32 px above
+    # the next tile's top border at 2647, the same split the Arabic frame has.
+    None, (2615, 2394)),
     ("chapter_handover", (0, 0),
      "Handovers that stay calm",
      "تسليم هادئ دون توتر",
-     None, (2565, 2491)),
+     # 2412 en / 2319 ar: 2565 and 2491 cut the Mark all done button through its
+    # text in both languages - a control sliced by the edge, which is the thing
+    # she flagged on Play 03. 2475 and 2385 still ended below the button's top
+    # border (814 en, 783.3 ar), which showed as a hairline at the edge. These
+    # cuts sit in the gaps above those borders, so the last tile closes whole and
+    # the button is out of the frame.
+    None, (2412, 2319)),
     ("settings", (0, 0),
      "Export the record as a file you own",
      "صدر السجل في ملف خاص بك",

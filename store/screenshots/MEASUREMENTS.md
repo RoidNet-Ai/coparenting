@@ -27,6 +27,18 @@ The tablet profile is the only one where the card is the whole capture: 1560 px 
 is 396 CSS px at 3.939, and 2080 px of card is all 2752 rows at 0.7558. So the tablet
 frames have no offset and no solved bottom, and no row of the app is cut.
 
+That difference decides what a read of each profile is judging:
+
+- **Apple and Play**: the frame is a card built around a taller capture, so its bottom edge is
+  a line this set chooses and a bad line slices a row. The read is 1:1 across that edge.
+- **Tablet**: the card is the capture, so there is no edge to choose and nothing can be
+  sliced by a crop. The read there is the whole frame for the top and the composition, plus
+  the bottom band at 1:1 only to say what the app's own last screen row does. A tablet frame
+  judged for its edge would be judging the app, not the set.
+
+So "read" means the same thing in all three profiles - the frame was looked at, at the scale
+its own construction makes meaningful - and it does not mean the same measurement.
+
 ## Local renders and CI renders are not the same pixels
 
 The Play and tablet frames in this tree were rendered on a lane's own machine from captures
@@ -75,11 +87,18 @@ which is worse than no check. The verdict on a finished frame is the 1:1 read of
 
 ## How much of the set has been read
 
-**46 of 58 frames read** on 2027-01-01: 24 clean at 1:1 across the bottom edge, 12 clean on a
-220 px band, 2 tablet frames on a band, 8 sliced (all App Store: 05 both languages, 06 en,
-07 both, 08 ar, 09 both). 12 tablet frames unread. This number changes
-only when a frame is read and READS.md gains its line; it is not a summary written at the end.
-A set at 18 of 58 is not a finished set.
+**50 of 50 screenshot frames read** on 2027-01-01: 20 App Store, 16 Play, 14 tablet. Every
+one has a line in `READS.md`. The set is 58 graphics; the other 8 are the six feature/graphic
+sheets and the two icons, drawn rather than captured, and a read does not apply to them. This
+number changes only when a frame is read and READS.md gains its line; it is not a summary
+written at the end.
+
+Of the 50: 44 read clean (whole last row, surface closing under it), 6 tablet frames recorded
+as continuing because the app's own screen ends on content that runs past its bottom row -
+03, 06 and 07 in both languages. Nothing in the set is sliced by a crop now. Eight App Store
+frames were sliced on their first read (05 both languages, 06 en, 07 both, 08 ar, 09 both)
+and all eight were re-cut and re-read clean; app-store/en/08 needed a second cut after the
+first was measured against the tile's own border.
 
 ## The set: 58 graphics
 
@@ -97,3 +116,18 @@ every tablet frame is 2.4-3.2%.
   was missing. The calculator page it replaces cannot pass the band rule at any crop -
   content ends at capture row 1328 (en) and 1253 (ar) of 1920, 30.8% and 34.7% of the
   canvas empty - so it returns only with app content under the result.
+
+## The App Store re-cuts, and what a re-render proves
+
+Five App Store frames carry a per-frame bottom now (records, profile, library,
+chapter_schedule, chapter_handover); the other five still end on the profile's shared line.
+Each was moved by finding, in a probe render made with the bottom pushed far below the card,
+the last full-width border above the card's edge and the next tile's top border, then placing
+the cut in the paper between them. The probe is how `app-store/en/08` was caught: at 2565 the
+tile's bottom border sat at 2585, 20 px below the cut, so the tile ran open into the card's
+edge - a frame that reads as finished until it is measured.
+
+Re-rendering the whole Apple profile after the last cut changed exactly one file of twenty:
+`app-store/en/08`. The other nineteen came back byte-identical to the previous local render.
+That is the same machine, so it says nothing about CI - but it does mean the difference
+between the two renders is the cut and not the renderer.
