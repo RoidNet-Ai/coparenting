@@ -41,6 +41,7 @@ jobs:
           PY
       - name: Enable KVM
         run: |
+          set -euo pipefail
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
@@ -67,7 +68,6 @@ jobs:
             adb shell am start -a android.settings.APPLICATION_DETAILS_SETTINGS -d package:com.roidnet.coparenting
             sleep 3
             adb exec-out screencap -p > icon-proof/03-app-info-icon.png
-            adb shell dumpsys package com.roidnet.coparenting | grep -m1 versionName || true
             ls -lh icon-proof/
       - uses: actions/upload-artifact@v4
         if: always()
