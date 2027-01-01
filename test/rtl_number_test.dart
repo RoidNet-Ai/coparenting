@@ -16,14 +16,14 @@ void main() {
   test('a bare integer keeps its order inside an Arabic sentence', () {
     final ar = L('ar', const {});
     final line = ar.d('المجموع 395 والباقي 45.');
-    expect(line, contains('$lri395$pdi'));
-    expect(line, contains('$lri45$pdi'));
+    expect(line, contains('${lri}395$pdi'));
+    expect(line, contains('${lri}45$pdi'));
   });
 
   test('a number with a separator stays one run', () {
     final ar = L('ar', const {});
-    expect(ar.d('المبلغ 122.50 من 395.'), contains('$lri122.50$pdi'));
-    expect(ar.d('التاريخ 2026-12-01.'), contains('$lri2026-12-01$pdi'));
+    expect(ar.d('المبلغ 122.50 من 395.'), contains('${lri}122.50$pdi'));
+    expect(ar.d('التاريخ 2026-12-01.'), contains('${lri}2026-12-01$pdi'));
   });
 
   test('English is left exactly as it was written', () {
